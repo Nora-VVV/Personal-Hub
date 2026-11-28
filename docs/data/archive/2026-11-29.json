@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T06:08:25+08:00",
+  "categories": [
+    {
+      "id": "battery",
+      "name": "电池与储能学术"
+    },
+    {
+      "id": "classics",
+      "name": "🏛️ 经典回溯"
+    },
+    {
+      "id": "ai",
+      "name": "AI 前沿"
+    },
+    {
+      "id": "science",
+      "name": "科学发现与 AI4S"
+    },
+    {
+      "id": "education",
+      "name": "教育教学"
+    },
+    {
+      "id": "industry",
+      "name": "储能产业"
+    }
+  ],
+  "stats": {
+    "fetched": 48,
+    "processed": 3,
+    "high_value": 0
+  },
+  "items": [
+    {
+      "id": "c602c1e83be5",
+      "title_zh": "分布式能源中安全屏蔽分散式电池调度的非参数鲁棒性验证：荷电状态估计与执行不确定性下的表现",
+      "title_orig": "Non-parametric robustness validation of safety-shielded decentralised battery dispatch under state-of-charge estimation and actuation uncertainty in distributed energy resources",
+      "source": "Scientific Reports",
+      "category": "battery",
+      "url": "https://doi.org/10.1038/s41598-026-81186-6",
+      "doi": "10.1038/s41598-026-81186-6",
+      "authors": [
+        "Prarthana Srivastava",
+        "Avneesh Vashistha",
+        "Geetanjali Sharma",
+        "Manal Abdullah Alohali",
+        "Fahd N. Al‐Wesabi",
+        "Rakan Alanazi"
+      ],
+      "published_at": "2026-11-27",
+      "score": 3.9,
+      "tags": [
+        "电池调度",
+        "荷电状态估计",
+        "执行不确定性",
+        "鲁棒性验证",
+        "CityLearn"
+      ],
+      "tldr": {
+        "problem": "单次确定性仿真无法证明电池调度收益能否经受实际BMS的感知与执行误差",
+        "method": "在CityLearn 2022全部17栋建筑全年小时级数据上，用透明分散式自消费规则对比两类随机扰动：SOC感知误差(Dispatch-HC)与放电执行误差(Dispatch-RD)，各30个随机种子",
+        "takeaway": "基线年进口成本降24.0%、峰值降14.0%、排放降24.8%；感知误差几乎无成本影响(±$0.27)，执行误差稳定损失2.22%，侵蚀7.0%电池收益"
+      },
+      "conditions_and_metrics": "数据集：CityLearn Challenge 2022 phase_all_plus_evs，17栋建筑、PV 4–15 kW、7栋含EV、电池6.4 kWh/5.0 kW/单次转换效率0.90；全年小时级数据；基线年成本$17,510.24→$13,305.24，峰值49.06→42.18 kW；Dispatch-HC $13,305.74±$0.27，Dispatch-RD $13,600.66±$2.15；Mann–Whitney U=0，p≈3.0×10⁻¹¹，Cliff's δ=−1.0；合成实验中1小时遥测延迟损失34%收益，规则达完美预见最优的96%",
+      "deep_dive": "【核心实现】不引入复杂学习模型，而是用一个透明的分散式自消费规则作为调度基线，再把不确定性拆成两条通道：一是BMS“以为的SOC”有偏差（Dispatch-HC），二是指令放电量与实际放电量有偏差（Dispatch-RD），各跑30个随机种子做分布级比较，并给出形式化可行性证明。\n【证据强度】证据在统计层面较扎实：两分布完全不重叠、效应量δ=−1.0，且给出“感知误差只是把能量留在电池里、正向执行误差把能量无价导出”的机理解释，逻辑自洽。但全部基于CityLearn公开仿真数据集，无真实BMS硬件在环或实车/电站实测；执行误差仅按比例幅值建模，未涉及温度、老化、单体不一致等真实退化因素。\n【原文核验】重点核查两点：一是Dispatch-RD中执行误差的生成模型（是乘性比例误差还是加性偏置、误差幅值取多少），这决定2.22%惩罚的可外推性；二是形式化证明的假设边界——是否依赖“正向误差”单向性，若执行误差为负（少放电）结论是否仍成立。",
+      "inspiration": "对电池预警研究的直接启发不在算法而在评价范式：把SOC估计误差与执行误差分开做分布级消融，比报告单一RMSE更能说明误差如何传导到系统经济性；但这是建筑级能量调度而非电池退化/故障预警，若你的兴趣在SOH/RUL或热失控，本文只能借用其“不确定性分通道+非参数检验”的实验设计思路。"
+    },
+    {
+      "id": "1360102d08f7",
+      "title_zh": "固态电池技术综述",
+      "title_orig": "A comprehensive review of solid-state batteries",
+      "source": "Applied Energy · 2025 · 被引263",
+      "category": "classics",
+      "url": "https://doi.org/10.1016/j.apenergy.2025.125546",
+      "doi": "10.1016/j.apenergy.2025.125546",
+      "authors": [
+        "Aniruddha Joshi",
+        "Dillip Kumar Mishra",
+        "Rajendra Kumar Singh",
+        "Jiangfeng Zhang",
+        "Yi Ding"
+      ],
+      "published_at": "2025-02-21",
+      "score": 3.0,
+      "tags": [
+        "固态电池",
+        "固态电解质",
+        "界面工程",
+        "退化机理",
+        "综述"
+      ],
+      "tldr": {
+        "problem": "固态电池商业化受限于界面阻抗、枝晶生长与循环衰减等瓶颈",
+        "method": "从固态电解质、电极材料、界面工程、退化机理与充电特性五方面梳理现状",
+        "takeaway": "综述性归纳，摘要未给量化指标或基准对比数据"
+      },
+      "conditions_and_metrics": "属综述无实验工况。摘要明确涵盖：固态电解质材料、电极材料、界面工程（提升离子输运、抑制枝晶）、退化机理及对全生命周期的影响、充电特性，末尾给出商业化挑战的改进方向。⚠️ 摘要未披露任何具体材料体系、电芯规格、循环数据或量化对比指标。",
+      "deep_dive": "【核心实现】按“材料—架构—性能”主线组织：先横向对比各类固态电解质与电极材料，再聚焦界面工程如何改善离子输运与抑制锂枝晶，随后分析退化机制对循环寿命的影响并讨论充电特性，最后收敛到商业化障碍。\n【证据强度】仅为叙述性综述，摘要未给任何量化表格、材料性能对标或寿命数据，也未说明文献筛选标准与时间范围；“comprehensive”的成色需看正文文献计量与图表密度。\n【原文核验】打开全文先查界面工程与退化机理两章的图表是否给出可比的阻抗/临界电流密度/循环数数据；再查其对“充电特性”与商业化路线的时间判断是否引用了实证而非推测。",
+      "inspiration": "对电池预警/SOH预测研究直接价值有限——它停留在材料与界面层面，未触及数据驱动退化建模或安全边界量化；但退化机理章节可作为理解SOH衰减物理来源的背景素材，教学上可作固态电池技术路线的入门综述引用。"
+    },
+    {
+      "id": "0369703035ed",
+      "title_zh": "先进水系电池路线图：从材料设计到应用",
+      "title_orig": "Roadmap for advanced aqueous batteries: From design of materials to applications",
+      "source": "Science Advances · 2020 · 被引2007 · 综述",
+      "category": "classics",
+      "url": "https://doi.org/10.1126/sciadv.aba4098",
+      "doi": "10.1126/sciadv.aba4098",
+      "authors": [
+        "Dongliang Chao",
+        "Wanhai Zhou",
+        "Fangxi Xie",
+        "Chao Ye",
+        "Huan Li",
+        "Mietek Jaroniec",
+        "Shi‐Zhang Qiao"
+      ],
+      "published_at": "2020-05-22",
+      "score": 2.8,
+      "tags": [
+        "水系电池",
+        "材料设计",
+        "储能安全",
+        "综述"
+      ],
+      "tldr": {
+        "problem": "水系电池输出电压低、能量密度不足，制约其大规模储能应用",
+        "method": "综述先进材料设计与全器件应用，梳理各水系电池体系挑战间的相互关联",
+        "takeaway": "摘要未给量化指标，仅提出从材料设计到商业化的路线图"
+      },
+      "conditions_and_metrics": "⚠️ 综述类，无实验工况。仅定性指出水系电池优势（安全、低成本、高功率密度、耐滥用）与短板（输出电压低、能量密度不足）；未披露具体体系（如锌离子/水系锂电）、容量、循环数或成本数据。",
+      "deep_dive": "【核心实现】围绕输出电压与能量密度这两大瓶颈，从先进材料设计到全器件工程两条线梳理水系电池研究，强调材料与新兴电化学之间的衔接，并建立不同水系体系挑战间的相互作用图谱。\n【证据强度】作为综述无原创数据，摘要仅给出定性判断与“路线图”承诺，未列任何化学体系、性能基准或滥用安全测试结果，量化支撑缺失。\n【原文核验】打开全文先看那张roadmap总图，确认它覆盖哪些体系（锌离子、水系锂/钠等）及其优先级；再核对其“安全”论断是否引用了真实滥用/热失控实验，而非仅停留在本征不燃的水系介质假设上。",
+      "inspiration": "对电池预警与故障诊断的直接用处很弱——这是材料化学层面的综述，不涉及SOH/RUL预测或热失控建模。仅可作为理解“本征安全介质”边界的背景材料，用来对照系统级安全边界研究的差异。"
+    }
+  ]
+}

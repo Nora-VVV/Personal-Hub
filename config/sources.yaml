@@ -16,6 +16,37 @@ categories:
     name: 储能产业
 
 # ---------------------------------------------------------
+# 公共反向排除词黑名单（命中任意短语即在抓取阶段直接丢弃）
+# ---------------------------------------------------------
+battery_exclude_keywords: &battery_excludes
+  # 1. 水系/钠电/正负极材料合成与改性
+  - aqueous zinc
+  - zinc-ion
+  - zn-ion
+  - layered oxide
+  - prussian blue
+  - ni-rich cathode
+  - polyaniline
+  - intercalation
+  - σ-bond
+  - sigma-bond
+  # 2. 电解液配方、界面膜与微观表征
+  - electrolyte additive
+  - fluorinated diluent
+  - diluent
+  - cryo-em
+  - cryo-electron
+  - redox-active
+  - lithium metal fatigue
+  # 3. 跨界非电池与微观晶体发现噪音
+  - crystal structure prediction
+  - qpcr
+  - mosquito
+  - photocatalytic
+  - antibacterial
+  - ceramic
+
+# ---------------------------------------------------------
 # 0. 每日经典回溯流（每天固定 1 篇近期遗珠 + 1 篇高引里程碑，永久去重）
 # ---------------------------------------------------------
 classic_streams:
@@ -34,21 +65,26 @@ classic_streams:
       - sodium-ion
       - solid-state
     must_match_b:
-      - prediction
-      - predict
+      - state of health
+      - soh
+      - remaining useful life
+      - rul
+      - state of charge
+      - thermal runaway
+      - early warning
+      - fault diagnosis
       - prognosis
       - prognostic
-      - early warning
-      - thermal runaway
-      - soh
-      - rul
-      - state of health
-      - state of charge
-      - fault diagnosis
-      - degradation
-      - aging
-      - ageing
-      - safety
+      - lifetime prediction
+      - life prediction
+      - capacity estimation
+      - degradation prediction
+      - temperature prediction
+      - thermal modeling
+      - battery management
+      - safety boundary
+    exclude_keywords: *battery_excludes
+
     journals:
       - Nature
       - Science
@@ -100,6 +136,7 @@ classic_streams:
       - aging
       - ageing
       - safety
+    exclude_keywords: *battery_excludes
     journals:
       - Nature
       - Science
@@ -154,6 +191,7 @@ openalex_streams:
       - aging
       - ageing
       - safety
+    exclude_keywords: *battery_excludes
     journals:
       - Nature
       - Science

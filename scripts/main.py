@@ -224,8 +224,10 @@ def main():
 
     backfill_count = 0
     # 若当天电池与储能学术板块未读新论文数为 0，自动触发 3 天步进地毯式历史追溯
-    if not new_battery:
-        battery_state = backfill_state.get("battery") or {}
+    battery_state = backfill_state.get("battery") or {}
+    if not new_battery and battery_state.get("last_triggered_on") == today_str:
+        print("[Pipeline] Battery backfill already triggered today; skipping re-trigger.")
+    elif not new_battery:
         cursor_date = battery_state.get("cursor_date") or get_initial_backfill_cursor(
             config, "battery", now_bj
         )

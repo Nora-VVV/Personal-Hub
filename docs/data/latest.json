@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "generated_at": "2026-12-06T01:23:55+08:00",
+  "generated_at": "2026-12-06T01:25:27+08:00",
   "categories": [
     {
       "id": "battery",
@@ -28,7 +28,7 @@
     }
   ],
   "stats": {
-    "fetched": 65,
+    "fetched": 59,
     "processed": 24,
     "high_value": 7
   },

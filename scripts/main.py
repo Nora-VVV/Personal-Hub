@@ -165,17 +165,20 @@ def finalize_display_items(config: dict, processed: list, existing_items: list,
         if added_total:
             kept.sort(key=lambda x: (x.get("score", 0), x.get("published_at", "")), reverse=True)
 
-    # 每板块数量上限，避免某一板块刷屏
-    cap = int(config.get("max_per_category", 0) or 0)
-    if cap > 0:
-        by_cat = {}
-        for item in kept:
-            by_cat.setdefault(item.get("category", ""), []).append(item)
-        kept = []
-        for cat, rows in by_cat.items():
-            rows.sort(key=lambda x: (x.get("score", 0), x.get("published_at", "")), reverse=True)
-            kept.extend(rows[:cap])
-        kept.sort(key=lambda x: (x.get("score", 0), x.get("published_at", "")), reverse=True)
+    # 每板块数量上限（支持单个数字或按板块的 dict；0 表示该板块不设上限）
+    cap_cfg = config.get("max_per_category", 0)
+    by_cat = {}
+    for item in kept:
+        by_cat.setdefault(item.get("category", ""), []).append(item)
+    kept = []
+    for cat, rows in by_cat.items():
+        if isinstance(cap_cfg, dict):
+            cap = int(cap_cfg.get(cat, cap_cfg.get("default", 0)) or 0)
+        else:
+            cap = int(cap_cfg or 0)
+        rows.sort(key=lambda x: (x.get("score", 0), x.get("published_at", "")), reverse=True)
+        kept.extend(rows[:cap] if cap > 0 else rows)
+    kept.sort(key=lambda x: (x.get("score", 0), x.get("published_at", "")), reverse=True)
 
     return kept
 
@@ -239,7 +242,7 @@ def main():
             step_days=3,
             max_steps=20,
             min_date_str="2018-01-01",
-            max_items_per_backfill=6,
+            max_items_per_backfill=int(config.get("backfill_max_items", 3) or 3),
         )
         backfill_state["battery"] = {
             "cursor_date": next_cursor,

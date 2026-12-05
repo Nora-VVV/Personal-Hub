@@ -18,6 +18,9 @@ categories:
 # ---------------------------------------------------------
 # 公共反向排除词黑名单（命中任意短语即在抓取阶段直接丢弃）
 # ---------------------------------------------------------
+# 展示阈值：低于该分数的条目一律不写入 latest.json（关键词黑名单的兜底）
+min_display_score: 3.0
+
 battery_exclude_keywords: &battery_excludes
   # 1. 水系/钠电/正负极材料合成与改性
   - aqueous zinc
@@ -45,6 +48,26 @@ battery_exclude_keywords: &battery_excludes
   - photocatalytic
   - antibacterial
   - ceramic
+  # 4. 光伏 / 电力电子 / 其他电化学体系（非锂电 SOH·RUL·故障预警方向）
+  - photovoltaic
+  - solar cell
+  - solar panel
+  - solar irradiance
+  - maximum power point
+  - mppt
+  - dc-dc
+  - dc–dc
+  - boost converter
+  - buck converter
+  - inverter
+  - wind turbine
+  - zinc-air
+  - zinc air
+  - zn-air
+  - metal-air
+  - air battery
+  - fuel cell
+  - water electrolysis
 
 # ---------------------------------------------------------
 # 0. 每日经典回溯流（每天固定 1 篇近期遗珠 + 1 篇高引里程碑，永久去重）

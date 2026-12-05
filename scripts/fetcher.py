@@ -125,6 +125,7 @@ def parse_openalex_work(
     fallback_source: str,
     must_a: List[str],
     must_b: List[str],
+    exclude_keywords: Optional[List[str]] = None,
     source_suffix: str = "",
     summary_prefix: str = "",
 ) -> Optional[dict]:
@@ -135,6 +136,11 @@ def parse_openalex_work(
     combined = f"{title} {abstract}".lower()
 
     if not (match_any_keyword(combined, must_a) and match_any_keyword(combined, must_b)):
+        return None
+
+    # 反向排除词拦截：命中任意黑名单词即直接丢弃
+    if exclude_keywords and match_any_keyword(combined, exclude_keywords):
+        print(f"[Exclude:{category}] Skipped by blacklist: {title[:80]}")
         return None
 
     primary_loc = w.get("primary_location") or {}
@@ -191,6 +197,7 @@ def fetch_classic_streams(
         search_query = stream.get("search_query", "")
         must_a = stream.get("must_match_a", [])
         must_b = stream.get("must_match_b", [])
+        exclude_kws = stream.get("exclude_keywords", [])
 
         source_map = resolve_openalex_source_ids(journals, client)
         source_ids = list(set(source_map.values()))
@@ -256,6 +263,7 @@ def fetch_classic_streams(
                     fallback_source=name,
                     must_a=must_a,
                     must_b=must_b,
+                    exclude_keywords=exclude_kws,
                     source_suffix=suffix,
                     summary_prefix=prefix,
                 )
@@ -323,6 +331,7 @@ def fetch_openalex_streams(streams: List[dict], client: httpx.Client) -> List[di
                 fallback_source=name,
                 must_a=must_a,
                 must_b=must_b,
+                exclude_keywords=exclude_kws,
             )
             if not parsed:
                 continue
@@ -422,6 +431,7 @@ def fetch_category_backfill(
                         fallback_source=name,
                         must_a=must_a,
                         must_b=must_b,
+                        exclude_keywords=exclude_kws,
                         source_suffix=" · 历史追溯",
                         summary_prefix=f"[历史追溯 {start_str}~{end_str}] ",
                     )

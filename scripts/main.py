@@ -165,6 +165,18 @@ def finalize_display_items(config: dict, processed: list, existing_items: list,
         if added_total:
             kept.sort(key=lambda x: (x.get("score", 0), x.get("published_at", "")), reverse=True)
 
+    # 每板块数量上限，避免某一板块刷屏
+    cap = int(config.get("max_per_category", 0) or 0)
+    if cap > 0:
+        by_cat = {}
+        for item in kept:
+            by_cat.setdefault(item.get("category", ""), []).append(item)
+        kept = []
+        for cat, rows in by_cat.items():
+            rows.sort(key=lambda x: (x.get("score", 0), x.get("published_at", "")), reverse=True)
+            kept.extend(rows[:cap])
+        kept.sort(key=lambda x: (x.get("score", 0), x.get("published_at", "")), reverse=True)
+
     return kept
 
 

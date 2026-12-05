@@ -25,6 +25,8 @@ min_display_score_others: 2.0
 # 空板块回填：某板块当天为 0 时，从最近 N 天历史简报里补最多 M 条
 topup_days: 5
 topup_per_category: 3
+# 每个板块最多展示多少条
+max_per_category: 5
 
 battery_exclude_keywords: &battery_excludes
   # 1. 水系/钠电/正负极材料合成与改性

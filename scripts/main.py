@@ -37,6 +37,38 @@ def save_seen(seen: dict, retention_days: int = 90) -> None:
     save_json_dict(SEEN_PATH, pruned)
 
 
+EXCLUDE_CATEGORIES = ("battery", "classics")
+
+
+def keyword_hit(text_lower: str, keywords) -> str:
+    for kw in keywords or []:
+        k = str(kw).strip().lower()
+        if not k:
+            continue
+        if k in text_lower:
+            return str(kw).strip()
+    return ""
+
+
+def apply_category_excludes(config: dict, items: list) -> list:
+    """对指定板块做末道兜底过滤，覆盖 OpenAlex / RSS / 历史追溯所有来源。"""
+    keywords = config.get("battery_exclude_keywords") or []
+    if not keywords:
+        return items
+
+    kept = []
+    for item in items:
+        if item.get("category") in EXCLUDE_CATEGORIES:
+            text = f'{item.get("title_orig", "")} {item.get("summary_orig", "")}'.lower()
+            hit = keyword_hit(text, keywords)
+            if hit:
+                print(f'[Exclude:{item.get("category")}] "{hit}" -> drop: '
+                      f'{item.get("title_orig", "")[:70]}')
+                continue
+        kept.append(item)
+    return kept
+
+
 def get_initial_backfill_cursor(config: dict, category: str, now_bj: datetime) -> str:
     """
     首次触发历史追溯时，自动计算看板当前正常搜索范围的最早日期作为起点
@@ -68,6 +100,12 @@ def main():
 
     raw_items = fetch_all(config, seen_classics=set(seen_classics.keys()))
     print(f"[Pipeline] Total fetched unique items: {len(raw_items)}")
+
+    before = len(raw_items)
+    raw_items = apply_category_excludes(config, raw_items)
+    if len(raw_items) != before:
+        print(f"[Pipeline] Category blacklist dropped {before - len(raw_items)} item(s) "
+              f"({before} -> {len(raw_items)})")
 
     new_classics = [
         item for item in raw_items
@@ -164,6 +202,15 @@ def main():
         key=lambda x: (x.get("score", 0), x.get("published_at", "")),
         reverse=True,
     )
+
+    # 评分下限：低于阈值的条目不展示（关键词黑名单永远列不全，用模型自己的判断兜底）
+    min_score = float(config.get("min_display_score", 3.0) or 0)
+    if min_score > 0:
+        before = len(merged_items)
+        merged_items = [x for x in merged_items if float(x.get("score", 0)) >= min_score]
+        if len(merged_items) != before:
+            print(f"[Pipeline] Score floor {min_score}: dropped {before - len(merged_items)} "
+                  f"item(s) ({before} -> {len(merged_items)})")
 
     high_value_count = sum(1 for x in merged_items if x.get("score", 0) >= 4.0)
     payload = {

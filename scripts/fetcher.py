@@ -290,6 +290,7 @@ def fetch_openalex_streams(streams: List[dict], client: httpx.Client) -> List[di
         search_query = stream.get("search_query", "")
         must_a = stream.get("must_match_a", [])
         must_b = stream.get("must_match_b", [])
+        exclude_kws = stream.get("exclude_keywords", [])
 
         source_map = resolve_openalex_source_ids(journals, client)
         source_ids = list(set(source_map.values()))
@@ -398,6 +399,7 @@ def fetch_category_backfill(
                 search_query = s.get("search_query", "")
                 must_a = s.get("must_match_a", [])
                 must_b = s.get("must_match_b", [])
+                exclude_kws = s.get("exclude_keywords", [])
 
                 filter_str = (
                     f"primary_location.source.id:{'|'.join(source_ids)},"

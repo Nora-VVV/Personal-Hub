@@ -1,5 +1,6 @@
 import json
 import os
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 import yaml
@@ -81,6 +82,90 @@ def get_initial_backfill_cursor(config: dict, category: str, now_bj: datetime) -
     ]
     base_days = max(lookbacks) if lookbacks else 14
     return (now_bj - timedelta(days=base_days)).strftime("%Y-%m-%d")
+
+
+CORE_CATEGORIES = ("battery", "classics")
+
+
+def score_floor_for(config: dict, category: str) -> float:
+    """核心板块（电池/经典回溯）用严格下限，资讯类板块用宽松下限。"""
+    if category in CORE_CATEGORIES:
+        return float(config.get("min_display_score", 3.0) or 0)
+    return float(config.get("min_display_score_others", 0) or 0)
+
+
+def load_recent_archive_items(today_str: str, days: int) -> list:
+    """读取最近若干天的历史简报，用于空板块回填。"""
+    if days <= 0 or not os.path.isdir(ARCHIVE_DIR):
+        return []
+    cutoff = (datetime.strptime(today_str, "%Y-%m-%d") - timedelta(days=days)).strftime("%Y-%m-%d")
+    items = []
+    for fn in sorted(os.listdir(ARCHIVE_DIR), reverse=True):
+        if not fn.endswith(".json"):
+            continue
+        day = fn[:-5]
+        if day >= today_str or day < cutoff:
+            continue
+        try:
+            with open(os.path.join(ARCHIVE_DIR, fn), "r", encoding="utf-8") as f:
+                items.extend(json.load(f).get("items", []))
+        except Exception:
+            continue
+    return items
+
+
+def finalize_display_items(config: dict, processed: list, existing_items: list,
+                           today_str: str) -> list:
+    """合并当日条目 -> 按板块过评分下限 -> 空板块用近几天内容回填。"""
+    merged_map = {item["id"]: item for item in existing_items}
+    for item in processed:
+        merged_map[item["id"]] = item
+    merged = sorted(merged_map.values(),
+                    key=lambda x: (x.get("score", 0), x.get("published_at", "")),
+                    reverse=True)
+
+    kept = []
+    dropped = Counter()
+    for item in merged:
+        floor = score_floor_for(config, item.get("category", ""))
+        if floor > 0 and float(item.get("score", 0)) < floor:
+            dropped[item.get("category", "?")] += 1
+            continue
+        kept.append(item)
+    if dropped:
+        print(f"[Pipeline] Score floor dropped {sum(dropped.values())} item(s): "
+              + ", ".join(f"{k} {v}" for k, v in dropped.items()))
+
+    per_cat = int(config.get("topup_per_category", 0) or 0)
+    days = int(config.get("topup_days", 5) or 0)
+    if per_cat > 0 and days > 0:
+        pool = load_recent_archive_items(today_str, days)
+        have = Counter(item.get("category", "") for item in kept)
+        ids = {item["id"] for item in kept}
+        added_total = 0
+        for cat in [c.get("id") for c in config.get("categories", []) if c.get("id")]:
+            # 核心板块有自己的抓取流，不做历史回填（避免旧论文重复出现）
+            if cat in CORE_CATEGORIES:
+                continue
+            need = per_cat - have.get(cat, 0)
+            added = 0
+            for item in pool:
+                if added >= need:
+                    break
+                if item.get("category") != cat or item["id"] in ids:
+                    continue
+                if float(item.get("score", 0)) < score_floor_for(config, cat):
+                    continue
+                kept.append(item)
+                ids.add(item["id"])
+                added += 1
+            if added:
+                print(f"[Pipeline] Top-up {cat}: +{added} carried-over item(s)")
+                added_total += added
+        if added_total:
+            kept.sort(key=lambda x: (x.get("score", 0), x.get("published_at", "")), reverse=True)
+
+    return kept
 
 
 def main():
@@ -194,23 +279,7 @@ def main():
         except Exception:
             existing_items = []
 
-    merged_map = {item["id"]: item for item in existing_items}
-    for item in processed:
-        merged_map[item["id"]] = item
-    merged_items = sorted(
-        merged_map.values(),
-        key=lambda x: (x.get("score", 0), x.get("published_at", "")),
-        reverse=True,
-    )
-
-    # 评分下限：低于阈值的条目不展示（关键词黑名单永远列不全，用模型自己的判断兜底）
-    min_score = float(config.get("min_display_score", 3.0) or 0)
-    if min_score > 0:
-        before = len(merged_items)
-        merged_items = [x for x in merged_items if float(x.get("score", 0)) >= min_score]
-        if len(merged_items) != before:
-            print(f"[Pipeline] Score floor {min_score}: dropped {before - len(merged_items)} "
-                  f"item(s) ({before} -> {len(merged_items)})")
+    merged_items = finalize_display_items(config, processed, existing_items, today_str)
 
     high_value_count = sum(1 for x in merged_items if x.get("score", 0) >= 4.0)
     payload = {

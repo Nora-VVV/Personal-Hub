@@ -18,8 +18,13 @@ categories:
 # ---------------------------------------------------------
 # 公共反向排除词黑名单（命中任意短语即在抓取阶段直接丢弃）
 # ---------------------------------------------------------
-# 展示阈值：低于该分数的条目一律不写入 latest.json（关键词黑名单的兜底）
+# 展示阈值：核心板块（battery / classics）低于该分数不写入 latest.json
 min_display_score: 3.0
+# 资讯类板块（ai / science / education / industry）的下限，资讯本身分值偏低，默认不设限
+min_display_score_others: 0
+# 空板块回填：某板块当天为 0 时，从最近 N 天历史简报里补最多 M 条
+topup_days: 5
+topup_per_category: 3
 
 battery_exclude_keywords: &battery_excludes
   # 1. 水系/钠电/正负极材料合成与改性

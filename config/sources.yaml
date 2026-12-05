@@ -21,7 +21,7 @@ categories:
 # 展示阈值：核心板块（battery / classics）低于该分数不写入 latest.json
 min_display_score: 3.0
 # 资讯类板块（ai / science / education / industry）的下限，资讯本身分值偏低，默认不设限
-min_display_score_others: 0
+min_display_score_others: 2.0
 # 空板块回填：某板块当天为 0 时，从最近 N 天历史简报里补最多 M 条
 topup_days: 5
 topup_per_category: 3
@@ -308,64 +308,68 @@ rss_sources:
     category: ai
     max_items: 3
 
-  # --- 科学发现 ---
-  - name: Nature News
-    url: https://www.nature.com/nature.rss
+  # --- 科学发现（AI4S 导向：AI 与自然科学交叉的一手论文/发现） ---
+  - name: Nature Machine Intelligence
+    url: 'https://www.nature.com/natmachintell.rss'
     category: science
-    max_items: 4
-
-  - name: Science News
-    url: https://www.science.org/rss/news_current.xml
+    max_items: 3
+  - name: Nature Computational Science
+    url: 'https://www.nature.com/natcomputsci.rss'
     category: science
-    max_items: 4
-
-  - name: Quanta Magazine
-    url: https://api.quantamagazine.org/feed/
+    max_items: 3
+  - name: ScienceDaily AI
+    url: 'https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml'
+    category: science
+    max_items: 3
+  - name: Phys.org AI
+    url: 'https://phys.org/rss-feed/technology-news/machine-learning-ai/'
     category: science
     max_items: 3
 
-  # --- 教育教学 ---
+  # --- 教育教学（国内高教/教学改革一手动态 + AI 教学思考） ---
+  - name: Google News · 高等教育 教学改革
+    url: 'https://news.google.com/rss/search?q=%E9%AB%98%E7%AD%89%E6%95%99%E8%82%B2+%E6%95%99%E5%AD%A6%E6%94%B9%E9%9D%A9+when%3A7d&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans'
+    category: education
+    max_items: 4
+  - name: Google News · 教育部 高等教育
+    url: 'https://news.google.com/rss/search?q=%E6%95%99%E8%82%B2%E9%83%A8+%E9%AB%98%E7%AD%89%E6%95%99%E8%82%B2+when%3A7d&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans'
+    category: education
+    max_items: 4
+  - name: Google News · 本科 课程 教学
+    url: 'https://news.google.com/rss/search?q=%E6%9C%AC%E7%A7%91+%E8%AF%BE%E7%A8%8B+%E6%95%99%E5%AD%A6+when%3A7d&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans'
+    category: education
+    max_items: 4
   - name: One Useful Thing (Ethan Mollick)
-    url: https://www.oneusefulthing.org/feed
+    url: 'https://www.oneusefulthing.org/feed'
     category: education
-    max_items: 3
+    max_items: 2
 
-  - name: Inside Higher Ed
-    url: https://www.insidehighered.com/rss.xml
-    category: education
-    max_items: 4
-    keywords:
-      - ai
-      - artificial intelligence
-      - teaching
-      - learning
-      - curriculum
-      - assessment
-      - pedagogy
-      - engineering
-      - student
-
-  - name: EDUCAUSE Review
-    url: https://er.educause.edu/rss
-    category: education
-    max_items: 3
-
-  # --- 储能产业 ---
-  - name: Energy-Storage.News
-    url: https://www.energy-storage.news/feed/
+  # --- 储能产业（国内政策一手 + 龙头企业/项目动态） ---
+  - name: Google News · 储能政策（国家能源局）
+    url: 'https://news.google.com/rss/search?q=%E5%82%A8%E8%83%BD+%E6%94%BF%E7%AD%96+%E5%9B%BD%E5%AE%B6%E8%83%BD%E6%BA%90%E5%B1%80+when%3A7d&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans'
     category: industry
     max_items: 5
-
-  - name: Canary Media
-    url: https://www.canarymedia.com/rss.rss
+  - name: Google News · 新型储能政策
+    url: 'https://news.google.com/rss/search?q=%E6%96%B0%E5%9E%8B%E5%82%A8%E8%83%BD+%E6%94%BF%E7%AD%96+when%3A7d&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans'
     category: industry
     max_items: 4
+  - name: Google News · 宁德时代 储能
+    url: 'https://news.google.com/rss/search?q=%E5%AE%81%E5%BE%B7%E6%97%B6%E4%BB%A3+%E5%82%A8%E8%83%BD+when%3A7d&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans'
+    category: industry
+    max_items: 3
+  - name: Google News · 储能电站 中标 投产
+    url: 'https://news.google.com/rss/search?q=%E5%82%A8%E8%83%BD+%E7%94%B5%E7%AB%99+%E4%B8%AD%E6%A0%87+%E6%8A%95%E4%BA%A7+when%3A7d&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans'
+    category: industry
+    max_items: 3
+  - name: Energy-Storage.News
+    url: 'https://www.energy-storage.news/feed/'
+    category: industry
+    max_items: 4
+  - name: Canary Media
+    url: 'https://www.canarymedia.com/rss.rss'
+    category: industry
+    max_items: 3
     keywords:
       - battery
       - storage
       - grid
-      - bess
-      - lithium
-      - thermal
-      - safety
-      - ldes

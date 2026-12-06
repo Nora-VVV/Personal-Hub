@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T06:12:09+08:00",
+  "categories": [
+    {
+      "id": "battery",
+      "name": "电池与储能学术"
+    },
+    {
+      "id": "classics",
+      "name": "🏛️ 经典回溯"
+    },
+    {
+      "id": "ai",
+      "name": "AI 前沿"
+    },
+    {
+      "id": "science",
+      "name": "科学发现与 AI4S"
+    },
+    {
+      "id": "education",
+      "name": "教育教学"
+    },
+    {
+      "id": "industry",
+      "name": "储能产业"
+    }
+  ],
+  "stats": {
+    "fetched": 63,
+    "processed": 16,
+    "high_value": 5
+  },
+  "items": [
+    {
+      "id": "02c93e65bc9b",
+      "title_zh": "提供北欧频率遏制备用的磷酸铁锂电池日历与循环老化仿真建模：技术与经济影响",
+      "title_orig": "Simulation-based modelling of calendar and cycling ageing in lithium iron phosphate batteries providing Nordic frequency containment reserves services: Technical and economic implications",
+      "source": "Applied Energy",
+      "category": "battery",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129438",
+      "doi": "10.1016/j.apenergy.2026.129438",
+      "authors": [
+        "Meryem Ahouad",
+        "Evelina Wikner",
+        "Torbjörn Thiringer"
+      ],
+      "published_at": "2026-12-05",
+      "score": 4.4,
+      "tags": [
+        "LFP",
+        "BESS",
+        "FCR调频",
+        "老化建模",
+        "经济性"
+      ],
+      "tldr": {
+        "problem": "FCR调频服务如何影响LFP电池老化与BESS经济性尚缺定量评估",
+        "method": "1秒频率序列动态仿真+SOC管理NEM/AEM；半经验日历/循环老化模型，循环用雨流计数，拟合前扣除日历老化",
+        "takeaway": "29个月实测RMSE<0.4；FCR-D up首年衰减6.4%；FCR-N+D年净利1.10 MSEK、2年回本"
+      },
+      "conditions_and_metrics": "LFP电芯；北欧FCR-N、FCR-D up/down及组合；1秒频率分辨率；NEM/AEM的SOC管理；半经验日历+循环老化，雨流计数；同一电芯29个月动态老化实测（含FCR工况）验证RMSE<0.4；FCR-D up首年容量损失6.4%，FCR-D down 1.2%；FCR-N+D为1 MWh/MW年净利1.10 MSEK、回本2年；独立FCR-D回本3年（2025价格）；报酬降50%仍可接受。⚠️ 摘要未披露温度、SOC区间数值、电芯型号与SOH定义。",
+      "deep_dive": "【核心实现】用1秒分辨率北欧频率序列驱动BESS仿真，按NEM/AEM做SOC管理；将基于实验的半经验日历与循环老化模型改写为连续退化估计，循环老化用雨流计数，先扣日历老化再拟合循环项。\n【证据强度】全链条用同一电芯29个月动态老化实测（含FCR工况）验证，RMSE<0.4，并给出不同FCR配置首年容量损失和2025价格下的净利/回本；但摘要未披露温度控制、SOC窗口具体数值、电芯型号与SOH定义，消融仅能间接判断。\n【原文核验】先查验证图：29个月实测与仿真容量衰减对比及RMSE单位；再查老化模型参数表与SOC区间、温度、C-rate假设，确认经济性是否依赖2025年北欧高价与理想1 MWh/MW配置。",
+      "inspiration": "对做BESS寿命预警有直接用处：把调频工况、SOC管理策略和老化/经济性耦合起来，可作为工况-退化-收益分析模板；但若要做在线预警，仍需补温度、内阻、不一致性等可观测信号和真实电站验证。"
+    },
+    {
+      "id": "f863953aac3c",
+      "title_zh": "信号而非判决：面向工具使用智能体的有状态运行时防护",
+      "title_orig": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.06137",
+      "doi": "10.48550/arXiv.2612.06137",
+      "authors": [
+        "Tiancheng Zhu",
+        "Mingjie Chen",
+        "Mingxue Zhang",
+        "Tian Gao",
+        "Rui Yang",
+        "Yuxuan Xi",
+        "Chaohui Xu",
+        "Shifeng Peng",
+        "Shuang Huang",
+        "Junhua Liu",
+        "Cong Liu",
+        "Guoping Hu"
+      ],
+      "published_at": "2026-12-03",
+      "score": 4.2,
+      "tags": [
+        "工具使用智能体",
+        "运行时防护",
+        "风险信号",
+        "状态跟踪",
+        "安全监控"
+      ],
+      "tldr": {
+        "problem": "工具智能体多步运行中，监控器上下文截断引发误报，判决策略又硬编码难调",
+        "method": "状态跟踪器增量维护Task Intent/Execution Environment；Signal Guard并行打分类型化问题；确定性规则合成信号",
+        "takeaway": "四基准最高91.02% F1；多步STAC较基线+10.60 F1；FPR最多降22.95个百分点"
+      },
+      "conditions_and_metrics": "基准：四离线动作安全集、STAC、PrivacyLens、AgentDojo/AgentDyn。指标：最高91.02% F1；多步STAC +10.60 F1；FPR最多降22.95个百分点；PrivacyLens 75.13% F1/10.73% FPR；Qwen3.6 ASR 36.58→8.26%（AgentDojo）、36.36→15.19%（AgentDyn）；良性效用89.41%；等待138.7ms，快5.2–115倍。⚠️未涉及电池/储能工况。",
+      "deep_dive": "【核心实现】用State Tracker把已确认历史增量压缩为Task Intent与Execution Environment两个隔离、无判决字段，保留待执行工具参数原文；Signal Guard一次前向并行打分类型化安全问答，再由确定性规则合成阻断信号，支持不改模型调阈值或追加问题。\n【证据强度】摘要给出四个离线基准、闭环AgentDojo/AgentDyn与Qwen3.6实测，含F1、FPR、ASR、良性效用和138.7ms延迟，证据较扎实；但缺少问题模板设计、阈值敏感性、各攻击类型消融和长上下文边界测试。\n【原文核验】下全文先查STAC多步攻击的分步结果与FPR权衡，再查闭环延迟是否包含State Tracker开销及追加问题的误报代价。",
+      "inspiration": "对电池预警不是直接可迁移方法，但“状态摘要与判决解耦、并行类型化打分、规则可调”可借用于BMS多级告警降低误报；需重新定义电池状态、安全问题和动作空间，不能照搬。"
+    },
+    {
+      "id": "385952abd927",
+      "title_zh": "理性无关强化学习求解分位响应 Stackelberg 均衡：最小最大遗憾与自适应",
+      "title_orig": "Rationality-Agnostic Reinforcement Learning for Quantal Stackelberg Equilibrium: Minimax Regret and Adaptation",
+      "source": "arXiv cs.LG (算法与时序精选)",
+      "category": "ai",
+      "url": "https://arxiv.org/abs/2612.04752",
+      "doi": "10.48550/arXiv.2612.04752",
+      "authors": [
+        "Weizheng Zhang"
+      ],
+      "published_at": "2026-12-04",
+      "score": 4.0,
+      "tags": [
+        "Stackelberg博弈",
+        "遗憾界",
+        "理性无关",
+        "分位响应均衡",
+        "强化学习"
+      ],
+      "tldr": {
+        "problem": "未知跟随者理性水平下，领导者在线学习 Stackelberg 均衡的遗憾界缺失。",
+        "method": "提出理性无关算法，无需理性参数或上界，在线估计环境与分位响应并给出遗憾上界。",
+        "takeaway": "达到 minimax 最优 Õ(dH^{3/2}√T)，未知理性仅增显式加性成本。"
+      },
+      "conditions_and_metrics": "情节式 Stackelberg 马尔可夫博弈；跟随者按分位响应；领导者看不到跟随者奖励；线性函数逼近；已知理性下界 Ω(dH^{3/2}√T)；所提算法高概率 Õ(dH^{3/2}√T)+加性成本；有限状态加性成本对理性多项式、对 T 多对数；A 个动作、T≈A^{4/3} 时竞争因子 Θ̃(A^{1/3})；⚠️ 无实验/真实数据。",
+      "deep_dive": "【核心实现】把领导者面对未知跟随者分位响应的在线学习建模为情节式 Stackelberg 马尔可夫博弈，在仅见轨迹、不见跟随者奖励且理性可逐步变化的条件下，用线性函数逼近构造理性无关算法，不接收理性参数或有效上界，直接给出高概率遗憾界。\n【证据强度】摘要给出匹配下界与上界，理论性较强；但无实验、无代码、无有限样本数值验证，加性成本的具体常数和实际可运行性未披露。摘要未披露算法伪代码、计算复杂度和非有限状态扩展。\n【原文核验】核查上界证明中加性成本对理性参数的依赖是否真为多项式且不含隐藏 T 因子；检查有限预算线性遗憾结论的构造是否依赖固定动作空间或已知特征映射。",
+      "inspiration": "对电池预警、SOH/RUL 预测或故障诊断几乎没有直接迁移价值；其“未知对手理性”框架不适合单体电池时序。若研究储能电站多主体调度或人机协同策略才可借鉴，否则仅作 RL 理论阅读。"
+    },
+    {
+      "id": "3bcfbfba6cff",
+      "title_zh": "智能体式几何感知",
+      "title_orig": "Agentic Geometric Perception",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.06322",
+      "doi": "10.48550/arXiv.2612.06322",
+      "authors": [
+        "Seokju Cho",
+        "Chan Hee Song",
+        "Abhishek Badki",
+        "Hang Su",
+        "Bowen Wen",
+        "Ryo Hachiuma",
+        "Byung-Kwan Lee",
+        "Siyi Chen",
+        "Valts Blukis",
+        "Chiao-An Yang",
+        "Sifei Liu",
+        "Stan Birchfield"
+      ],
+      "published_at": "2026-12-03",
+      "score": 4.0,
+      "tags": [
+        "AI Agent",
+        "几何感知",
+        "测试时计算",
+        "程序合成"
+      ],
+      "tldr": {
+        "problem": "野外图像/视频的几何感知固定推理流程难适应意外输入与纠错。",
+        "method": "用现成编码智能体按样本编写并执行程序，动态组合现有几何方法作为工具，无任务训练。",
+        "takeaway": "12类任务、16个基准中15个超越最强基线，精度最高提升5.8倍；未给推理成本。"
+      },
+      "conditions_and_metrics": "任务：相机/物体位姿估计、点跟踪、视图合成，共12项；16个基准设置中15项优于最强现有方法，最高5.8×精度提升。⚠️ 摘要未披露数据集名称、工具清单、失败率、推理时延与算力成本。",
+      "deep_dive": "【核心实现】把几何感知从固定前馈/优化流程改为测试时“搜索推理过程”：现成编码智能体接收图像/视频、自然语言任务与现有方法工具，为每个样本现场写程序并执行，无需任务专用训练。\n【证据强度】摘要给出跨12任务、16基准的15胜和最高5.8×提升，算强信号；但未披露具体数据集、基线配置、失败案例、程序稳定性、推理成本与延迟，且“15/16”未说明统计显著性。\n【原文核验】打开全文先查基准表：5.8×出现在哪些任务/场景，是否含户外真实视频；再查智能体失败率、单样本耗时/调用成本与是否比手工流程更脆弱。",
+      "inspiration": "对电池预警不能直接套用，但可借鉴“按样本编排诊断工具”：让智能体组合特征提取、机理模型、UQ与报警策略；前提是先验证时延、可复现性和误报代价。"
+    },
+    {
+      "id": "d745a344ec9b",
+      "title_zh": "更丰富的数据改善T细胞受体与特定抗原结合的预测",
+      "title_orig": "Richer data improve predictions of T cell receptor binding to specific antigens",
+      "source": "Nature Computational Science",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s43588-026-01109-3",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-11-23",
+      "score": 4.0,
+      "tags": [
+        "TCR-抗原结合预测",
+        "蛋白质语言模型",
+        "层次化数据集"
+      ],
+      "tldr": {
+        "problem": "TCR-抗原结合预测受限于分子序列不完整与数据覆盖不足。",
+        "method": "构建Hi-TPH大规模层次化数据集，用更完整分子序列训练蛋白质语言模型。",
+        "takeaway": "在外部实验基准上优于现有工具；摘要未给具体提升数值。"
+      },
+      "conditions_and_metrics": "明确提及：Hi-TPH为大规模层次化数据集，含更完整分子序列；以蛋白质语言模型训练；在外部实验基准上对比现有工具并分析分子组分对结合预测的贡献。⚠️ 摘要未披露数据集规模、抗原/TCR类型、数据划分、评价指标与量化提升。",
+      "deep_dive": "【核心实现】作者构建Hi-TPH层次化数据集，补充更完整的TCR与抗原分子序列，并基于该数据训练蛋白质语言模型用于TCR-抗原结合预测；同时拆解不同分子组分对预测性能的贡献。\n【证据强度】摘要给出“外部实验基准优于现有工具”的结论，说明并非仅内部交叉验证；但缺少数据规模、序列层级定义、模型参数量、基线列表及AUC/召回等量化指标，消融与跨抗原泛化细节也未披露。\n【原文核验】下载全文后先核查外部实验基准的数据来源、阴性样本构造与训练集去重策略；再核查分子组分贡献分析是否对应消融实验，而非仅相关性描述。",
+      "inspiration": "对电池预警无直接迁移，但其“更完整数据+层次化基准+外部实验验证”的AI4S范式可借鉴到电池退化数据集构建与跨工况评估；蛋白质语言模型本身不宜强行套用到电池时序。"
+    },
+    {
+      "id": "52227dd9a529",
+      "title_zh": "风光氢综合能源系统中多时间尺度混合储能的协同与能量转换机制",
+      "title_orig": "Coordination and energy conversion mechanism of multi-timescale hybrid energy storage for wind–solar–hydrogen integrated energy systems",
+      "source": "Scientific Reports",
+      "category": "battery",
+      "url": "https://doi.org/10.1038/s41598-026-83308-6",
+      "doi": "10.1038/s41598-026-83308-6",
+      "authors": [
+        "Qianqian Zhu",
+        "Ding Wang",
+        "Yufeng Liu",
+        "Shan Sun",
+        "Fuyong Liu",
+        "Siyu Heng"
+      ],
+      "published_at": "2026-12-05",
+      "score": 3.6,
+      "tags": [
+        "多时间尺度调度",
+        "混合储能",
+        "MILP/MPC",
+        "风光消纳",
+        "氢氨转换"
+      ],
+      "tldr": {
+        "problem": "单一储能因物理限制，无法覆盖从毫秒级惯量到季节级平衡的十个数量级时间尺度。",
+        "method": "构建三层储能（超级电容、电池-飞轮、电-氢-氨）并用滚动时域MPC，通过将功率变量分解为非负分量并线性化爬坡成本，把调度问题转化为纯MILP。",
+        "takeaway": "单步求解平均93 ms，在典型日仿真中零弃风弃光，日净收益10.44万元，电池等效循环3.93次。"
+      },
+      "conditions_and_metrics": "系统规模为15 MW风光装机、20 MW并网外送容量；三层储能分别为超级电容、电池-飞轮混合储能和电-氢-氨转换链；控制周期为1 min，MILP单步平均求解耗时93 ms；典型日场景下零弃风弃光、日产氨1011.75 kg、日净收益CNY 104,371。⚠️ 摘要未披露真实场站数据来源、风光与负荷预测误差、设备效率曲线标定，也未给出电池老化成本模型。",
+      "deep_dive": "【核心实现】关键不在储能硬件选型，而在数学形式：把含绝对值项的爬坡成本与充放电互斥约束，通过非负分量分解完全线性化，使原本需非线性求解器的多时间尺度问题变成可在线滚动的MILP；三层储能按响应速度分层承担惯量、日内调峰与季节氢氨转移。\n【证据强度】摘要给出求解耗时、日净收益、等效循环、产氨量四项量化结果，且明确指出并网外送容量约为装机130%、储氢罐容量是零弃风弃光的主要边界条件，这是有信息量的设计结论。但全部结果来自“典型日”确定性仿真，未见全年时序、预测误差鲁棒性测试、电池老化与更换成本耦合，也未与非线性基线或其他启发式调度做对比。\n【原文核验】优先核对：①约束表与变量分解的完整数学形式，确认线性化是否引入松弛或丢失充放电互斥的物理可行性；②“典型日”数据来源与是否做过全年8760小时或误差扰动的敏感性分析；③电池等效循环3.93次是按何种 Rainflow 或安时积分口径统计。",
+      "inspiration": "线性化处理功率变量与爬坡成本的手法可直接借鉴到电池退化成本与预警约束嵌入MPC的场景；但该文把电池只当作能量缓冲，把循环次数当作统计量而非退化状态，这恰恰是寿命预测研究者能补充的空白：把SOH/热约束做成线性可解的附加约束，才可能用于真实储能电站的在线调度。"
+    },
+    {
+      "id": "35a12fe0f032",
+      "title_zh": "生物基础模型的新标度律",
+      "title_orig": "A new scaling law for biological foundation models",
+      "source": "Nature Machine Intelligence",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s42256-026-01351-4",
+      "doi": "",
+      "authors": [
+        "Alan DenAdel",
+        "Lorin Crawford"
+      ],
+      "published_at": "2026-12-03",
+      "score": 3.2,
+      "tags": [
+        "生物基础模型",
+        "噪声标度律",
+        "数据质量",
+        "AI4S",
+        "缩放定律"
+      ],
+      "tldr": {
+        "problem": "基础模型性能随训练数据噪声如何变化，缺乏可量化的标度规律",
+        "method": "提出“噪声缩放律”，把生物基础模型性能与训练数据中的噪声量建立标度关系",
+        "takeaway": "摘要仅宣称存在噪声缩放律，未给数据集、噪声定义、指数或任务结果"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体生物基础模型、训练数据来源、噪声类型与注入方式、评价任务、对比基线和标度指数；仅提及神经标度律关注模型规模、数据量与算力，本文补充数据噪声维度。",
+      "deep_dive": "【核心实现】文本称神经标度律描述模型性能随规模、数据和算力增长而改善；该工作进一步证明存在“噪声标度律”，将模型性能与训练数据中的噪声量挂钩，但未说明噪声如何定义、如何注入或如何拟合。\n【证据强度】目前只有一句主张，没有给出生物任务、数据集规模、模型架构、噪声水平范围、标度指数、拟合优度或跨任务泛化验证；无法判断是普适规律还是特定实验设置下的观察。\n【原文核验】打开全文应先核查噪声的定义与可控注入方式，以及标度曲线在多少种生物基础模型/任务上复现；其次看是否区分数据噪声、标签噪声和批次效应。",
+      "inspiration": "对电池预警的直接用处有限；可迁移的是把数据噪声作为显式标度变量，用于审视多源老化/跨工况数据的质量-性能关系，但需自行定义噪声并验证，不能直接套用。"
+    },
+    {
+      "id": "b0910415757a",
+      "title_zh": "用于固态电池的铜配位纤维素离子导体",
+      "title_orig": "Copper-coordinated cellulose ion conductors for solid-state batteries",
+      "source": "Nature · 2021 · 被引693",
+      "category": "classics",
+      "url": "https://doi.org/10.1038/s41586-021-03885-6",
+      "doi": "10.1038/s41586-021-03885-6",
+      "authors": [
+        "Chunpeng Yang",
+        "Qisheng Wu",
+        "Weiqi Xie",
+        "Xin Zhang",
+        "Alexandra H. Brozena",
+        "Jin Zheng",
+        "Mounesha N. Garaga",
+        "Byung Hee Ko",
+        "Yimin Mao",
+        "Shuaiming He",
+        "Yue Gao",
+        "Pengbo Wang"
+      ],
+      "published_at": "2021-10-20",
+      "score": 3.0,
+      "tags": [
+        "固态电解质",
+        "纤维素",
+        "单离子导体"
+      ],
+      "tldr": {
+        "problem": "聚合物离子导体在室温下电导率低，离子传输受聚合物链段运动耦合限制",
+        "method": "用Cu2+配位打开纤维素纳米纤丝的分子通道，构建一维Li+跳跃传导路径",
+        "takeaway": "室温Li+电导率1.5×10−3 S cm−1、迁移数0.78、电化学窗口4.5 V"
+      },
+      "conditions_and_metrics": "体系为Cu2+配位纤维素纳米纤丝；室温Li+电导率为1.5×10−3 S cm−1（作者称为聚合物离子导体最高）；迁移数为0.78（其他聚合物为0.2–0.5）；活化能为0.19 eV；电化学窗口为4.5 V；用于固态电解质及厚LiFePO4正极的离子导电添加剂；Na+、Zn2+体系亦验证。⚠️ 摘要未给出全电芯循环、面容量、温度范围与枝晶抑制数据。",
+      "deep_dive": "【核心实现】以Cu2+配位拉开纤维素链间分子通道，将原本不导离子的纤维素改造成一维Li+跳跃通道，使离子传输与聚合物链段运动解耦；同时用作固态电解质和厚正极内的离子导电添加剂。\n【证据强度】摘要给出室温电导率、迁移数、活化能和电化学窗口等关键材料级指标，并称在Na+、Zn2+体系复现；但缺少全电池循环、倍率、面容量、界面阻抗、枝晶与机械性能数据，离器件级验证仍有距离。\n【原文核验】先核查Li+迁移数与电导率的测量方法和温度、湿度条件；再看厚LiFePO4正极的面容量、循环曲线及是否展示Li金属对称电池枝晶抑制。",
+      "inspiration": "对电池SOH、RUL预测与热失控预警没有直接算法迁移价值，只适合作为固态电池材料背景；2026年重读应重点追问其“解耦传导”是否真能转化为全电芯循环与安全收益，而非仅停留在材料级电导率纪录。"
+    },
+    {
+      "id": "4cebccb6520a",
+      "title_zh": "Anthropic 与 OpenAI 的未发布 AI 模型发现部分在线加密数学方法弱点",
+      "title_orig": "AI models from Anthropic and OpenAI found weaknesses in some of the ways data is protected online",
+      "source": "Phys.org AI",
+      "category": "science",
+      "url": "https://techxplore.com/news/2026-12-ai-anthropic-openai-weaknesses-ways.html",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-06",
+      "score": 2.8,
+      "tags": [
+        "AI4S",
+        "密码分析",
+        "模型安全"
+      ],
+      "tldr": {
+        "problem": "在线加密依赖的复杂数学问题是否存在可被 AI 发现的弱点",
+        "method": "仅称两家未发布模型分别发现加密数学问题弱点，未披露模型、任务与验证方法",
+        "takeaway": "摘要未给漏洞类型、影响范围或可复现实验，仅有定性说法"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体模型版本、加密算法或数学问题类型、漏洞严重性、验证方式、是否遵循负责任披露，亦无量化指标与时间节点。",
+      "deep_dive": "【核心实现】文本只说明两家未发布模型分别发现部分在线加密所用复杂数学问题的弱点，未交代是搜索策略、定理证明还是反例构造，也无法判断通用推理与密码学专用优化的贡献。\n【证据强度】证据仅为一句媒体转述，缺少漏洞类型、复现实验、同行评议与影响评估；“未发布模型”使外部核验困难，不能据此认定加密体系已被实质攻破。\n【原文核验】若追原文，先核查涉及哪些算法或数学假设、是否给出可复现反例与攻击复杂度；再查是否联系厂商、披露时间线及独立专家复核。",
+      "inspiration": "对电池预警没有直接迁移价值；可借鉴的是用大模型搜索既有数学或物理假设的反例与失效边界，而非当作预测模型。若做 AI4S，应重视可验证反例与负责任披露流程。"
+    },
+    {
+      "id": "e2b1a6e7a129",
+      "title_zh": "超33.5亿元、含半固态电池的2GWh磷酸铁锂储能项目招标",
+      "title_orig": "超33.5亿元！含半固态电池！2GWh磷酸铁锂储能项目招标 - 上海有色金属网",
+      "source": "Google News · 储能电站 中标 投产",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9uOG9yTEFBRXliNmdQNHR2Si1EeWlkbi1fRUFCXzVzY3JfcHh3c2xTeWVDbzh2X2MzZ0JRSm9BWVJBc2xKa2xXSnMxQkNXZWZKbnBBTW5hUG1Lby1sTWV4OVk5Vkw4N3plQkxBZVBzXzAwQQ?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-04",
+      "score": 2.8,
+      "tags": [
+        "储能招标",
+        "磷酸铁锂",
+        "半固态电池",
+        "GWh级项目"
+      ],
+      "tldr": {
+        "problem": "GWh级磷酸铁锂储能项目招标，涉及半固态电池配置",
+        "method": "仅披露项目规模、金额与电池类型，未见技术方案与招标细则",
+        "takeaway": "2GWh、超33.5亿元、含半固态电池；无其他量化指标"
+      },
+      "conditions_and_metrics": "2GWh磷酸铁锂储能项目；总金额超33.5亿元；明确含半固态电池；来源为上海有色金属网，发布日期2026-12-04；⚠️摘要未披露招标人、电池规格、循环寿命、效率、安全标准、并网条件与中标结果。",
+      "deep_dive": "【核心实现】这是一条招标信息：2GWh磷酸铁锂储能项目，金额超33.5亿元，并明确包含半固态电池。文本未说明是电芯采购、系统集成还是EPC，也未交代半固态电池的容量占比与技术路线。\n【证据强度】仅有金额、规模与“含半固态电池”三个事实，缺少招标人、技术规范、安全要求、循环寿命和并网参数，无法判断是实质性技术升级还是配置层面的宣传点。\n【原文核验】打开原文先核查：半固态电池的具体用量与供应商要求；招标范围是否包含PCS、EMS、消防与并网，以及安全标准和质保条款。",
+      "inspiration": "对储能产业认知有信号价值：半固态电池开始进入GWh级招标表述，但单凭标题不能作为技术判断；若做研究选题，应追踪其在真实电站中的热安全、循环衰减与系统集成验证。"
+    },
+    {
+      "id": "40a07bd384e2",
+      "title_zh": "【交大金课】张旻：器官系统整合课程——呼吸系统",
+      "title_orig": "【交大金课】张旻：器官系统整合课程-呼吸系统 - 上海交通大学 新闻网",
+      "source": "Google News · 本科 课程 教学",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0wLU1vRHBhSHFRT2hGSmY4MHhIV0s3U055clczNnc2OGJwMGp1TWc1TEc4dUdKeUNCbWptMkR3U29VV0lDUVZoVi1yN3VGY0stU2VoTExPblFPWWFsS25GUWZka0Rkdw?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-03",
+      "score": 2.6,
+      "tags": [
+        "器官系统整合课程",
+        "医学本科教学",
+        "课程改革"
+      ],
+      "tldr": {
+        "problem": "医学本科以学科分割授课，学生难以建立呼吸系统整体认知",
+        "method": "⚠️ 摘要未披露具体整合方式、课时分配与教学组织",
+        "takeaway": "摘要未给量化指标，仅有课程名称与主讲人信息"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露任何可核验事实：无课程学时、班级规模、整合模块清单、PBL/CBL 占比、考核方式、学生成绩或满意度对比数据。仅可知：来源为上海交通大学新闻网“交大金课”栏目，主讲人张旻，主题为器官系统整合课程中的呼吸系统模块，发布日期 2026-12-03。",
+      "deep_dive": "【核心实现】从标题可判断，该课程属于医学教育里“以器官系统为中心”替代“以学科为中心”的整合范式；呼吸系统模块通常需要把解剖、生理、病理、药理与临床呼吸科内容打通。但摘要没给出任何落地细节：整合是纵向还是横向、由谁牵头协调、临床案例如何嵌入，均不清楚。\n【证据强度】零证据。整篇内容只有标题、栏目名与主讲人姓名，属于典型的校园宣传通稿体裁，既无课程设计框架图示，也无学生成绩、执业医师考试通过率或评教分数等任何佐证。这类“金课”报道的说服力完全依赖正文细节，而正文当前缺失。\n【原文核验】若下载原文，先看两处：一是有没有给出整合课程的具体模块地图与各学科课时比例（这是判断是真正的课程整合还是把几门课简单合并的关键）；二是有没有学生评价或考核数据的横向对比（整合班 vs 传统班）。若无这两项，则只是宣传稿。",
+      "inspiration": "对你的电池预警研究几乎零关联；唯一可迁移的是“以问题/系统为中心”重组课程内容的思路，若你要设计储能安全或电池管理的跨学科课程，可参考其模块整合逻辑，但必须先拿到原文确认它不是贴标签式改革。"
+    },
+    {
+      "id": "ef993b251a31",
+      "title_zh": "电力市场化改革深入推进，储能如何构建收益护城河",
+      "title_orig": "电力市场化改革深入推进 储能何以构建收益护城河 - Sohu",
+      "source": "Google News · 储能政策（国家能源局）",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSkpEMVl6R0lGUmtpNnA1eHFRM3FvRzFMUmotMlZMdEVrLXJsZHlkckdYZU5tM1BmbUsweUFEN3lUdU1mMEpfZHlySDUtVG5Mbk0tX1JFY0VlZ2VQNV9LU2VKOHUzUXBZUkROMDBFeUg1Z29qWWdkZzNralV1a2NBTk1pY29UYmJNSGNrdQ?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-03",
+      "score": 2.5,
+      "tags": [
+        "电力市场化",
+        "储能收益模式",
+        "政策评论"
+      ],
+      "tldr": {
+        "problem": "电力市场化改革推进下，储能缺乏稳定的收益模式，投资回收预期不明",
+        "method": "媒体评论或政策解读类文章，未披露具体分析框架、测算模型或案例数据",
+        "takeaway": "摘要未给量化指标，仅标题可判断主题方向"
+      },
+      "conditions_and_metrics": "⚠️ 抓取内容只有标题，没有正文。可确认的信息只有：信息来源为 Google News 聚合的储能政策类新闻（标注国家能源局）、发布方 Sohu、日期 2026-12-03。未披露任何省份、现货市场规则条款、容量补偿标准、峰谷价差、辅助服务品种或 IRR/回收期数字。",
+      "deep_dive": "【核心实现】从标题看，文章应围绕电力现货、辅助服务、容量补偿等市场化机制，讨论储能电站的收益组合与风险对冲；但摘要未提供任何机制设计细节、地区差异或商业模型。\n【证据强度】证据强度接近零：无正文、无数据、无引用文件编号，属新闻聚合条目而非可核验分析。标题中的“护城河”是典型的商业修辞，不能作为判断政策走向的依据。\n【原文核验】若决定打开原文，先核查两点：一是它是否引用具体省级现货市场规则或容量电价文件（及其生效时间），二是是否给出任何价差、调用小时数或收益率测算；如果两点都只有定性表述，可直接放弃。",
+      "inspiration": "对科研选题几乎无直接约束力，只能当作“储能收益机制仍是政策痛点”的信号；若要转化为研究问题，需自行补齐现货价差分布、调用频次与寿命衰减耦合的经济性建模。"
+    },
+    {
+      "id": "357210768bcd",
+      "title_zh": "不可承受的工作负荷推动教师转向使用AI，报告发现",
+      "title_orig": "Unmanageable Workloads Push Faculty Toward AI Use, Report Finds",
+      "source": "Inside Higher Ed",
+      "category": "education",
+      "url": "https://www.insidehighered.com/news/faculty/teaching/2026/12/03/unmanageable-workloads-push-faculty-toward-ai-use",
+      "doi": "",
+      "authors": [
+        "Emma Whitford"
+      ],
+      "published_at": "2026-12-03",
+      "score": 2.4,
+      "tags": [
+        "教师工作负荷",
+        "AI使用",
+        "AAUP报告"
+      ],
+      "tldr": {
+        "problem": "高校教师工作量不可管理，促使他们使用AI工具",
+        "method": "美国大学教授协会（AAUP）发布报告，梳理教师使用与不使用AI的原因",
+        "takeaway": "摘要未给量化指标，仅提及报告发现工作负荷是推动因素"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露报告样本量、调查方法、受访教师类型、AI具体使用场景、使用率或任何量化对比数据；仅提及AAUP报告和发布时间。",
+      "deep_dive": "【核心实现】报道称AAUP新报告归纳了教师使用AI的多种方式，以及他们拒绝使用AI的诸多理由，核心论点是难以管理的工作负荷推动教师采用AI。\n【证据强度】文本仅为新闻简讯，没有给出调查样本量、应答率、使用率分布或质性访谈细节；无法判断结论的代表性和因果强度，也未区分学科、院校类型或教学/科研场景。\n【原文核验】若下载报告，先核查：①调查样本量与抽样方法，是否覆盖不同职称和院校类型；②“unmanageable workloads”的具体测量指标，以及与AI使用行为之间的统计关系。",
+      "inspiration": "对教学改革的可落地参考有限；若用于论证AI工具引入，需先解决教师工作量与评价机制，否则容易把技术当成负荷转嫁工具。建议仅作为背景引用，不宜作为核心证据。"
+    },
+    {
+      "id": "dee5e5609880",
+      "title_zh": "宁夏如真强联（平罗县）200MW/400MWh共享储能电站并网发电",
+      "title_orig": "宁夏如真强联（平罗县）200MW/400MWh共享储能电站项目顺利并网发电 - 碳索储能网",
+      "source": "Google News · 储能电站 中标 投产",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1lazBVLTZtczEyWmRsaHBoSUVPT3pxNXdoU1N0SThrcE4wMEVrYkxuX2dGNlF3RDJkMHBvRnlwS3BZa0d1ckRGMndUbU00SmJOYVNMSl9scnhQU3NIOVM0?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-04",
+      "score": 2.3,
+      "tags": [
+        "共享储能",
+        "并网投运",
+        "宁夏平罗",
+        "项目简讯"
+      ],
+      "tldr": {
+        "problem": "西北新能源消纳压力下的共享储能容量配置与并网落地",
+        "method": "项目级工程投运：建设200MW/400MWh共享储能电站并接入电网（技术路线未披露）",
+        "takeaway": "摘要仅给出规模与“顺利并网发电”事实，无任何量化运行或经济指标"
+      },
+      "conditions_and_metrics": "明确事实：规模200MW/400MWh（2小时时长）；地点宁夏石嘴山市平罗县；模式为共享储能；状态为并网发电；来源为碳索储能网通稿。⚠️ 未披露电芯体系、PCS/EMS配置、并网电压等级、投资额、容量租赁或调峰调用收益机制、消防与热失控防护设计。",
+      "deep_dive": "【核心实现】一条项目投产简讯：宁夏平罗县200MW/400MWh共享储能电站建成并网，除此之外没有给出任何技术或商业细节。\n【证据强度】证据强度极低——无电芯体系（锂电/液流/混合）、无PCS与EMS架构、无投资与收益模型、无并网电压等级与年调用次数，甚至连业主与EPC分工都未说明，属于典型“里程碑通稿”，只能作为项目库条目，不能作为技术依据。\n【原文核验】若打开原文，优先核查两点：一是是否披露储能技术路线与消防设计（PACK级探测、气体灭火+水消防、可燃气体排风）；二是是否提到容量租赁/容量补偿的具体计价方式与当地调峰调频调用规则——这两项才决定项目真实经济性。",
+      "inspiration": "对电池预警与寿命预测研究几乎无信息增量，唯一价值是作为“共享储能2小时项目”样本累积区域装机节奏；可用于产业教学案例（容量租赁商业模式），不值得精读全文。"
+    },
+    {
+      "id": "6e68ed29f20e",
+      "title_zh": "全球能源市场动荡之下，中国能源保供的底气从何而来｜2026经济刻度",
+      "title_orig": "全球能源市场风浪不断，中国能源保供为何有底气？｜2026经济刻度 - 21财经",
+      "source": "Google News · 储能政策（国家能源局）",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSVdCRGJCNzdZTVhUNUpFU3o0OElnWWZmZ3UwOEhjM1dQbGg3QUZQcUV1UDRyUk1iYnBleFdaZy1WMTRtamxpb092RnhHNEtKd0l6ODBVZXFvbFRsRHU1S0pObmwzRm80T1k1czR3RlJHMzlsaW1HdEpsTEMxVHkyR1ZjYWhQTXdnX0JxMmJHWQ?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-02",
+      "score": 2.3,
+      "tags": [
+        "能源保供",
+        "电力安全",
+        "储能政策",
+        "媒体评论"
+      ],
+      "tldr": {
+        "problem": "在国际油气价格与地缘冲突冲击下，中国电力与一次能源保供体系的抗扰能力从何而来",
+        "method": "⚠️ 摘要未披露：仅有标题与栏目名，无方法论、无数据来源、无具体政策条款",
+        "takeaway": "摘要未给任何量化指标，属媒体宏观叙事，不能作为研究证据"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露任何具体数据：无发电装机结构、储能并网与调用小时数、跨省输电通道容量、煤电容量补偿标准、LNG 长协比例或时间节点。可识别的信息仅有来源（Google News·国家能源局方向）与发布日期 2026-12-02。",
+      "deep_dive": "【核心实现】文本未提供任何实现路径，仅为一个宏观设问式标题，指向“中国能源保供为何有底气”这一叙事框架，推测内容为煤炭产能储备、长协合同、储备气库、跨区输电与新型储能几条主线的政策式汇总，但摘要本身未展开任一条。【证据强度】证据强度接近于零：没有装机数字、没有负荷率或备用率、没有储能实际调用与利用率数据，也没有对比口径（同比、较 2021 限电时期等）。这类稿件通常引用官方口径的定性表述，无法支撑任何技术论断。【原文核验】若确需阅读，只核查两点：一是文中是否给出新型储能累计装机与实际日均调用次数（区分“建成”与“可用”）；二是保供叙事中是否提到容量电价/辅助服务补偿的具体比例，这决定储能项目收益模型是否成立。",
+      "inspiration": "可作为选题线索去追国家能源局原始文件与电力平衡数据表，用于给“储能在保供中的真实定位（调峰 vs 事故备用）”找政策依据；但此篇本身是媒体宏观评论，不能作为科研引用或工程判断的证据，价值仅限于指路。"
+    },
+    {
+      "id": "bf08cbec98c5",
+      "title_zh": "教育部：推动残疾儿童向学前和高中、高等教育两端“应上尽上”",
+      "title_orig": "教育部：推动残疾孩子向学前和高中、高等教育两端“应上尽上” - 21财经",
+      "source": "Google News · 教育部 高等教育",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdFFKYW1ubXRuSnFrYjZrR2tfY2x4VURwSTRaYXhONmNTMlJfbGI4YWFxblpxZ2doMjE3T0RtZEtMSW12WExEVUlBb21sWjU0MzQxWVNpMTdYRHFfZ2Q0TllvNzhZVWpLdjQzNXh4dGp5QVJCZ184UDNBalBYUl9KcWlnRllXZ2RrTGM4aTRCVQ?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-04",
+      "score": 2.2,
+      "tags": [
+        "教育政策",
+        "融合教育",
+        "高等教育入学"
+      ],
+      "tldr": {
+        "problem": "残疾学生在学前及高中后高等教育阶段的入学覆盖与衔接不足",
+        "method": "教育部提出两端延伸、'应上尽上'的政策方向，摘要未披露具体执行工具",
+        "takeaway": "仅有政策表态，摘要未给量化目标、资源配置或评估机制"
+      },
+      "conditions_and_metrics": "明确事实：发布主体为教育部；对象为残疾孩子；覆盖两端为学前教育和高中、高等教育；原则为“应上尽上”；来源为21财经转述。⚠️ 摘要未披露入学率目标、经费安排、支持服务标准、时间表或考核指标。",
+      "deep_dive": "【核心实现】文本只呈现政策方向：把特殊教育保障从义务教育向学前和高中、高等教育两端延伸，强调“应上尽上”。没有说明学段衔接、考试招生便利、无障碍支持或经费保障如何落地。\n【证据强度】证据仅为一句新闻标题式表述，无政策文件编号、具体条款、试点安排或统计数据支撑；无法判断是新增政策、重申目标还是会议表态。\n【原文核验】若下载原文，先核查是否引用教育部文件全称与条款，以及是否给出残疾学生各学段入学率、支持服务清单或地方执行责任分工。",
+      "inspiration": "对电池预警研究无直接用处；对高等教育教学改革仅提示无障碍与融合教育合规维度，但该简讯缺少可操作教学法或评价机制，除非做教育政策/公平研究，否则不必精读。"
+    }
+  ]
+}

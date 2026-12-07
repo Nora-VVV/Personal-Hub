@@ -1,0 +1,529 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T06:26:16+08:00",
+  "categories": [
+    {
+      "id": "battery",
+      "name": "电池与储能学术"
+    },
+    {
+      "id": "classics",
+      "name": "🏛️ 经典回溯"
+    },
+    {
+      "id": "ai",
+      "name": "AI 前沿"
+    },
+    {
+      "id": "science",
+      "name": "科学发现与 AI4S"
+    },
+    {
+      "id": "education",
+      "name": "教育教学"
+    },
+    {
+      "id": "industry",
+      "name": "储能产业"
+    }
+  ],
+  "stats": {
+    "fetched": 73,
+    "processed": 17,
+    "high_value": 2
+  },
+  "items": [
+    {
+      "id": "217c6b102399",
+      "title_zh": "MiniMax 稀疏注意力 2：面向前沿规模的硬件高效长上下文建模",
+      "title_orig": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.07395",
+      "doi": "10.48550/arXiv.2612.07395",
+      "authors": [
+        "Xunhao Lai",
+        "Vito Zhang",
+        "Yufeng Yang",
+        "Weiqi Xu",
+        "Xiaoyu He",
+        "Xiaolong Li",
+        "Yanxi Wu",
+        "Haichao Zhu",
+        "Qingliang Zhang",
+        "Da Chen",
+        "Zihang Ma",
+        "Xingyi Han"
+      ],
+      "published_at": "2026-12-04",
+      "score": 4.1,
+      "tags": [
+        "稀疏注意力",
+        "KV缓存压缩",
+        "硬件协同设计",
+        "长上下文推理",
+        "FP8内核"
+      ],
+      "tldr": {
+        "problem": "稀疏注意力虽然理论上降低了 FLOPs，但在 GPU 上受算术强度、特殊函数吞吐与访存调度制约，端到端并不加速",
+        "method": "主干分支用共享 KV 的 MQA 配合扩展 query 头与更大头维度提升算术强度；索引分支用低精度矩阵乘与 max 归约对块打分，并加 2 层 lookahead 把索引打分移出关键路径",
+        "takeaway": "部署于 MiniMax-M4 全部注意力层，逐 token 逐层 KV 缓存较 M3 降 4 倍；FP8 prefill 与 decoding 下稀疏注意力吞吐分别为 MSA 的 4.48 倍与 8.00 倍"
+      },
+      "conditions_and_metrics": "实测平台：MiniMax-M4 全注意力层部署，对比基线为 MiniMax-M3 / MSA；指标：KV 缓存降 4×，稀疏注意力 TFLOP/s 提升 4.48×（FP8 prefill）与 8.00×（decoding）；配套自研 kernel（稀疏注意力、Top-k 选择、KL loss）与 MagiSparse 上下文并行系统。⚠️ 摘要未披露模型参数量、上下文长度、稀疏率、下游长上下文基准精度，也未给出加速比对应的绝对吞吐数值。",
+      "deep_dive": "【核心实现】把稀疏注意力的瓶颈从“算得少”改成“算得值”：主干用共享 KV 的 MQA 拉高每字节 KV 的算术强度，把 softmax 指数运算成本摊薄；索引分支把块打分简化为多头 logits 取 max，只用低精度矩阵乘和 max 归约，键端再用可学习的 softmax pooling 压缩；2 层 lookahead 让 indexer 提前读取更早的隐状态，使索引打分与 KV 加载脱离关键路径，从而在解码阶段可以整块 offload KV 缓存。系统层配 Top-k 选择与 KL loss 专用 kernel，训练侧用 MagiSparse 做因果负载均衡与 mask 感知的分层 KV 通信重叠。\n【证据强度】证据属于工业级强证据：真实旗舰模型全层部署 + 相对基线的量化吞吐与缓存压缩比，不是仿真。但摘要只报了速度，完全没有报长上下文检索/推理精度、稀疏率与质量之间的权衡曲线，也没有消融证明 indexer 的 max-of-logits 打分与 learned pooling 各自贡献多少——这是全篇最大的信息缺口。\n【原文核验】打开 PDF 先找两处：① 精度与加速的联合曲线（不同 top-k/稀疏率下 long-context benchmark 的掉点），确认 4.48×/8.00× 是否在质量无损点测得；② indexer 的召回率评估与 2 层 lookahead 的消融表，看提前打分带来的“选错块”代价如何被量化。",
+      "inspiration": "对电池时序预警的直接可迁移性有限——它优化的是 GPU kernel 与 KV 访存，而不是小样本退化建模。真正值得借鉴的是思路层面：把“索引/路由”做成极低精度、脱离关键路径的粗筛分支，再用高精度主干精算，这个两级架构可以类比到长序列多传感器电池数据的粗筛-精算预警管线，以及边缘端在线 SOH 估计的分层计算调度。"
+    },
+    {
+      "id": "d056593b9f2d",
+      "title_zh": "PokéWorld：为长达数小时的角色扮演游戏训练视频世界模型",
+      "title_orig": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.07628",
+      "doi": "10.48550/arXiv.2612.07628",
+      "authors": [
+        "Minhyuk Hwang",
+        "Joonghyuk Shin",
+        "Jaesik Park"
+      ],
+      "published_at": "2026-12-04",
+      "score": 4.0,
+      "tags": [
+        "视频世界模型",
+        "长上下文",
+        "状态保持",
+        "闭环评测"
+      ],
+      "tldr": {
+        "problem": "视频世界模型难以在数小时交互中保持与远距离历史一致的剧情和状态。",
+        "method": "构建带程序状态标注的 PokéLogic 基准，并提出短视频预训练、有状态训练、成对 rollout 三阶段配方。",
+        "takeaway": "同骨干同数据下，搭档回忆由31%升至91%，历史得分由1%升至86%。"
+      },
+      "conditions_and_metrics": "对象为 Pokémon Emerald 数小时游玩；PokéLogic 基于带程序状态标注的游戏过程，测试输入效果、状态保持与历史依赖事件；闭环从记录历史初始化；对比同骨干、同数据、同训练步数的标准训练；搭档回忆31%→91%，历史得分1%→86%。⚠️ 摘要未披露模型骨干、数据规模、算力与通用视频质量指标。",
+      "deep_dive": "【核心实现】把长上下文游戏逻辑失败归因于标准训练缺少状态承载与反事实结果约束；构建带程序状态标注的 PokéLogic，并采用三阶段配方：短视频预训练、贯穿整段通关的有状态训练、从两条要求不同结局的历史分别自 rollout 的成对训练。\n【证据强度】摘要给出同骨干、同数据、同训练步数的闭环对比，搭档回忆31%→91%、历史得分1%→86%，但未给视频生成质量、各阶段消融贡献和跨游戏泛化；模型规模与训练成本缺失。\n【原文核验】下载全文先查三阶段消融表，确认提升是否来自有状态训练而非数据泄漏；再查闭环测试的初始化历史长度与“历史得分”判定细节。",
+      "inspiration": "对电池时序预测有方法迁移价值：SOH/RUL 同样依赖远历史与路径，可借鉴“有状态训练+成对反事实 rollout”检验模型是否真正使用早期工况；但不能直接套用视频世界模型，需改造成状态空间或序列模型并接入电化学约束。"
+    },
+    {
+      "id": "80308ae36774",
+      "title_zh": "FedRACE-P：面向异构银行资产组合的风险校准个性化联邦学习",
+      "title_orig": "FedRACE-P: Risk-Calibrated Personalized Federated Learning for Credit Risk under Heterogeneous Bank Portfolios",
+      "source": "arXiv cs.LG (算法与时序精选)",
+      "category": "ai",
+      "url": "https://arxiv.org/abs/2612.06331",
+      "doi": "10.48550/arXiv.2612.06331",
+      "authors": [
+        "Zhaoen Qu, Lei Zhang"
+      ],
+      "published_at": "2026-12-07",
+      "score": 3.8,
+      "tags": [
+        "联邦学习",
+        "概率校准",
+        "风险尾部损失",
+        "分布漂移"
+      ],
+      "tldr": {
+        "problem": "联邦平均优化平均损失，但放贷决策更怕概率失准与高敞口漏违约。",
+        "method": "FedRACE-P：敞口加权尾部损失+Brier正则+按贷款方风险设界的聚合+近端本地适配+本地单调校准。",
+        "takeaway": "SBA实测AUPRC 0.4357→0.4557、AUROC 0.8330→0.8386；GMSC上ECE 0.119→0.017、ES90 0.672→0.415。"
+      },
+      "conditions_and_metrics": "数据：216,782笔美国SBA 7(a)成熟贷款，天然分属20家真实放贷机构；严格时间外推（2010-2016训练/2017验证/2018-2019测试）。基准：3个公开信用数据集，5-50客户端、3档Dirichlet异构度、消融、分层配对推断。增益95%分层区间不含零。⚠️摘要未披露通信/计算开销与逐机构胜负分布。",
+      "deep_dive": "【核心实现】不做新网络，而是把五个已有组件按信用决策的代价结构重组：客户端本地用敞口加权尾部损失＋Brier正则训练，服务器端聚合权重按贷款方风险上界截断以抑制高风险机构带偏全局模型，本地再做近端约束适配与单调校准，使输出PD可直接进决策。\n【证据强度】证据强于多数FL论文：真实机构边界＋严格时间外推＋分层配对区间，比合成Non-IID划分可信得多。但摘要未给集中式训练上界对比、未拆解校准项与尾部项各自贡献多少、未报逐客户端方差、也未说明违约标签成熟期与时序标签泄漏的处理。\n【原文核验】先看消融表确认ECE改善是校准层还是聚合规则带来的；再看逐机构结果图，判断增益是否只由少数大敞口机构撑起；最后查2018-2019测试窗的分布代表性说明。",
+      "inspiration": "能迁移，且是少见的“评估协议”层面的借鉴：车队/电站级个性化联邦＋概率输出校准（ECE、可靠性曲线）＋非对称代价的尾部加权损失，正好对应热失控漏报代价远高于误报、跨电站工况漂移下的预警概率可信度问题；其“按自然机构边界+时间外推评估”的做法，比合成Non-IID划分更该被电池FL论文抄走。"
+    },
+    {
+      "id": "8843d17163d5",
+      "title_zh": "ORGWorld：在仿真企业环境中评测 AI 智能体作为协作同事的可靠性",
+      "title_orig": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.04464",
+      "doi": "10.48550/arXiv.2612.04464",
+      "authors": [
+        "Yingpeng Ma",
+        "Yifei Leng",
+        "Yixin Huang",
+        "Yurun Chen",
+        "Chiyu Song",
+        "Shudong Liu",
+        "Jianing Zhao",
+        "Pu Shi",
+        "Xinyi Yang",
+        "Yafu Li",
+        "Jianhao Yan",
+        "Yun Luo"
+      ],
+      "published_at": "2026-12-02",
+      "score": 3.8,
+      "tags": [
+        "智能体基准",
+        "长时程任务",
+        "多智能体协作",
+        "企业仿真",
+        "可靠性评测"
+      ],
+      "tldr": {
+        "problem": "现有智能体基准无法证明其能否在时限与事件扰动下独立承担完整组织的职责",
+        "method": "构建56个9小时工作日仿真公司，含9套业务系统、员工手册与15名模拟同事，任务含跨部门依赖，并以程序化方式校验业务结果与违规行为",
+        "takeaway": "18个前沿模型中仅Claude Fable 5.2解决69.6%、Gemini 4 Carbon 55.4%，13个模型低于20%"
+      },
+      "conditions_and_metrics": "仿真环境：56家公司×9小时工作日；每环境9个业务系统、1本手册、15名模拟同事；任务=常规运营职责+仅同事可完成的跨部门子任务；判定=全部职责完成且零违规（业务结果、禁止动作、时间约束三重程序化校验）；基线为18个前沿模型，最优69.6%整体解决率。",
+      "deep_dive": "【核心实现】把“组织工作”拆成可程序化判定的约束集合：智能体需从手册与事件流推断义务、在条件变化时重排优先级、并通过同事补齐自身无法完成的依赖子任务；环境以9套业务系统+15个模拟同事支撑跨部门流程链路，成功定义为全职责完成且无禁止动作。\n【证据强度】证据主要是18个模型的端到端解决率分布（69.6%→低于20%的长尾），呈现能力断层，这比单一任务成功率更有说服力；但摘要未披露各模型的token/步数预算、重试次数、是否人工提示工程调优，也未给失败模式分类（是优先级调度失败还是协作通信失败），缺少按能力维度的消融。\n【原文核验】打开PDF先看两处：一是评测协议表——时间约束如何计时、超时与部分完成如何计分；二是失败归因图——69.6%之外的失败究竟集中在跨部门依赖等待还是违规动作。",
+      "inspiration": "与电池预警不直接相关，但“程序化校验业务结果+禁止动作+时间约束”的评测范式可迁移：把BESS热失控预警智能体也按“必须提前报警、不得误报越限、事件到达时须重排优先级”来打分，比单一RMSE/AUC更接近真实运维可靠性。"
+    },
+    {
+      "id": "62c5a8bf9a52",
+      "title_zh": "SpatialCell-JEPA：病理基础模型的细胞嵌入是否已经编码了邻域上下文？",
+      "title_orig": "SpatialCell-JEPA: do pathology foundation-model cell embeddings already encode neighborhood context?",
+      "source": "arXiv cs.LG (算法与时序精选)",
+      "category": "ai",
+      "url": "https://arxiv.org/abs/2612.06501",
+      "doi": "10.48550/arXiv.2612.06501",
+      "authors": [
+        "Sunho Park, Max Van Belkum, Minji Kim, Jean R. Clemenceau, Seock-Jin Chung, Yoon Ho Choi, Sung Hak Lee, Tae Hyun Hwang"
+      ],
+      "published_at": "2026-12-07",
+      "score": 3.4,
+      "tags": [
+        "JEPA",
+        "病理基础模型",
+        "空间上下文",
+        "阴性结果"
+      ],
+      "tldr": {
+        "problem": "病理基础模型的单细胞嵌入是否已内含邻域空间上下文，再叠加邻域建模还有无增益",
+        "method": "JEPA式预测器从邻域细胞的冻结嵌入回归目标细胞自身嵌入，并加入异方差噪声项",
+        "takeaway": "无提升：macro-F1 0.619 vs 0.616，8种设置差异均在±0.011内（90%置信）"
+      },
+      "conditions_and_metrics": "数据为12张Visium HD切片上的H&E图像，按患者留出做细胞分型；logistic与非线性探针×裁剪尺寸共8种设置；macro-F1 0.619（邻域估计）vs 0.616（细胞自身嵌入）；换第二个基础模型差-0.0022；注意力仅用到36个上下文细胞中约7个，加权平均距离在裁剪半宽内；另按8近邻是否同型做诊断分组（使用参考标签）。",
+      "deep_dive": "【核心实现】用JEPA的预测目标训练一个预测器，从邻域细胞的冻结基础模型嵌入回归目标细胞自身的嵌入，异方差噪声项用于表达估计不确定度；评测采用患者留出的12张Visium HD切片细胞分型，并附两组机制性测量：预测器注意力的空间分布，以及“编码器只看细胞及周边patch”的细胞独有嵌入对照。\n【证据强度】结论是明确的阴性结果，且论证比常见阴性报告扎实：8种探针/裁剪组合的差值均落在±0.011（90%置信）内，换第二个基础模型仅差-0.0022，说明不是单模型调参偶然。缺失项：无跨器官/跨染色中心泛化、未测试非冻结微调或更大感受野编码器、也未在下游任务（分割、预后）上验证；“邻域估计是邻域读数而非细胞副本”这一关键论断只在分型任务上间接成立。\n【原文核验】打开PDF先看注意力权重随距离的分布图，确认“约7/36细胞、加权距离在半宽内”是怎么算的；再看8近邻同型分组诊断中“无邻居同型”子集的样本量与非线性探针的具体形式，判断局部差异结论的稳健性。",
+      "inspiration": "可迁移的是实验设计而非算法：若你打算在冻结特征（如预训练时序模型的embedding）上再堆一个多传感器/邻域上下文模块，先做这类带置信区间的零假设对照——上下文很可能已被编码，叠加收益只是噪声；对电池预警的直接价值有限。"
+    },
+    {
+      "id": "624cc0366b7a",
+      "title_zh": "ViSNet-PIMA：增强非局部相互作用建模以用于从头生物分子计算与模拟",
+      "title_orig": "Enhancing non-local interaction modelling for ab initio biomolecular calculations and simulations with ViSNet-PIMA",
+      "source": "Nature Machine Intelligence",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s42256-026-01367-w",
+      "doi": "",
+      "authors": [
+        "Taoyong Cui",
+        "Zihan Wang",
+        "Zhengyang Wang",
+        "Xin Sun",
+        "Tong Wang"
+      ],
+      "published_at": "2026-12-07",
+      "score": 3.4,
+      "tags": [
+        "ViSNet-PIMA",
+        "长程相互作用",
+        "生物分子模拟"
+      ],
+      "tldr": {
+        "problem": "生物分子从头计算中长程原子相互作用建模不足，能量与力预测误差偏高。",
+        "method": "提出ViSNet-PIMA模型，学习原子间非局部/长程相互作用，并集成到高级模拟框架。",
+        "takeaway": "摘要称跨多种蛋白质结构能量与力预测误差降低超50%，但未给具体指标与基线。"
+      },
+      "conditions_and_metrics": "研究对象为多种蛋白质结构；任务为从头生物分子能量与力预测；模型集成到高级模拟框架；量化声称误差降低超过50%。⚠️ 摘要未披露具体数据集、训练/测试划分、对比基线、误差指标定义（MAE/RMSE）、模型规模、消融实验与计算成本。",
+      "deep_dive": "【核心实现】摘要给出的路线是ViSNet-PIMA在几何深度学习模型中增强原子间非局部/长程相互作用建模，再嵌入高级模拟框架，用于预测生物分子能量与力。PIMA的具体结构、长程项如何参数化、是否引入物理约束均未说明。\n【证据强度】只有一句“误差降低超50%”的总体声称，未说明是能量还是力分量、何种误差指标、与哪些基线比较，也未见跨蛋白家族泛化或消融证据。以Nature Machine Intelligence的篇幅看，摘要信息量明显不足，不能据此判断提升是否来自长程模块本身。\n【原文核验】下载全文后先查能量/力误差的主表或主图，确认50%降低对应的指标、基线和测试集划分；再查长程相互作用模块的消融实验与计算开销，判断是否只是增加感受野或参数量带来的收益。",
+      "inspiration": "对电池SOH/RUL预警无直接迁移价值，不宜强行关联；若你做电解液/界面机器学习势或跨尺度模拟，可关注其长程相互作用设计，但仅凭摘要不足以复现或评估其可靠性。"
+    },
+    {
+      "id": "a818ee03f5db",
+      "title_zh": "CVgen-multi：探索多样生物分子构象转变的自适应多维框架",
+      "title_orig": "CVgen-multi: an adaptive multidimensional framework for exploring diverse biomolecular conformational transitions",
+      "source": "Nature Computational Science",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s43588-026-01095-6",
+      "doi": "",
+      "authors": [
+        "Wenhui Shen",
+        "Xinghua Shi"
+      ],
+      "published_at": "2026-12-07",
+      "score": 3.3,
+      "tags": [
+        "AI4S",
+        "分子构象转变",
+        "采样框架"
+      ],
+      "tldr": {
+        "problem": "生物分子构象转变路径多样，难以同时利用结构与能量信息进行广谱采样。",
+        "method": "提出CVgen-multi自适应多维框架，融合结构与能量信息映射分子转变路径。",
+        "takeaway": "在484种蛋白上刻画采样模式，并给出SARS-CoV-2刺突蛋白重折叠轨迹；摘要未给量化指标。"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体量化指标、基线对比、采样效率/覆盖率或实验验证；仅提及整合结构与能量信息、覆盖484种蛋白，以及SARS-CoV-2刺突蛋白的重折叠轨迹。",
+      "deep_dive": "【核心实现】CVgen-multi用自适应多维框架把结构信息与能量信息联合起来，生成并映射生物分子构象转变路径，而非只做静态结构预测；应用层面遍历484种蛋白并给出SARS-CoV-2刺突蛋白的重折叠轨迹假设。\n【证据强度】摘要只给应用范围与定性发现，未给采样覆盖率、路径自由能误差、与增强采样/MD基线对比，也没有实验或独立数据验证；“plausible trajectory”仍是计算推测。\n【原文核验】打开PDF先查484种蛋白的基准与评价指标（是否覆盖已知构象、路径是否可复现），再查SARS-CoV-2刺突蛋白轨迹的力场/采样设置及作者对不确定性的讨论。",
+      "inspiration": "对电池预警无直接迁移价值；可借鉴其“结构+能量”联合约束和多维自适应采样思路，用于退化路径与多工况状态空间探索，但前提是原文量化验证扎实。"
+    },
+    {
+      "id": "0b0feb0454f5",
+      "title_zh": "西藏储能容量电价190元/千瓦·年：4小时折算居全国第二，枯水期电量补偿0.321元/千瓦时全国最高",
+      "title_orig": "西藏储能容量电价190元每千瓦年 4小时折算居全国第二 枯水期电量补偿0.321元每度全国最高 - https://www.gessey.com/",
+      "source": "Google News · 新型储能政策",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1vYTBtc2FwNEJXRlVWNkdqNDVsUUpaMnFjdzVwQXdRYmdUdmpJVnV4RnZKR3g1THZsTi1sbDFoM3drQTZoM09IdC16S3FkTmM?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-03",
+      "score": 3.3,
+      "tags": [
+        "储能政策",
+        "容量电价",
+        "西藏",
+        "收益模型"
+      ],
+      "tldr": {
+        "problem": "西藏明确储能容量与枯水期电量补偿标准，厘清当地储能项目收益边界。",
+        "method": "以容量电价190元/千瓦·年和枯水期电量补偿0.321元/千瓦时形成两部制收益信号。",
+        "takeaway": "4小时折算容量电价居全国第二，枯水期电量补偿为全国最高；摘要未给项目IRR或调用细则。"
+      },
+      "conditions_and_metrics": "明确事实：西藏储能容量电价190元/千瓦·年；按4小时折算居全国第二；枯水期电量补偿0.321元/千瓦时、称全国最高；发布日期2026-12-03。⚠️ 摘要未披露适用项目规模、调用次数、结算规则与资金来源。",
+      "deep_dive": "【核心实现】消息给出西藏储能两部制补偿价格：容量电价190元/千瓦·年，枯水期电量补偿0.321元/千瓦时，并以4小时系统折算比较全国排名，核心是把固定容量可用性与枯水期放电电量分开计价。\n【证据强度】目前仅见媒体标题/简讯，缺少正式政策文号、适用项目清单、容量电价计算基数、考核与结算条件；无法据此判断项目真实现金流，也未给出调用小时数、利用率或IRR测算。\n【原文核验】下载或查原文应先核对容量电价是否按可用容量还是并网容量计费、是否与调度调用/考核挂钩，以及枯水期电量补偿的适用月份、上限电量和结算优先级。",
+      "inspiration": "对科研选题的反向约束很直接：储能BESS寿命与预警模型不能只算循环老化，应把容量补偿、枯水期电量补偿和调度考核纳入收益-退化联合优化；若做电站复盘，可核查政策激励下是否存在高SOC待命或深度放电加剧衰减。"
+    },
+    {
+      "id": "1b696fdfe594",
+      "title_zh": "基于学习的能量收集物联网设备计算卸载",
+      "title_orig": "Learning-Based Computation Offloading for IoT Devices With Energy Harvesting",
+      "source": "IEEE Transactions on Vehicular Technology · 2019 · 被引612",
+      "category": "classics",
+      "url": "https://doi.org/10.1109/tvt.2018.2890685",
+      "doi": "10.1109/tvt.2018.2890685",
+      "authors": [
+        "Minghui Min",
+        "Liang Xiao",
+        "Ye Chen",
+        "Peng Cheng",
+        "Di Wu",
+        "Weihua Zhuang"
+      ],
+      "published_at": "2019-01-01",
+      "score": 3.3,
+      "tags": [
+        "移动边缘计算",
+        "能量收集",
+        "强化学习",
+        "计算卸载"
+      ],
+      "tldr": {
+        "problem": "物联网设备在能量收集下如何动态选择边缘节点与卸载率以平衡能耗、时延和任务丢弃",
+        "method": "提出基于强化学习的卸载策略，无需已知MEC/能耗/时延模型，并用深度RL加速学习",
+        "takeaway": "仿真显示相比基准方案降低能耗、时延和任务丢弃率并提升效用；摘要未给具体数值"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体实验工况或量化指标；仅说明仿真采用无线功率传输供能的IoT设备，提供能耗、时延、效用的性能界，对比基准卸载方案。",
+      "deep_dive": "【核心实现】将计算卸载建模为马尔可夫决策过程，用RL根据电池电量、历史传输速率和预测能量收集量选择边缘设备和卸载率，摆脱对MEC模型、能耗模型和时延模型的依赖；深度RL仅用于加速收敛。\n【证据强度】摘要仅给出仿真验证和性能界，未提供真实测试床、跨设备泛化或与最优策略的量化差距；电池模型简化，未考虑老化与温度影响。\n【原文核验】打开PDF先核查仿真参数表（能量收集功率、任务到达分布、电池容量）和基准方案设置；再查图5-7的效用对比曲线，确认提升是否在动态场景下统计显著。",
+      "inspiration": "站在2026年看，其“无模型RL”思想仍可借鉴到电池储能系统的在线能量调度，但简化电池模型和纯仿真验证已不足以支撑电池预警研究；可结合数字孪生和真实老化数据重做验证。"
+    },
+    {
+      "id": "b94685f54046",
+      "title_zh": "简单3D姿态特征可支撑人类与机器的社交场景理解",
+      "title_orig": "Simple three-dimensional pose features support human and machine social scene understanding",
+      "source": "Nature Machine Intelligence",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s42256-026-01347-0",
+      "doi": "",
+      "authors": [
+        "Wenshuo Qin",
+        "Leyla Isik"
+      ],
+      "published_at": "2026-12-07",
+      "score": 3.0,
+      "tags": [
+        "3D姿态",
+        "社交场景理解",
+        "人机对齐"
+      ],
+      "tldr": {
+        "problem": "机器理解人类社交互动常依赖复杂视觉模型，关键特征不明确。",
+        "method": "对比简单3D姿态特征与多数视觉模型对人类社交互动判断的预测能力。",
+        "takeaway": "姿态特征预测人类判断优于多数视觉模型，并能提升模型与人类社交感知对齐；摘要未给量化指标。"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体数据集、姿态提取方法、对比视觉模型清单及预测精度/对齐提升幅度；仅称简单3D姿态特征在预测人类社交互动判断上优于多数视觉模型，并可改善模型与人类社交感知的对齐。",
+      "deep_dive": "【核心实现】用简单3D人体姿态特征作为社交场景表征，直接预测人类对社交互动的判断，并与多种视觉模型比较；主张低维姿态信息已能承载关键社交线索，而非依赖高容量视觉表征。\n【证据强度】摘要只给出“优于多数视觉模型”的方向性结论，未披露数据集规模、标注方式、姿态提取误差、对比模型清单及具体精度/对齐指标，消融与跨场景泛化证据缺失。\n【原文核验】打开全文先查主结果表/图：姿态特征相对最强视觉基线的具体提升及统计显著性；再查姿态提取失败或遮挡场景下的鲁棒性分析与人类判断一致性指标。",
+      "inspiration": "对电池预警无直接迁移价值；但“低维、可解释特征可能胜过复杂模型”的思路可提醒在SOH/RUL与故障诊断中先做特征有效性对照，而非默认堆叠大模型。"
+    },
+    {
+      "id": "f397e2abdc1c",
+      "title_zh": "什么造就了优秀的研究型大语言模型？",
+      "title_orig": "What makes a good research-oriented large language model?",
+      "source": "Nature Machine Intelligence",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s42256-026-01354-1",
+      "doi": "",
+      "authors": [
+        "Haoling Zhang",
+        "Jesper Tegnér"
+      ],
+      "published_at": "2026-12-07",
+      "score": 2.8,
+      "tags": [
+        "科研LLM",
+        "AI4S",
+        "模型评价"
+      ],
+      "tldr": {
+        "problem": "如何界定并评价面向科研的大语言模型能力，避免泛化 benchmark 失真",
+        "method": "⚠️ 仅标题，未披露分析框架、评估维度或实验方法",
+        "takeaway": "⚠️ 无摘要，无法判断结论或量化证据"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体实验工况或量化指标；仅知来源为 Nature Machine Intelligence、在线日期 2026-12-07，正文类型、作者与评估任务集均未知。",
+      "deep_dive": "【核心实现】标题指向“研究型 LLM 的优劣标准”，可能讨论科研场景下的能力维度、评估范式或使用规范；但仅凭标题无法确认是评论文章、综述还是提出新基准。\n【证据强度】无摘要与正文，证据强度不可评估；评估任务覆盖、模型对比基线、专家评审一致性、跨学科泛化等关键细节均缺失。\n【原文核验】若下载全文，先核查是否给出可操作的评估框架与任务集，而非仅观点性讨论；再查是否包含多学科真实科研任务上的模型对比与失败案例分析。",
+      "inspiration": "对 AI4S 中科研 LLM 的选型与评价有潜在参考价值，但仅凭标题信息量不足，暂不值得优先下载；若正文提出可复现基准或评价清单，再纳入精读。"
+    },
+    {
+      "id": "40a07bd384e2",
+      "title_zh": "【交大金课】张旻：器官系统整合课程——呼吸系统",
+      "title_orig": "【交大金课】张旻：器官系统整合课程-呼吸系统 - 上海交通大学 新闻网",
+      "source": "Google News · 本科 课程 教学",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0wLU1vRHBhSHFRT2hGSmY4MHhIV0s3U055clczNnc2OGJwMGp1TWc1TEc4dUdKeUNCbWptMkR3U29VV0lDUVZoVi1yN3VGY0stU2VoTExPblFPWWFsS25GUWZka0Rkdw?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-03",
+      "score": 2.6,
+      "tags": [
+        "器官系统整合课程",
+        "医学本科教学",
+        "课程改革"
+      ],
+      "tldr": {
+        "problem": "医学本科以学科分割授课，学生难以建立呼吸系统整体认知",
+        "method": "⚠️ 摘要未披露具体整合方式、课时分配与教学组织",
+        "takeaway": "摘要未给量化指标，仅有课程名称与主讲人信息"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露任何可核验事实：无课程学时、班级规模、整合模块清单、PBL/CBL 占比、考核方式、学生成绩或满意度对比数据。仅可知：来源为上海交通大学新闻网“交大金课”栏目，主讲人张旻，主题为器官系统整合课程中的呼吸系统模块，发布日期 2026-12-03。",
+      "deep_dive": "【核心实现】从标题可判断，该课程属于医学教育里“以器官系统为中心”替代“以学科为中心”的整合范式；呼吸系统模块通常需要把解剖、生理、病理、药理与临床呼吸科内容打通。但摘要没给出任何落地细节：整合是纵向还是横向、由谁牵头协调、临床案例如何嵌入，均不清楚。\n【证据强度】零证据。整篇内容只有标题、栏目名与主讲人姓名，属于典型的校园宣传通稿体裁，既无课程设计框架图示，也无学生成绩、执业医师考试通过率或评教分数等任何佐证。这类“金课”报道的说服力完全依赖正文细节，而正文当前缺失。\n【原文核验】若下载原文，先看两处：一是有没有给出整合课程的具体模块地图与各学科课时比例（这是判断是真正的课程整合还是把几门课简单合并的关键）；二是有没有学生评价或考核数据的横向对比（整合班 vs 传统班）。若无这两项，则只是宣传稿。",
+      "inspiration": "对你的电池预警研究几乎零关联；唯一可迁移的是“以问题/系统为中心”重组课程内容的思路，若你要设计储能安全或电池管理的跨学科课程，可参考其模块整合逻辑，但必须先拿到原文确认它不是贴标签式改革。"
+    },
+    {
+      "id": "357210768bcd",
+      "title_zh": "不可承受的工作负荷推动教师转向使用AI，报告发现",
+      "title_orig": "Unmanageable Workloads Push Faculty Toward AI Use, Report Finds",
+      "source": "Inside Higher Ed",
+      "category": "education",
+      "url": "https://www.insidehighered.com/news/faculty/teaching/2026/12/03/unmanageable-workloads-push-faculty-toward-ai-use",
+      "doi": "",
+      "authors": [
+        "Emma Whitford"
+      ],
+      "published_at": "2026-12-03",
+      "score": 2.4,
+      "tags": [
+        "教师工作负荷",
+        "AI使用",
+        "AAUP报告"
+      ],
+      "tldr": {
+        "problem": "高校教师工作量不可管理，促使他们使用AI工具",
+        "method": "美国大学教授协会（AAUP）发布报告，梳理教师使用与不使用AI的原因",
+        "takeaway": "摘要未给量化指标，仅提及报告发现工作负荷是推动因素"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露报告样本量、调查方法、受访教师类型、AI具体使用场景、使用率或任何量化对比数据；仅提及AAUP报告和发布时间。",
+      "deep_dive": "【核心实现】报道称AAUP新报告归纳了教师使用AI的多种方式，以及他们拒绝使用AI的诸多理由，核心论点是难以管理的工作负荷推动教师采用AI。\n【证据强度】文本仅为新闻简讯，没有给出调查样本量、应答率、使用率分布或质性访谈细节；无法判断结论的代表性和因果强度，也未区分学科、院校类型或教学/科研场景。\n【原文核验】若下载报告，先核查：①调查样本量与抽样方法，是否覆盖不同职称和院校类型；②“unmanageable workloads”的具体测量指标，以及与AI使用行为之间的统计关系。",
+      "inspiration": "对教学改革的可落地参考有限；若用于论证AI工具引入，需先解决教师工作量与评价机制，否则容易把技术当成负荷转嫁工具。建议仅作为背景引用，不宜作为核心证据。"
+    },
+    {
+      "id": "964e05d0bfc2",
+      "title_zh": "11月45条风电政策：超16GW风光指标、超9GW绿电直连项目、废止405.3MW新能源项目、十五五规划与机制电价竞价",
+      "title_orig": "11月45条风电政策：超16GW风光指标，超9GW绿电直连项目、废止405.3MW新能源项目、十五五规划、机制电价竞价等！ - 国际风电网",
+      "source": "Google News · 储能政策（国家能源局）",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBuaE96YU5wcGdfZmJKMXVSVjBBSldlNDVMX2JqWmd5Y3RhOXVhWlB1Ulp6SklVa3cxU01HWExyWkdCVUtwU0JEQjM4TUNncm9hMmZ0XzQxUnFFdw?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-04",
+      "score": 2.3,
+      "tags": [
+        "风电政策",
+        "绿电直连",
+        "机制电价"
+      ],
+      "tldr": {
+        "problem": "风电与新能源项目指标、绿电直连和电价机制集中调整，但储能配套影响未明确",
+        "method": "政策条目汇总：汇总风光指标、绿电直连、项目废止、十五五规划与机制电价竞价",
+        "takeaway": "摘要仅列政策数量与规模，未给储能配置、并网消纳或安全约束细节"
+      },
+      "conditions_and_metrics": "明确事实：11月共45条风电政策；超16GW风光指标；超9GW绿电直连项目；废止405.3MW新能源项目；涉及十五五规划与机制电价竞价。⚠️ 未披露具体省份、项目名单、储能配比、电价水平及并网时间表。",
+      "deep_dive": "【核心实现】这是一则风电政策月度汇总，核心是把11月45条政策按风光指标、绿电直连、项目废止、十五五规划、机制电价竞价等主题打包呈现，未展开任何单项政策的适用条件与执行细则。\n【证据强度】证据仅限标题层面的数量与规模：超16GW指标、超9GW绿电直连、405.3MW废止；没有省份分布、项目清单、储能配置比例、并网消纳约束或电价测算，无法判断对储能安全与电池预警研究的实际约束。\n【原文核验】若下载原文，先核查“绿电直连”项目是否强制配置储能及容量比例；再核查废止项目的原因分类，是否涉及消纳、电价或建设滞后。",
+      "inspiration": "对电池储能研究直接价值低，仅可作为政策风向标；若关注储能配置与运行工况变化，需回到原始政策文件核实，而非依赖这则汇总标题。"
+    },
+    {
+      "id": "bf08cbec98c5",
+      "title_zh": "教育部：推动残疾儿童向学前和高中、高等教育两端“应上尽上”",
+      "title_orig": "教育部：推动残疾孩子向学前和高中、高等教育两端“应上尽上” - 21财经",
+      "source": "Google News · 教育部 高等教育",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdFFKYW1ubXRuSnFrYjZrR2tfY2x4VURwSTRaYXhONmNTMlJfbGI4YWFxblpxZ2doMjE3T0RtZEtMSW12WExEVUlBb21sWjU0MzQxWVNpMTdYRHFfZ2Q0TllvNzhZVWpLdjQzNXh4dGp5QVJCZ184UDNBalBYUl9KcWlnRllXZ2RrTGM4aTRCVQ?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-04",
+      "score": 2.2,
+      "tags": [
+        "教育政策",
+        "融合教育",
+        "高等教育入学"
+      ],
+      "tldr": {
+        "problem": "残疾学生在学前及高中后高等教育阶段的入学覆盖与衔接不足",
+        "method": "教育部提出两端延伸、'应上尽上'的政策方向，摘要未披露具体执行工具",
+        "takeaway": "仅有政策表态，摘要未给量化目标、资源配置或评估机制"
+      },
+      "conditions_and_metrics": "明确事实：发布主体为教育部；对象为残疾孩子；覆盖两端为学前教育和高中、高等教育；原则为“应上尽上”；来源为21财经转述。⚠️ 摘要未披露入学率目标、经费安排、支持服务标准、时间表或考核指标。",
+      "deep_dive": "【核心实现】文本只呈现政策方向：把特殊教育保障从义务教育向学前和高中、高等教育两端延伸，强调“应上尽上”。没有说明学段衔接、考试招生便利、无障碍支持或经费保障如何落地。\n【证据强度】证据仅为一句新闻标题式表述，无政策文件编号、具体条款、试点安排或统计数据支撑；无法判断是新增政策、重申目标还是会议表态。\n【原文核验】若下载原文，先核查是否引用教育部文件全称与条款，以及是否给出残疾学生各学段入学率、支持服务清单或地方执行责任分工。",
+      "inspiration": "对电池预警研究无直接用处；对高等教育教学改革仅提示无障碍与融合教育合规维度，但该简讯缺少可操作教学法或评价机制，除非做教育政策/公平研究，否则不必精读。"
+    },
+    {
+      "id": "cb2c0b6c7452",
+      "title_zh": "AI 的“床边态度”也许没你想的那么重要",
+      "title_orig": "Why your AI's 'bedside manner' might not matter as much as you think",
+      "source": "Phys.org AI",
+      "category": "science",
+      "url": "https://techxplore.com/news/2026-12-ai-bedside-manner.html",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-07",
+      "score": 2.0,
+      "tags": [
+        "人机交互",
+        "AI情感表达",
+        "信任评估"
+      ],
+      "tldr": {
+        "problem": "AI 在健康咨询中随用户情绪调整语气，是否真能改变用户对它的信任",
+        "method": "传播学受试实验：操纵用户语气与意图，检验 AI 情感化回应的差异与用户信任和评价之间的关联",
+        "takeaway": "AI 确实调整了支持性措辞，但该差异与用户信任变化无可靠关联"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露样本量、被试构成、AI 系统与提示设计、情感回应操控检验、信任测量量表及效应量；仅标注发表于 Information, Communication and Society，并在 NCA 第112届年会报告。",
+      "deep_dive": "【核心实现】让被试以不同语气与意图向 AI 寻求健康建议，观测 AI 回应的情感与支持性措辞是否随之变化，再检验这些措辞差异与用户信任、技术评价之间的统计关联。\n【证据强度】摘要只给出“无可靠关联”的定性结论，缺样本量、操控检验、量表信度与效应量，无法区分真零效应与统计功效不足；也未说明所用模型与提示工程细节。\n【原文核验】打开 PDF 先查方法部分的样本量与效应量、置信区间；再查操控检验，即被试是否真的感知到 AI 语气差异，以及是否控制了用户对 AI 的先前态度与健康素养。",
+      "inspiration": "对电池预警、故障诊断与 AI4S 没有可迁移的方法价值；仅在做 AI 教学助手的情感化交互设计时可作一条反例参考——语气包装未必换来信任。"
+    },
+    {
+      "id": "3f420e4a9d13",
+      "title_zh": "政策指引明确，机构看好储能市场增长：四川上市公司已布局",
+      "title_orig": "政策指引明确，机构看好储能市场增长！四川这些上市公司已布局 - 川观新闻",
+      "source": "Google News · 新型储能政策",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5GbThjaW5Xd3JVVDYyRWl2STBoMkRfcTRqdGxiSTRTNkxKM0ZNWnVPTEVKYVV1MUpVSFBJZll5UFdXNHZEYnJERUtqSWZsdw?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-07",
+      "score": 2.0,
+      "tags": [
+        "储能政策",
+        "市场增长",
+        "四川上市公司"
+      ],
+      "tldr": {
+        "problem": "储能政策与区域产业布局信息碎片化，缺乏可核验细则。",
+        "method": "仅转述政策指引明确、机构看好增长及川企已布局，未给出政策条款或企业名单。",
+        "takeaway": "无量化市场预测、装机数据或公司项目细节，摘要未给可验证指标。"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体政策文件名称、发布机构、储能装机/投资规模、机构预测数值、四川上市公司名单及项目进度；仅能确认主题为新型储能政策与区域产业布局。",
+      "deep_dive": "【核心实现】文本仅复述“政策指引明确、机构看好储能市场增长、四川上市公司已布局”三个主张，未展开政策工具、市场机制或企业项目落地方式。\n【证据强度】证据近乎为零：没有政策文号、机构名称、预测数据、装机规模、公司公告或项目进度，属于新闻导语式信息，无法据此判断储能增长逻辑与区域竞争格局。\n【原文核验】若下载全文，先核查是否列出具体政策条款与量化目标；再核查“已布局”公司的项目类型（电芯/BESS/电站）、规模、投运时间和资金来源。",
+      "inspiration": "对科研选题的直接约束有限；若用于行业认知，只能作为线索去追原文政策与公司公告，不能作为储能市场增长或技术路线的证据。"
+    }
+  ]
+}

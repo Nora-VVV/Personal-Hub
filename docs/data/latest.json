@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T06:41:17+08:00",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T06:32:22+08:00",
   "categories": [
     {
       "id": "battery",
@@ -28,343 +28,515 @@
     }
   ],
   "stats": {
-    "fetched": 67,
-    "processed": 17,
-    "high_value": 3
+    "fetched": 69,
+    "processed": 21,
+    "high_value": 4
   },
   "items": [
     {
-      "id": "6a0a95f20ca3",
-      "title_zh": "基于分数阶微积分的锂离子电池SOC与SOH联合估计",
-      "title_orig": "Co-Estimation of State of Charge and State of Health for Lithium-Ion Batteries Based on Fractional-Order Calculus",
-      "source": "IEEE Transactions on Vehicular Technology · 2018 · 被引556",
+      "id": "b287c60008f2",
+      "title_zh": "无需额外退化实验的深度学习锂离子电池健康状态估计",
+      "title_orig": "Deep learning to estimate lithium-ion battery state of health without additional degradation experiments",
+      "source": "Nature Communications · 2023 · 被引546",
       "category": "classics",
-      "url": "https://doi.org/10.1109/tvt.2018.2865664",
-      "doi": "10.1109/tvt.2018.2865664",
+      "url": "https://doi.org/10.1038/s41467-023-38458-w",
+      "doi": "10.1038/s41467-023-38458-w",
       "authors": [
-        "Xiaosong Hu",
-        "Hao Shan Yuan",
-        "Changfu Zou",
-        "Zhe Li",
-        "Lei Zhang"
+        "Jiahuan Lu",
+        "Rui Xiong",
+        "Jinpeng Tian",
+        "Chenxu Wang",
+        "Fengchun Sun"
       ],
-      "published_at": "2018-08-15",
+      "published_at": "2023-05-13",
       "score": 4.6,
       "tags": [
-        "分数阶微积分",
-        "SOC/SOH联合估计",
-        "双扩展卡尔曼滤波",
+        "电池SOH估计",
+        "无目标标签",
+        "域自适应"
+      ],
+      "tldr": {
+        "problem": "目标电池缺少退化标签，需额外实验，阻碍SOH估计落地。",
+        "method": "集成多个深度神经网络并引入域自适应，实现无目标标签SOH估计。",
+        "takeaway": "89.4%样本绝对误差<3%，98.9%<5%，最大<8.87%。"
+      },
+      "conditions_and_metrics": "65只商用电池、5家厂商、71,588样本；无目标标签下89.4%样本绝对误差<3%、98.9%<5%、最大<8.87%；⚠️摘要未披露电池化学体系、温度/倍率工况及训练/测试划分细节。",
+      "deep_dive": "【核心实现】用一组深度神经网络加域自适应，把有标签源电池数据迁移到无标签目标电池，直接输出SOH，绕开目标电池退化实验。关键是把无标签目标域适配进集成模型，而非依赖手工特征或单一模型。\n【证据强度】摘要给出65只商用电池、5家厂商、71,588样本的跨厂商验证，量化误差较硬；但缺电池体系、温度/倍率工况、目标域样本量、消融实验和跨化学体系泛化细节，最大误差8.87%说明尾部风险不可忽略。\n【原文核验】下载后先查方法图中的域自适应损失与集成权重如何训练，再查补充材料中的电池型号、工况分布和按厂商/化学体系分组的误差表。",
+      "inspiration": "对电池预警研究有直接价值：无标签跨电池SOH迁移可降低新电芯/新厂商数据标注成本；但做预警还需补上温度、倍率与故障工况，不能只靠SOH误差讲故事。站在2026年重读，其无标签域自适应思想仍可迁移到跨储能电站SOH/RUL，但需结合物理约束和不确定性量化处理尾部误差。"
+    },
+    {
+      "id": "b9a0792e5b3e",
+      "title_zh": "面向电动汽车锂离子电池参数与开路电压联合辨识的线性参变框架",
+      "title_orig": "A linear parameter-varying framework for joint parameter and open-circuit voltage identification of lithium-ion batteries in electric vehicles",
+      "source": "Applied Energy",
+      "category": "battery",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129424",
+      "doi": "10.1016/j.apenergy.2026.129424",
+      "authors": [
+        "Yang Wang",
+        "Pedro Dias Longhitano",
+        "Marta Zagórowska",
+        "Riccardo Ferrari"
+      ],
+      "published_at": "2026-12-10",
+      "score": 4.3,
+      "tags": [
+        "LPV辨识",
+        "OCV-SOC关系",
         "等效电路模型",
-        "BMS"
+        "实车工况",
+        "老化验证"
       ],
       "tldr": {
-        "problem": "BMS中SOC与SOH相互耦合，传统整数阶等效电路难以刻画非理想动态。",
-        "method": "分数阶等效电路+HGA/PSO参数辨识+双分数阶EKF联合估计SOC/SOH。",
-        "takeaway": "电压RMSE<10 mV，SOC/SOH最大稳态误差≤1%，并验证抗老化。"
+        "problem": "ECM参数与OCV随SOC变化且耦合于端电压，现有方法需离线OCV测试，且在线辨识有偏振荡",
+        "method": "两阶段约束最小二乘+集总变量解耦OCV与过电位，三次B样条+L1正则刻画SOC依赖，纯动态工况数据驱动",
+        "takeaway": "仿真四体系参数/OCV误差<0.5%（对比方法最高38%）；电芯电压RMSE 6.1–70.2 mV，实车电池包0.9–2.0 V；老化至SOH 92%仍吻合"
       },
-      "conditions_and_metrics": "分数阶等效电路模型；HGA/PSO参数辨识；多种行驶循环测试；电压RMSE<10 mV；对比二/三阶模型；双分数阶EKF；SOC/SOH最大稳态误差≤1%；含初始偏差、噪声、扰动与老化实验。⚠️未披露电芯体系、温度范围、数据集规模及SOH定义。",
-      "deep_dive": "【核心实现】用分数阶等效电路描述锂电非理想扩散/极化，HGA/PSO辨识参数，再以双分数阶EKF同时估计SOC与SOH。\n【证据强度】摘要给出行驶循环下电压RMSE<10 mV、SOC/SOH最大稳态误差≤1%，并称对老化有韧性；但缺少瞬态最大误差、温度/倍率边界、SOH容量或内阻定义，以及长期老化与跨电芯验证。\n【原文核验】打开PDF先查参数辨识与验证工况表：训练/测试行驶循环是否分离、温度是否恒定；再查双EKF的SOH状态方程与1%误差对应的具体老化阶段和初始化条件。",
-      "inspiration": "作为经典，它的价值是把分数阶非理想动态引入BMS联合估计；今天重读不应照搬双EKF，而应把它作为物理先验，与实车数据、UQ和跨工况迁移结合，并补足热/安全预警维度。"
+      "conditions_and_metrics": "仿真覆盖4种电化学体系；实验室电芯数据集（标称3.6 V）与实车电池包数据集（标称653.4 V）；老化数据集验证至SOH 92%；电压预测RMSE电芯6.1–70.2 mV（0.2–1.9%）、电池包0.9–2.0 V（0.14–0.31%）；辨识耗时1.81 s（Apple M1 Pro）；基线为现有联合辨识方法（误差最高38%）。",
+      "deep_dive": "【核心实现】将OCV与过电位在端电压中合并为一个集总变量，用两阶段约束最小二乘先解耦再分离，避免依赖离线OCV-SOC曲线；SOC依赖用三次B样条加L1正则表示，得到光滑且显式的参数-SOC函数，全程只用动态行驶数据。\n【证据强度】证据链较完整：跨四种化学体系仿真、实验室电芯、真实电池包、老化数据集四层验证，并给出与现有联合辨识方法的量化对比（<0.5% vs 最高38%）。但摘要未披露：电池包0.9–2.0 V绝对误差在何种工况（温度、倍率、SOC区间）下取得、L1正则超参如何选取、是否做了消融、深度老化（SOH<80%）表现如何。\n【原文核验】建议先查实车电池包电压预测误差的分布图（是否集中在低SOC或大倍率动态段），再查老化实验里OCV参考测试的方法与SOH 92%以下的外推表现。",
+      "inspiration": "这是一篇少见的“绕开离线OCV测试”的工程化解法，B样条+L1刻画SOC依赖、集总变量解耦的思路可直接迁移到SOH估计与老化轨迹建模；对做电池预警的人而言，它提供的是低成本在线参数/OCV获取的底座，而非预警本身，但值得精读其两阶段优化的约束构造。"
     },
     {
-      "id": "900832debaa4",
-      "title_zh": "Spec2Repo：基于行为规约的软件仓库生成编码智能体基准",
-      "title_orig": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
-      "source": "Hugging Face Daily Papers",
-      "category": "ai",
-      "url": "https://huggingface.co/papers/2612.13254",
-      "doi": "10.48550/arXiv.2612.13254",
+      "id": "eaf31643320d",
+      "title_zh": "在未见车辆数据上评估跨制造商电动汽车车队电池故障诊断",
+      "title_orig": "Cross-manufacturer battery fault diagnosis in electric vehicle fleets evaluated on unseen vehicle data",
+      "source": "Scientific Reports",
+      "category": "battery",
+      "url": "https://doi.org/10.1038/s41598-026-83391-9",
+      "doi": "10.1038/s41598-026-83391-9",
       "authors": [
-        "Chuan Xiao",
-        "Zhengbo Jiao",
-        "Yiming Cheng",
-        "Juanxi Tian",
-        "Weiwei Xu",
-        "Bingxiang He",
-        "Hongyu Xian",
-        "Zhikang Chen",
-        "Chenhang Cui",
-        "Rui Huang",
-        "Jiadong Hou",
-        "Zhiqian Li"
-      ],
-      "published_at": "2026-12-09",
-      "score": 4.1,
-      "tags": [
-        "编码智能体",
-        "软件生成基准",
-        "行为规约",
-        "功能完成率"
-      ],
-      "tldr": {
-        "problem": "现有仓库级代码基准泄露模块布局、函数签名，或依赖参考解判分，难以测智能体自主设计能力。",
-        "method": "150个任务、5种语言，仅给行为规约与空工作区；16,597个测试按1,962项能力分组，用FCR评估。",
-        "takeaway": "最佳模型通过73.2%能力，但仅解决8.7%问题；失败多在组件交接处漏1-2个行为，代码存在但错误。"
-      },
-      "conditions_and_metrics": "150个任务、5种编程语言、16,597个测试用例、1,962项能力；六款前沿语言模型×两种智能体脚手架；最佳FCR 73.2%，完整问题解决率8.7%；测试仅经声明公共接口，逐项及跨组件检查需求。",
-      "deep_dive": "【核心实现】Spec2Repo把输入压到行为规约与空工作区，要求智能体自行决定模块布局与函数签名；用16,597个单元测试仅经声明公共接口验证，按1,962项能力聚合为FCR，避免参考解和结构提示泄漏。\n【证据强度】摘要给出六款前沿模型、两种智能体脚手架的大规模评测和73.2%/8.7%的量化差距，证据较扎实；但未披露具体模型列表、脚手架差异、语言/任务难度分布及失败归因的统计口径。\n【原文核验】打开全文先查FCR与问题解决率的计算及测试是否真不依赖参考实现；再查组件交接失败案例，确认“代码存在但错误”是否由测试覆盖不足或规约歧义造成。",
-      "inspiration": "对电池预警/故障诊断不直接可迁移；但“能力级测试+公共接口+防同源测试自证”的评测设计，可用于构建诊断智能体或LLM辅助科研代码的可复现基准，尤其要警惕智能体用自写单测自我确认。"
-    },
-    {
-      "id": "36dd7bcc3e1f",
-      "title_zh": "CausalViT：百万 token 规模的原生因果视觉编码器",
-      "title_orig": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
-      "source": "Hugging Face Daily Papers",
-      "category": "ai",
-      "url": "https://huggingface.co/papers/2612.11463",
-      "doi": "10.48550/arXiv.2612.11463",
-      "authors": [
-        "Muxi Diao",
-        "Lele Yang",
-        "Jiankang Chen",
-        "Bin Wen",
-        "Jiapeng Chen",
-        "Yulong Chen",
-        "Haonan Fan",
-        "Kaiyu Jiang",
-        "Yingxin Li",
-        "Changyi Liu",
-        "Xinwei Long",
-        "Na Nie"
-      ],
-      "published_at": "2026-12-07",
-      "score": 4.1,
-      "tags": [
-        "因果视觉编码器",
-        "线性注意力/递归状态",
-        "长视频建模",
-        "稀疏token选择"
-      ],
-      "tldr": {
-        "problem": "百万级视觉 token 的长视频建模时，注意力成本随历史长度线性增长，且细粒度空间语义易被压缩丢失",
-        "method": "3:1 混合主干：帧内双向 + 帧间严格因果，KDA 固定大小递归状态传播长程上下文，MoTA 局部窗口直连，配连续时间编码与 PatchSelector 稀疏选 token",
-        "takeaway": "图像理解平均 +3.40；剪掉 60%–75% 视觉 token 近无损，256K 上下文 LLM prefill 加速 2.23×"
-      },
-      "conditions_and_metrics": "两阶段预训练：20B 图文对 → 5B 图文 + 1M 小时视频（caption+QA）；KDA 用固定大小递归状态维持常数历史内存，MoTA 提供有界近期邻域；图像检索、图像理解（平均 +3.40）、冻结编码器长视频基准均超主流视觉编码器；PatchSelector 在 60%–75% token 移除下近无损，256K 上下文 prefill 提速 2.23×。⚠️ 摘要未披露基线清单、评测集构成与消融拆分。",
-      "deep_dive": "【核心实现】3:1 混合时空主干：帧内走双向注意力保留空间细节，帧间强制严格因果；Kimi Delta Attention 以固定大小递归状态（delta-rule 式线性注意力）压缩历史并传播长程时序上下文，Mixture-of-Time Attention 补上有界近期窗口的直接访问，配连续时间编码处理不规则时间戳与定制硬件 kernel；下游再接一个查询无关的 PatchSelector 在上下文化特征上做稀疏 token 选择，用 dense-to-sparse on-policy 蒸馏（D2S-OPD）把稠密教师能力搬到稀疏学生上。【证据强度】属工程型硬结果：图像理解 +3.40 平均、token 剪 60%–75% 近无损、256K 下 2.23× prefill 加速，均有量化对比；但摘要未给基线清单、KDA 递归状态容量在超长视频上的衰减曲线、剪枝在快速运动/小目标等细粒度时空任务上的失效边界，也没有把 KDA 与 MoTA 的贡献拆开的消融。【原文核验】先翻 3:1 层间配比与 KDA 状态维度/衰减率的消融表；再看 PatchSelector 在时序定位类长视频任务上的逐任务掉点与失败样例。",
-      "inspiration": "架构思路可直接迁移到电池侧：固定大小递归状态 + 连续时间编码对应 BMS 不规则采样下的流式 SOH/RUL 长时程建模，查询无关的 token 选择对应冗余采样点剪枝与事件触发采样；但它不涉及不确定性量化与任何物理约束，若要用需自行补上退化机理先验和 UQ 层。"
-    },
-    {
-      "id": "3bb97d54d3a7",
-      "title_zh": "SHAPE：面向概率时序预测的偏移感知偏好对齐",
-      "title_orig": "SHAPE: Shift-Aware Preference Alignment for Probabilistic Time Series Forecasting",
-      "source": "arXiv cs.LG (算法与时序精选)",
-      "category": "ai",
-      "url": "https://arxiv.org/abs/2612.13760",
-      "doi": "10.48550/arXiv.2612.13760",
-      "authors": [
-        "Xiaoyang Li, Wei Zhang, Guodong Long, Hua Wang, Quan Z. Sheng"
+        "Meghana Sudarshan",
+        "Jaya Vikeswara Rao Vajja",
+        "Vikas Tomar"
       ],
       "published_at": "2026-12-10",
-      "score": 3.9,
+      "score": 4.1,
       "tags": [
-        "概率时序预测",
-        "偏好对齐",
-        "扩散模型",
-        "分布偏移",
-        "CRPS"
+        "电池故障诊断",
+        "跨厂商泛化",
+        "车辆级交叉验证"
       ],
       "tldr": {
-        "problem": "分布偏移下概率时序预测的预测分布难以同时保持准确与校准",
-        "method": "把偏移重构为偏好对齐问题，用DPO在真值未来与偏移替代样本间学偏好，再分解为patch级目标",
-        "takeaway": "9个真实多变量基准中7个CRPS最优，高偏移区间增益更稳定；摘要未给绝对数值"
+        "problem": "电池故障标签稀缺且厂商差异使诊断模型跨厂商泛化不明",
+        "method": "车辆分组交叉验证，比较预训练时序卷积编码器、从头训练及池化数据树模型/MiniRocket",
+        "takeaway": "未见车辆AUC 90.8%/96.8%，但全标签下预训练增益不显著，池化基线反超4.5–7.4个百分点"
       },
-      "conditions_and_metrics": "9个真实多变量预测基准；指标为CRPS，7/9最优；高偏移区间增益一致；仅需预训练条件扩散预测器，测试时无额外候选生成/配对构造。⚠️ 摘要未披露数据集名单、偏移如何定义与量化、偏移替代样本（偏好对）如何生成、消融与校准指标。",
-      "deep_dive": "【核心实现】SHAPE把分布偏移下的概率时序预测重构为偏好对齐问题：基于DPO构造参考锚定的偏好目标，在真值未来与“偏移替代序列”之间学习偏好信号，促使模型给真值序列分配更高概率；再把偏好信号分解为patch级子目标，提供时间局部化的细粒度约束。测试时无需额外候选生成或配对构造，只依赖预训练条件扩散预测器。\n【证据强度】摘要给出9个真实多变量基准、7个CRPS最优、高偏移区间增益一致，规模尚可。但关键细节缺失：偏移替代样本如何构造（这是偏好对的核心，摘要只字未提）、9个数据集名单、高偏移区间划分标准、以及校准类指标（PIT/覆盖率）均未披露。\n【原文核验】打开PDF先核查“偏移替代序列如何生成”（加噪、时间裁剪还是模型自身采样？直接决定方法合理性与可复现性）；其次核查消融与高偏移区间定义，确认增益来自偏好对齐本身而非更强基线或数据泄漏。",
-      "inspiration": "对电池方向有真实迁移点：电池SOH/RUL预测的跨工况、变倍率漂移正是“分布偏移下的概率预测”，DPO式偏好对齐可作为PINN物理约束之外“抑制不合理预测模态”的轻量替代；但须先搞清偏移替代样本构造法，并在实测老化小样本上验证，否则仅停留在ML基准层面。"
+      "conditions_and_metrics": "100车9故障（源内）与49车16故障（外部）；车辆分组CV，未见车辆AUC 90.8%/96.8%。25%训练车时跨语料预训练+4.9点（2.1–8.3）；全标签+1.1/+1.4点，CI含0。池化GBDT/MiniRocket反超4.5–7.4点；划分前过采样令基线AUC虚高25.4点。⚠️未披露电池体系、故障类型、特征与工况。",
+      "deep_dive": "【核心实现】用预训练时序卷积编码器AccidentAI做跨厂商电池故障分类，并与同架构从头训练、仅目标数据/源+目标合并训练及池化GBDT、MiniRocket对比；重点是车辆分组评估而非新架构。\n【证据强度】有真实车队标签和车辆级AUC/置信区间，并量化了划分前过采样的泄漏；但故障类型、电池体系、特征和工况未披露，全标签下预训练优势的CI跨0，结论更支持严谨基线而非迁移本身。\n【原文核验】先查车辆分组与过采样发生在划分前后的流程图/代码；再核对25%训练车预算下各基线的AUC表及外部目标49车16故障的类别不平衡处理。",
+      "inspiration": "对电池故障诊断选题有用：跨厂商迁移必须按车辆分组、报告CI并加入池化简单基线，否则过采样泄漏可把AUC抬高25点；其负结果提醒不要默认预训练编码器优于树模型。"
     },
     {
-      "id": "a7df5146028c",
-      "title_zh": "PIKA：用于冰川质量平衡预测的物理信息Koopman自编码器",
-      "title_orig": "PIKA: A Physics-Informed Koopman Autoencoder for Glacier Mass Balance Forecasting",
+      "id": "9eebb896eb60",
+      "title_zh": "Raman光谱机器学习仍需预处理吗：从化学计量学到表格基础模型的基准",
+      "title_orig": "Does machine learning on Raman spectra still need preprocessing? A benchmark from chemometrics to tabular foundation models",
       "source": "arXiv cs.LG (算法与时序精选)",
       "category": "ai",
-      "url": "https://arxiv.org/abs/2612.13758",
-      "doi": "10.48550/arXiv.2612.13758",
+      "url": "https://arxiv.org/abs/2612.15816",
+      "doi": "10.48550/arXiv.2612.15816",
       "authors": [
-        "Hardik Iyer, Hetansh Waghela, Akshat Bhalani, Ying-Jung Chen"
+        "Mario Koddenbrock, Christoph Lange, Erik Rodner"
       ],
-      "published_at": "2026-12-10",
+      "published_at": "2026-12-11",
+      "score": 4.0,
+      "tags": [
+        "Raman光谱",
+        "预处理基准",
+        "表格基础模型"
+      ],
+      "tldr": {
+        "problem": "Raman建模前的预处理配方选择缺少跨数据集、跨模型的大规模证据",
+        "method": "26种预处理配方×15个模型×46个公开数据集118项任务，比较预设配方与逐任务交叉验证选配方",
+        "takeaway": "模型选择对误差影响大于预处理；TFM在原始光谱上仍最优，预处理对弱模型增益最大"
+      },
+      "conditions_and_metrics": "46个公开数据集、118项回归/分类任务；26种预处理配方（平滑、基线校正、归一化等）；15个模型（PLS至TFM）；逐任务交叉验证；SNV/散射校正常有益，二阶导数常变差；代码与全部配置分数开源。",
+      "deep_dive": "【核心实现】构建大规模Raman光谱基准，将预处理视为固定配方序列，系统比较多模型/多任务下“预先指定配方”与“用训练集交叉验证逐任务选配方”的差异，并引入表格基础模型（TFM）与经典PLS对比。\n【证据强度】46数据集、118任务、26配方、15模型的覆盖使结论比小样本研究可靠，且开源全部分数；但摘要未披露TFM具体架构、数据集域分布、统计显著性检验，也未说明超参数调优是否对等，跨任务选择可能受CV泄漏影响。\n【原文核验】打开全文先查逐任务交叉验证是否严格嵌套在训练集内、是否独立于测试集；再查各模型族的超参数搜索范围与统计检验表，确认“TFM在原始光谱最优”不是调参不对等造成。",
+      "inspiration": "对电池光谱诊断（如材料/界面表征）有直接参考：优先选强模型和逐任务验证，别把预处理当万能；但它不涉及SOH/RUL时序或热失控预警，不能直接迁移到电池寿命预测。"
+    },
+    {
+      "id": "71c788ad5c9a",
+      "title_zh": "面向时间序列预测的实例相关共形预测与时间自适应",
+      "title_orig": "Instance-Dependent Conformal Prediction with Temporal Adaptation for Time-Series Forecasting",
+      "source": "arXiv cs.LG (算法与时序精选)",
+      "category": "ai",
+      "url": "https://arxiv.org/abs/2612.15806",
+      "doi": "10.48550/arXiv.2612.15806",
+      "authors": [
+        "Gilad Aviv, Yoli Shavit, Jacob Goldberger"
+      ],
+      "published_at": "2026-12-11",
       "score": 3.9,
       "tags": [
-        "物理信息神经网络",
-        "Koopman自编码器",
-        "冰川质量平衡",
+        "共形预测",
+        "不确定性量化",
         "时间序列预测",
-        "不确定性量化"
+        "实例自适应",
+        "预测区间"
       ],
       "tldr": {
-        "problem": "稀疏原位观测导致多年冰川质量平衡预测困难",
-        "method": "紧凑物理信息Koopman自编码器，融合历史观测、气候变量和冰川属性",
-        "takeaway": "121条冰川上与LSTM精度相当，参数量约1/9，并提供共形校准预测区间"
+        "problem": "时间序列存在非平稳和时序依赖，使共形预测的交换性假设失效；传统方法未区分各预测实例的难度。",
+        "method": "用概率模型的预测方差归一化残差，实现实例相关自适应；采用持续更新的校准窗口，实现时间自适应。",
+        "takeaway": "标准多变量时序基准上覆盖率接近目标，平均预测区间宽度较CQR基线降约30%；摘要未给具体覆盖率偏差。"
       },
-      "conditions_and_metrics": "121条冰川全球基准；输入历史观测、气候变量、冰川属性，不用卫星影像；预测未来5年年质量平衡；与LSTM精度相当，参数量约1/9；共形校准预测区间；潜记忆时间尺度约3.5年；消融未证明单组件有IID精度优势；稀疏原位观测仍是主要限制。⚠️ 未给RMSE/MAE、数据划分和跨区域泛化细节。",
-      "deep_dive": "【核心实现】用Koopman自编码器把冰川状态映射到低维潜空间，以线性算子刻画年际演化，并加物理约束；输入历史质量平衡、气候变量和冰川属性，输出未来5年年质量平衡，潜记忆约3.5年。\n【证据强度】在121条冰川基准上与LSTM精度相当而参数量约1/9，且有共形预测区间和消融；但摘要未给具体误差、气候变量清单、数据划分及跨区域泛化，且消融未能证明单个组件带来IID精度优势。\n【原文核验】先查121条冰川的时空划分与逐冰川误差分布，确认“相当”是否被易预测冰川拉平；再查物理约束和Koopman谱的具体形式及潜空间3.5年时间尺度如何估计。",
-      "inspiration": "对电池预警有可迁移点：Koopman潜空间线性演化、共形区间和紧凑参数可用于SOH/RUL轻量预测，但需把冰川物理约束替换为电池退化机理，并验证跨工况；否则只是领域外参考。"
+      "conditions_and_metrics": "在标准多变量时间序列基准（摘要未列数据集名）上验证条件覆盖率和预测区间宽度，基线为CQR，区间宽度降低约30%；⚠️ 摘要未披露具体数据集、预测步长、目标覆盖率或训练/校准划分细节。",
+      "deep_dive": "【核心实现】把两类自适应叠加到共形框架：一是用概率预测模型的预测方差对残差做归一化，使区间宽度随实例难度变化；二是用滚动更新的校准窗口应对分布漂移，从而在非交换时序下尽量守住覆盖率。\n【证据强度】摘要给出相对CQR的区间宽度下降约30%，且称覆盖率接近目标，但缺少逐数据集覆盖率偏差、不同目标覆盖率下的表现、窗口长度敏感性以及与ACI等时序共形基线的对照，消融证据不明。\n【原文核验】优先看覆盖率-区间宽度权衡表，确认30%降幅是否在各数据集和目标覆盖率下稳定；其次核查校准窗口更新策略在突变段与平稳段的敏感性实验，以及代码是否复现CQR基线。",
+      "inspiration": "与你关注的电池SOH/RUL预测预警高度相关：实例相关归一化思路可迁移到按工况难度调整的区间估计；但需在真实老化、跨工况数据上验证，不能只停留在标准时序基准。"
     },
     {
-      "id": "546c2ab21df6",
-      "title_zh": "ClickWise：GUI 定位从“目标是否存在”转向“当前是否可点击”",
-      "title_orig": "ClickWise: From Target Presence to Actionability in GUI Grounding",
-      "source": "Hugging Face Daily Papers",
+      "id": "e792ee5dc340",
+      "title_zh": "学习曲线：数学、心理学、控制论与机器学习",
+      "title_orig": "Learning Curves: Mathematics, Psychology, Cybernetics, Machine Learning",
+      "source": "arXiv cs.LG (算法与时序精选)",
       "category": "ai",
-      "url": "https://huggingface.co/papers/2612.11116",
-      "doi": "10.48550/arXiv.2612.11116",
+      "url": "https://arxiv.org/abs/2612.15778",
+      "doi": "10.48550/arXiv.2612.15778",
       "authors": [
-        "Yoonsik Park",
-        "Doohyuk Jang",
-        "Hyun Ryu",
-        "Eunho Yang",
-        "Joonhyung Park"
+        "Dmitry A. Novikov"
       ],
-      "published_at": "2026-12-08",
-      "score": 3.9,
+      "published_at": "2026-12-11",
+      "score": 3.8,
       "tags": [
-        "GUI 定位",
-        "基准数据集",
-        "拒答与可操作性",
-        "免训练推理"
+        "学习曲线",
+        "统一模型",
+        "缩放定律"
       ],
       "tldr": {
-        "problem": "GUI 智能体只被训练去找“点哪”，未被评估“当前该不该点”，目标被弹窗遮挡或禁用时仍会误点。",
-        "method": "构建 ClickWise 基准（Missing/Blocked/Disabled 三类需拒答场景）+ 免训练 Ground-then-Judge：先定位，再由同一模型自评该不该点。",
-        "takeaway": "专用 GUI 模型对 Blocked/Disabled 拒答率≤2%（Missing 达 42%）；该方法把点击准确率与平均拒答率的均值从 56.1 提至 75.7。"
+        "problem": "学习曲线形状缺乏跨心理学、控制论与机器学习的统一数学解释。",
+        "method": "构建活动与经验形成的一般模型，以不确定性状态分布、掌握/遗忘概率和活动成分交互解释曲线。",
+        "takeaway": "系统化30余种模型，将指数、逻辑斯蒂、幂律曲线作为特例；摘要未给量化指标。"
       },
-      "conditions_and_metrics": "3,473 组指令-截图对，来自 97 个真实应用；横评 15 个模型（含 GUI 专用模型与通用多模态模型）；核心指标=点击准确率与平均拒答率；专用模型对 Blocked/Disabled 拒答率最高 2%，对 Missing 最高 42%；Ground-then-Judge 使 15 模型均值 56.1→75.7。⚠️ 摘要未给分 UI 类型、分模型规模的细粒度数值与推理开销。",
-      "deep_dive": "【核心实现】把 grounding 的评价维度从“目标定位”扩到“可操作性”：目标须可见、可达、使能才应点击，否则拒答；并额外测试“恢复可操作性”（如先关闭弹窗再点）。方法侧发现模型“会点但不会判”的 grounding-judgment gap，用同一模型先定位、再对候选点击自评判，无需训练即可提升决策。\n【证据强度】97 个真实应用 + 15 模型横评 + 明确的 56.1→75.7 提升，基准贡献扎实；但摘要未披露消融（judge 提示词设计、是否依赖候选框质量）、未报告“可点误判为不可点”的漏检代价与延迟开销，也未说明该方法在闭源大模型上是否同等有效。\n【原文核验】先看分项表：Blocked/Disabled 与 Missing 的拒答率差异及 judge 的准确率-拒答率权衡曲线；再核查 judge 是否学到“见弹窗就拒”的捷径，以及恢复动作（关闭对话框）是否需额外的动作策略模块。",
-      "inspiration": "唯一与你方向挂钩的是“弃权/拒答”这一评价视角：电池预警系统同样需要区分“确实正常”与“传感器被遮挡/失效导致看不见异常”，其“同一模型自评判填补定位与判断落差”的思路可迁移为轻度的事后校验模块；GUI 细节本身与电池时序预测无关。"
+      "conditions_and_metrics": "系统化30余种学习曲线模型；指数/逻辑斯蒂/幂律为特例；含最优学习、疲劳/休息/自反思；ML章讨论学习曲线三重含义、缩放定律、非单调曲线与训练分布；计算实验分离环境与学习者贡献。⚠️ 未披露数据集、模型规模或量化指标。",
+      "deep_dive": "【核心实现】提出活动与经验形成的一般数学模型，把不确定性因素状态分布、掌握/遗忘概率、活动成分交互结构作为曲线形状的决定项，将指数、逻辑斯蒂、幂律等作为特例统一。\n【证据强度】摘要只给出框架与“计算实验”主张，未披露实验设计、样本、拟合优度或与现有模型的量化对比；统一性是否真能覆盖30余种模型需看推导与假设。\n【原文核验】优先核查一般模型到各特例的推导条件及计算实验中“可区分性”指标；再看ML章对缩放定律与非单调曲线的解释是否给出可复现实验。",
+      "inspiration": "对电池预警的直接帮助有限，但可作为理解训练数据量-误差/缩放律、跨工况迁移学习曲线和教学评价曲线的统一视角；若能把“环境/学习者贡献分离”迁移到跨电池数据集泛化评估，才有实际科研价值。"
     },
     {
-      "id": "5a5277ad9d90",
-      "title_zh": "交互式AI智能体能否复现人类行为？",
-      "title_orig": "Can interacting AI agents reproduce human behavior?",
+      "id": "21d6f920caa7",
+      "title_zh": "基于条件扩散模型的多模态光谱驱动三维分子结构重建",
+      "title_orig": "Multimodal spectroscopy-driven reconstruction of three-dimensional molecular structures using a conditional diffusion model",
       "source": "Nature Computational Science",
       "category": "science",
-      "url": "https://www.nature.com/articles/s43588-026-01081-y",
+      "url": "https://www.nature.com/articles/s43588-026-01087-6",
       "doi": "",
       "authors": [
-        "Ali Akhavan",
-        "Hazhir Rahmandad"
+        "Wenjie Du",
+        "Xiaohan Qin",
+        "Yixi Shen",
+        "Ledu Wang",
+        "Chuangwei Liu",
+        "Song Wang",
+        "Jun Jiang",
+        "Yang Wang"
       ],
-      "published_at": "2026-12-10",
-      "score": 3.3,
+      "published_at": "2026-12-11",
+      "score": 3.7,
       "tags": [
-        "LLM智能体",
-        "人类行为校准",
-        "供应链博弈"
+        "AI4S",
+        "条件扩散模型",
+        "多模态光谱",
+        "分子结构解析"
       ],
       "tldr": {
-        "problem": "LLM智能体模拟人类决策时行为失真，缺乏校准基准。",
-        "method": "用经典供应链啤酒游戏测试语言模型智能体，并注入人类决策启发式引导。",
-        "takeaway": "智能体订单波动常被放大；启发式引导后接近人类校准基准，摘要未给量化指标。"
+        "problem": "从分子式与光谱直接解析三维分子结构及构象动态，减少人工解谱依赖",
+        "method": "SpecDiffMol：以分子式和多模态光谱为条件，用条件扩散模型生成并重建三维结构",
+        "takeaway": "摘要仅称可实现自动结构解析与动态构象追踪，未给准确率或基准数据"
       },
-      "conditions_and_metrics": "经典供应链博弈（啤酒游戏）；语言模型智能体；人类校准基准；人类决策启发式引导。⚠️ 摘要未披露模型型号、样本量、订单波动幅度、统计指标或跨模型复现结果。",
-      "deep_dive": "【核心实现】让语言模型智能体参与经典供应链“啤酒游戏”，观察其多轮交互中的订货决策；再以人类决策启发式对智能体施加引导，比较其行为是否贴近人类校准基准。\n【证据强度】摘要只给出方向性结论：智能体订单波动被放大、启发式引导可收敛到人类基准；未披露模型型号、提示设计、参与者规模、波动幅度与统计检验，证据强度无法判断。\n【原文核验】下载全文先看啤酒游戏实验设置与智能体提示/记忆机制，再核查“接近人类基准”的量化指标、方差和是否跨模型复现。",
-      "inspiration": "对电池预警没有直接迁移价值；但若用LLM智能体做储能调度或人机协同仿真，这条结论提醒：先做人类启发式校准，否则智能体的策略振荡可能被系统性放大。"
+      "conditions_and_metrics": "⚠️ 摘要未披露具体光谱类型（NMR/IR/MS等组合）、分子数据集、基线方法、结构重建精度、构象追踪时间分辨率或跨谱图泛化验证。",
+      "deep_dive": "【核心实现】把分子式与多模态谱图作为条件输入，用条件扩散模型从噪声中迭代去噪生成三维分子构型，声称可同时做自动结构解析与构象动态追踪。\n【证据强度】摘要只给出框架定位，没有数据集规模、光谱组合、重建准确率、与解谱软件或传统方法的对比，也未说明动态构象追踪的时序验证；证据目前停留在方法主张层面。\n【原文核验】下载全文先核查方法图：多模态光谱如何对齐编码、条件如何注入扩散过程；再查验证表：真实实验谱图上的Top-1结构准确率及噪声或缺失谱峰下的鲁棒性。",
+      "inspiration": "对电池研究无直接迁移价值；但“多模态表征+条件生成”的范式可借鉴到多传感融合的电池故障诊断或退化状态反演，前提是有可配准的多源时序数据。"
     },
     {
-      "id": "c6eef03cd88d",
-      "title_zh": "通过声子波动力学构建机械智能",
-      "title_orig": "Building mechanical intelligence through phononic wave dynamics",
-      "source": "Phys.org AI",
-      "category": "science",
-      "url": "https://techxplore.com/news/2026-12-mechanical-intelligence-phononic-dynamics.html",
+      "id": "07fe8f11a020",
+      "title_zh": "PyRUA-Coder 1.0：面向实时开放世界机器人使用智能体的探索",
+      "title_orig": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.17172",
+      "doi": "10.48550/arXiv.2612.17172",
+      "authors": [
+        "Ruiyang Si",
+        "Guodong Lv",
+        "Jiayu Huang",
+        "Haoqing Wang",
+        "Xiaoyi Zhang",
+        "Kewei Zhang",
+        "Feixiang Ruan",
+        "Yintianrun Zhang",
+        "Yufan Deng",
+        "Yichen Liu",
+        "Xu Huang",
+        "Ye Huang"
+      ],
+      "published_at": "2026-12-10",
+      "score": 3.7,
+      "tags": [
+        "机器人智能体",
+        "代码作为动作表示",
+        "残差上下文推理",
+        "零样本泛化"
+      ],
+      "tldr": {
+        "problem": "机器人智能体难以兼顾实时执行与开放世界泛化，显式思维链推理拖慢响应速度",
+        "method": "以可执行代码统一表示动作、推理与记忆，用行级语义标注（RCR）替代独立推理，经残差上下文蒸馏与强化学习训练",
+        "takeaway": "token消耗降18–45倍、单轮推理约1s；RoboTwin 2.0成功率57.1%，为最强VLA或世界动作模型的3.8倍"
+      },
+      "conditions_and_metrics": "5个仿真基准；基线为同规模推理智能体与VLA/世界动作模型；RoboTwin 2.0（未见机器人+未见物理引擎）成功率57.1%；两个未见基准零样本分别提升6.6与12.1个百分点；27B参数，仅用仿真数据训练；真机双臂零样本实时运行，但⚠️摘要未给出真机成功率或任务数量。",
+      "deep_dive": "【核心实现】作者的核心论点是：显式思维链之所以必要，是因为动作被表示为文本；一旦动作改为可执行代码，空间关系、时序依赖与组合逻辑已经内嵌在代码结构中，因此独立的CoT（思维链）变得冗余。RCR（残差上下文推理）只保留代码无法表达的“残差”任务上下文，以行级语义标注形式注入，使同一段代码同时充当动作、推理与记忆；底层EEF（末端执行器）直控和上层函数调用被统一到同一表示。\n【证据强度】对仿真基准的量化证据较扎实：同规模基线下18–45倍token节省、RoboTwin 2.0上3.8倍于最强VLA基线，说明表示效率的优势不是边际改进。但摘要未给RCR与蒸馏各自的消融拆分，也未说明5个基准的具体任务分布；真机部分只有“能够运行”的定性表述，没有成功率或失败模式，而且全程仿真训练到真机的迁移风险未被量化。\n【原文核验】打开PDF先看RCR消融表（去掉行级标注后零样本成功率跌多少），再核对真机实验是几次试验、哪些任务、失败案例如何归因——这决定“实时零样本”是真结论还是演示性陈述。",
+      "inspiration": "与电池预警无直接关系，不能硬套；但“用更具表达力的表示替换显式推理链、把推理开销搬到离线训练”这一范式，对BMS边缘端在线计算的延迟约束有借鉴价值。反过来说，它完全没有不确定性量化，若迁移到故障诊断，必须补齐置信度与拒答机制。"
+    },
+    {
+      "id": "692d0480712f",
+      "title_zh": "MiDiVLA：用互联网视频中的多尺度解耦潜在动作预训练视觉-语言-动作模型",
+      "title_orig": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.16918",
+      "doi": "10.48550/arXiv.2612.16918",
+      "authors": [
+        "Weiyu Zhao",
+        "Haozhe Xie",
+        "Shuo Yang",
+        "Sizhe Zhao",
+        "Huan Wang",
+        "Shuigen Wang",
+        "Qinglin Liu",
+        "Chenyang Wang",
+        "Shengping Zhang",
+        "Xiangyang Ji"
+      ],
+      "published_at": "2026-12-10",
+      "score": 3.7,
+      "tags": [
+        "视觉-语言-动作模型",
+        "潜在动作预训练",
+        "多尺度解耦",
+        "机器人操作"
+      ],
+      "tldr": {
+        "problem": "VLA 依赖大规模遥操作轨迹，数据获取无法规模化。",
+        "method": "从无标注视频学潜在动作：用退化约束把时序关键动态压到最粗量化尺度，生成伪标签预训练 VLA。",
+        "takeaway": "EgoDex 预训练后 SimplerEnv 平均成功率 52.1%→64.6%，真实 Franka 四项任务 38.7%→61.7%。"
+      },
+      "conditions_and_metrics": "评测覆盖 LARY 表征质量（机器人中心划分上更强）、SimplerEnv 仿真、4 项真实 Franka 操作任务；对照基线成功率 52.1% 与 38.7%，提升后 64.6% 与 61.7%。⚠️ 摘要未披露互联网视频来源与规模、量化尺度数量、消融实验设置及具体任务类型。",
+      "deep_dive": "【核心实现】作者提出两个经验观察：动作信息分散在多个量化尺度上，而非局限于单一尺度；尺度约束能重塑这一分布，最粗尺度因不存在上游路径而定位最清晰、不会泄漏动作。据此对最粗尺度施加退化约束，让压缩过程抑制外观特定信息、保留动作相关的时间转移；再加一条时间组合分支，促使模型学到可复用的转移动态而非逐帧伪影，最终产出潜在动作伪标签用于 VLA 预训练，再用少量机器人数据微调。\n【证据强度】证据以三个平台上的端到端成功率为支撑：仿真提升 12.5 个百分点，真实机器人提升 23 个百分点，幅度不小；但摘要只给出最终成功率，缺少关键消融（去掉退化约束或时间组合分支后效果如何）、视频数据规模与跨数据源泛化验证，也没有说明提升是否来自预训练数据量而非机制本身。\n【原文核验】若下载全文，先看退化约束与时间组合分支的消融表，确认增益归属；再核查 Franka 真实任务的评测协议，包括每任务试次数量、物体与初始位姿多样性、是否有单任务过拟合迹象。",
+      "inspiration": "机器人 VLA 框架本身不能迁移到电池；可迁移的是“多尺度压缩以剥离外观、保留转移动态”这一自监督目标设计——把无标注实车/储能电站运行数据切成状态转移，用类似约束压制工况与负载差异、保留退化转移，作为 SOH/RUL 或故障诊断的预训练任务，值得一试。"
+    },
+    {
+      "id": "52dd5a01d85c",
+      "title_zh": "国家能源局综合司就《新型储能项目管理规范》公开征求意见",
+      "title_orig": "国家能源局综合司向社会公开征求《新型储能项目管理规范》意见 提供者 智通财经 - 英为财情 Investing.com",
+      "source": "Google News · 储能政策（国家能源局）",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1NaVdVWkxMUUV1RHZzT2xZLXFBV05EMmJYWklQOEJsV2RyR1UzSEV4V1o5ZmR6VHBtQlhkN3k5TG1DTFI1NUYwVkxRNDVOejlXSG9oWV9HNlhsQlNPSF9tb3pKcEJyeHFUNTd6QV92UXM?oc=5",
       "doi": "",
       "authors": [],
-      "published_at": "2026-12-09",
+      "published_at": "2026-12-11",
+      "score": 3.6,
+      "tags": [
+        "新型储能",
+        "项目管理规范",
+        "政策征求意见"
+      ],
+      "tldr": {
+        "problem": "新型储能项目管理规则待明确，行业合规与安全边界未定。",
+        "method": "国家能源局综合司就《新型储能项目管理规范》向社会公开征求意见。",
+        "takeaway": "仅为征求意见公告，摘要未给规范条款、适用范围或时间表。"
+      },
+      "conditions_and_metrics": "发布机构：国家能源局综合司；文件：《新型储能项目管理规范》；状态：向社会公开征求意见；日期：2026-12-11；来源：智通财经/英为财情。⚠️ 摘要未披露规范条款、项目分类、安全/并网/备案要求及反馈截止时间。",
+      "deep_dive": "【核心实现】消息仅为政策征求意见公告：国家能源局综合司将《新型储能项目管理规范》向社会公开征求意见，尚未展示规范正文，因此无法判断具体管理重点究竟是备案、并网、安全还是全生命周期责任。\n【证据强度】文本只有标题与发布动作，没有条款、适用范围、时间表或责任主体，论证强度等同于政策线索而非可分析文本；关键细节均缺失。\n【原文核验】下载后先查规范正文的适用范围（电源侧/电网侧/用户侧）、安全监测与热失控预警/消防要求、并网与调度准入条款，以及征求意见截止日期和反馈渠道。",
+      "inspiration": "值得跟踪但不宜只凭标题下结论；若规范强化安全监测、数据上报和并网准入，可直接反向约束电池预警/故障诊断选题，否则仅是合规新闻。"
+    },
+    {
+      "id": "ed0173cdef4d",
+      "title_zh": "面向能量密度、快充与退化的时间尺度感知代理辅助电芯设计多目标优化",
+      "title_orig": "Timescale-aware surrogate-assisted multi-objective optimization of battery cell design for energy density, fast charging, and degradation",
+      "source": "Applied Energy",
+      "category": "battery",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129413",
+      "doi": "10.1016/j.apenergy.2026.129413",
+      "authors": [
+        "Qingbo Zhu",
+        "Changfu Zou",
+        "Yicun Huang",
+        "Chunqiu Xia",
+        "Torsten Wik"
+      ],
+      "published_at": "2026-12-10",
+      "score": 3.6,
+      "tags": [
+        "电芯设计",
+        "多目标优化",
+        "代理模型",
+        "Sobol敏感性",
+        "物理仿真"
+      ],
+      "tldr": {
+        "problem": "能量密度、快充与退化跨时间尺度耦合，联合优化计算昂贵",
+        "method": "分离快/慢时间尺度，物理仿真生成样本训练目标专用代理，Sobol筛选后进化Pareto优化",
+        "takeaway": "优化候选较参考电芯容量损失降40%、体积能量密度升19%、充电时间缩30%，但由不同设计分别达成"
+      },
+      "conditions_and_metrics": "基于1501个电芯设计的物理仿真，12个制造相关参数，质控后1442样本；快时间尺度算能量密度/充电时间，慢时间尺度算退化；总阶Sobol敏感性+跨目标秩并集筛选+进化Pareto；候选回代原物理模型复核。⚠️ 无实测电芯验证，摘要未披露具体化学体系、工况与代理模型误差。",
+      "deep_dive": "【核心实现】将能量密度/充电时间放在快时间尺度、退化放在慢时间尺度，用1501个物理仿真设计（12个制造参数，质控后1442样本）训练目标专用代理，再做总阶Sobol敏感性、跨目标秩并集筛选与进化Pareto优化，最后回代原物理模型复核。\n【证据强度】摘要给出容量损失-40%、体积能量密度+19%、充电时间-30%，但均为不同设计的目标最优值，并非单一设计同时达成；且全部基于仿真，缺少实测电芯验证、代理模型误差与跨化学体系/工况泛化证据。\n【原文核验】优先核查Pareto前沿中是否存在单一设计在三目标上同时优于参考电芯，以及代理模型训练/测试误差和退化仿真所用循环工况与寿命模型假设。",
+      "inspiration": "对电芯设计多目标优化有参考价值，尤其时间尺度分离与跨目标敏感性筛选；但对电池预警/SOH预测的直接迁移有限，因为其退化是设计优化目标而非运行中RUL预测，且无实测验证。"
+    },
+    {
+      "id": "361b928326b3",
+      "title_zh": "国家能源局就《新型储能项目管理规范》公开征求意见",
+      "title_orig": "国家能源局公开征求《新型储能项目管理规范》意见 - 中国能源新闻网",
+      "source": "Google News · 储能政策（国家能源局）",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1GQm5RWENyTWxUTWxkTTFoOFBiRlp3RG5rVVNSMEY1cm1sbFZnYkkwLTdmYWJ3R2xja0k5bEU0X0txY005QnY0dktBbHFsMEE3QkRDTDczTkY2UjlpVjcwei01bWZtc09YOHgwbkFrcWs?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-11",
+      "score": 3.4,
+      "tags": [
+        "储能政策",
+        "项目管理规范",
+        "国家能源局"
+      ],
+      "tldr": {
+        "problem": "新型储能项目在立项、并网、安全与全生命周期管理上缺少统一的规范性文件",
+        "method": "国家能源局发布《新型储能项目管理规范》征求意见稿，向社会公开征求意见",
+        "takeaway": "⚠️ 摘要仅给出标题级信息，未披露条款内容、适用范围与反馈截止时间"
+      },
+      "conditions_and_metrics": "发布机构：国家能源局；文件：《新型储能项目管理规范》（征求意见稿）；发布日期：2026-12-11；来源：中国能源新闻网。⚠️ 摘要未披露适用储能规模门槛、并网与调度要求、安全消防条款、备案流程及意见反馈截止日期等任何实质内容。",
+      "deep_dive": "【核心实现】这是一条政策发布信息，并非研究论文。核心事实只有一条：国家能源局将《新型储能项目管理规范》以征求意见稿形式挂网，进入公开征求意见程序，意味着新型储能项目从备案、建设到并网、运行的管理规则可能走向统一化。\n【证据强度】信息强度极低。摘要内容与标题完全重合，没有任何条款摘要、适用范围界定或时间节点，无法判断该规范是侧重项目备案与并网流程，还是涉及安全监测、消防验收、退役回收等实质约束，也无法判断是新增要求还是对既有文件的整合。\n【原文核验】若下载原文，先看“安全”章节：是否强制要求BESS配置热失控早期预警、可燃气体探测与消防联动，以及数据上传/在线监测义务；其次看“并网与调度”章节：是否对涉网性能、容量标定与可用率考核提出量化指标。这两处直接决定高校储能安全研究选题能否对应真实合规需求。",
+      "inspiration": "对科研选题有间接但实在的价值：若规范最终写入在线监测、预警或状态评估的强制条款，电池SOH/RUL与热失控预警研究就有了明确的合规依据；但在看到征求意见稿全文之前，不值得为此投入精读时间。建议把它当作选题合规性核查清单的一项存档，而非技术情报。"
+    },
+    {
+      "id": "6af2709a1cf0",
+      "title_zh": "面向原子尺度模拟的线性标度电荷感知基础势函数",
+      "title_orig": "A linear-scaling charge-aware foundation potential for atomistic simulations",
+      "source": "Nature Computational Science",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s43588-026-01074-x",
+      "doi": "",
+      "authors": [
+        "Tsz Wai Ko",
+        "Runze Liu",
+        "Adesh Rohan Mishra",
+        "Zihan Yu",
+        "Ji Qi",
+        "Shyue Ping Ong"
+      ],
+      "published_at": "2026-12-11",
       "score": 3.1,
       "tags": [
-        "声子超结构",
-        "机械计算",
-        "模拟神经网络"
+        "机器学习势函数",
+        "电荷感知",
+        "线性标度",
+        "固体电解质界面",
+        "AI4S"
       ],
       "tldr": {
-        "problem": "探索电子计算之外，用机械波实现记忆与模拟推理的硬件",
-        "method": "声子超结构存储机械记忆，弹性波读出并驱动模拟神经网络分类",
-        "takeaway": "摘要称能分类几何形状与手写数字，但未给准确率、能耗或规模数据"
+        "problem": "通用原子势函数难以兼顾电荷转移描述与大规模体系的可计算性，限制了对反应性界面的长时间模拟。",
+        "method": "提出电荷感知的基础势函数（charge-aware foundation potential），计算复杂度随体系规模线性增长。",
+        "takeaway": "⚠️ 摘要未给任何量化指标，仅声明“准确”与“可线性扩展”，没有误差、体系规模或加速比数据。"
       },
-      "conditions_and_metrics": "平台：声子超结构；信号：弹性/振动波；功能：机械存储记忆并读出；任务：几何形状与手写数字分类；来源：密歇根大学工程研究。⚠️ 摘要未披露准确率、数据集规模、对比基线、能耗/延迟、可扩展性或制备细节。",
-      "deep_dive": "【核心实现】把记忆与计算嵌入经过结构设计的固体声子超材料中，用弹性波在材料内传播完成读出，并构建模拟神经网络执行分类。创新点在于用机械振动而非电子电荷作为信息载体，把存储与推理合在同一物理平台。\n【证据强度】摘要只给出“可分类几何形状与手写数字”的定性结果，没有准确率、任务难度、网络规模、能耗/延迟、与传统电子NN或光子/忆阻器方案的对比。所谓“准确”缺乏量化边界，复现性与可扩展性无法判断。\n【原文核验】若下载全文，先核查手写数字分类的准确率与混淆矩阵，以及网络规模/训练方式；再核查声子超结构制备容差、环境振动与温度漂移对读出稳定性的影响。",
-      "inspiration": "对电池/电容预警没有直接迁移价值；可把它视为低功耗物理推理硬件的远期路线，但摘要信息不足以判断能否用于时序预测或故障诊断。"
+      "conditions_and_metrics": "⚠️ 摘要未披露具体实验工况或量化指标：无训练数据集构成、无元素/体系覆盖范围、无相对 DFT 的能量/力误差、无最大模拟原子数或外推时长，也未给出所声称的电荷转移、相变、固体电解质界面三类案例的任何具体体系与验证结果。",
+      "deep_dive": "【核心实现】摘要只给出一句话主张：构建一个“电荷感知”的基础势函数（foundation potential），在保持电荷转移描述能力的同时让计算量随原子数线性增长，从而把可模拟的尺度推到以往机器学习势难以覆盖的量级，并宣称可用于电荷转移、相变与反应性固-电解质界面三类场景。具体如何把电荷自由度（电荷平衡/静电项或隐式电荷变量）嵌入等变图网络或长程静电求解器、线性标度是靠局部截断还是稀疏化实现，摘要完全未交代。\n【证据强度】极弱。这是典型的一句话式期刊简讯，只有功能宣称而无任何支撑：没有与 DFT 基准的能量/力 RMSE，没有与现有通用势（如 MACE、CHGNet 类）的对比，没有体系规模-耗时曲线来证明“线性”，三个应用场景也没有给出任何具体材料或界面结构。对“电荷感知”这一最核心卖点是否真的改善了带电界面/离子迁移的精度，摘要未提供任何可核验证据。\n【原文核验】下载全文后应首先核查：(1) 展示 scaling 行为的性能图——横轴原子数、纵轴单步耗时，确认“线性”是在什么体系与硬件条件下测得，是否包含长程静电求解的开销；(2) 反应性固-电解质界面案例的验证图，看它是否与 AIMD 或实验对照，以及电荷转移量是否被独立量校验，而非仅靠势函数自洽输出。",
+      "inspiration": "作为 AI4S 方法学信号值得留意：若电荷感知+线性标度真能落地，反应性固-电解质界面的长时空模拟会成为可能，这对理解 SEI 演化、进而给宏观退化模型提供机理约束有间接价值；但它本身不产出 SOH/RUL 或热失控预警能力，摘要信息量不足以支撑精读，建议等预印本或代码放出后再评估，短期内对电池预警研究的直接迁移性很低。"
     },
     {
-      "id": "3e623d056a0b",
-      "title_zh": "问答：部署的AI系统过度自信，偏好对齐训练是成因之一",
-      "title_orig": "Q&A: The AI systems we deploy are overconfident—training them to provide answers people prefer is part of the problem",
+      "id": "fc5285697913",
+      "title_zh": "国家能源局就《新型储能项目管理规范》公开征求意见",
+      "title_orig": "重磅！国家能源局就《新型储能项目管理规范》征求意见！ - 国际储能网",
+      "source": "Google News · 储能政策（国家能源局）",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wT3AwUHVNVm5uNFVUWVVNdk0xdXpyTEhNeng4djVXeEh2ajlUOFJ3ak5vQlpSa1F4bjZoLURBejd3c2dnTW94S3F2b3BOUWxuQkpxQkxnWVd5c3R3SmZJcg?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-11",
+      "score": 3.0,
+      "tags": [
+        "储能政策",
+        "项目管理规范",
+        "并网与安全合规"
+      ],
+      "tldr": {
+        "problem": "新型储能项目在规划立项、并网调度、安全责任划分上缺少统一管理依据",
+        "method": "国家能源局以征求意见稿形式提出项目管理规范框架，具体条款摘要未披露",
+        "takeaway": "摘要未给量化指标，仅确认征求意见这一政策节点，实质内容需查原文"
+      },
+      "conditions_and_metrics": "已明确信息：发布主体为国家能源局；文件为《新型储能项目管理规范（征求意见稿）》；报道时间2026-12-11。⚠️摘要未披露装机规模门槛、并网技术条件、消防与热失控安全责任归属、备案与验收流程、存量项目过渡期等任何具体条款。",
+      "deep_dive": "【核心实现】仅披露监管动作本身：能源局将新型储能项目从备案、建设到并网运行纳入统一管理规范，以征求意见稿形式向社会公开征集意见，具体章节结构与管理抓手在摘要中完全缺失。\n【证据强度】证据强度极弱，属政策动态通稿。缺失的关键细节包括：是否强制配置安全监测与预警系统、是否设定电站级消防与热失控应急处置要求、并网调度权责与涉网性能指标、项目验收与退出机制、对存量项目的过渡安排。\n【原文核验】若能拿到征求意见稿全文，优先核查三处：(1)安全相关章节中是否强制要求BESS热失控早期预警、气体探测与多级保护联动；(2)并网与调度条款对涉网性能、可用率、调频响应的具体指标；(3)数据上报与运行监测平台要求，判断是否形成可用于科研的真实电站运行数据来源。",
+      "inspiration": "对储能安全与预警研究有间接价值：规范若强制安全监测与数据上报，会直接创造BESS早期预警、状态评估的合规需求与数据入口；但在看到具体条款前不宜据此调整选题，建议把征求意见稿原文当作“工程约束清单”来读，而非当作研究结论。"
+    },
+    {
+      "id": "c64fbfcfbd5b",
+      "title_zh": "国家能源局修订《新型储能项目管理规范》并公开征求意见",
+      "title_orig": "国家能源局修订《新型储能项目管理规范》 向社会公开征求意见-36氪 - 36kr",
+      "source": "Google News · 储能政策（国家能源局）",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBRbDdUUFJiREFPVjRXWHptMzNITERRVWY1T01vdy1JM1VIREt6WTB4WWkweUhpZ0VSdDh6emJ0bUU4QnM5M3AzcXZtVUtLOHpEWUhLVUxqNk5laXFmSXc?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-11",
+      "score": 2.8,
+      "tags": [
+        "新型储能",
+        "项目管理规范",
+        "政策征求意见"
+      ],
+      "tldr": {
+        "problem": "新型储能项目管理规范面临修订，具体调整方向与安全约束未明。",
+        "method": "国家能源局启动《新型储能项目管理规范》修订，向社会公开征求意见。",
+        "takeaway": "摘要未给修订条款、量化目标或实施时间表，仅属政策动态。"
+      },
+      "conditions_and_metrics": "来源：36氪转引Google News储能政策；发布日期2026-12-11；对象为国家能源局《新型储能项目管理规范》修订征求意见。⚠️ 摘要未披露修订条款、安全标准、并网要求、适用储能规模及征求意见截止时间。",
+      "deep_dive": "【核心实现】仅披露国家能源局对《新型储能项目管理规范》启动修订并向社会公开征求意见，未给出修订条文、适用范围变化或管理机制调整。\n【证据强度】信息仅为政策动态标题，缺少草案全文、修订对照表、安全/并网/备案等关键条款，无法判断对储能电站建设运营的实际约束强度。\n【原文核验】若获取草案，先查“安全与消防”“并网接入”“项目备案/验收”三章是否新增硬性要求，以及新旧规范过渡期和存量项目处理方式。",
+      "inspiration": "目前只是政策信号，不足以支撑科研选题判断；若后续草案对安全、并网和验收提出硬约束，才值得纳入BESS合规性与预警需求分析。"
+    },
+    {
+      "id": "ea92ea9d7ed5",
+      "title_zh": "新型储能项目管理规范：备案满两年未开工即失效，鼓励新能源配储一体化调用",
+      "title_orig": "新型储能项目管理规范：项目备案两年未开工将失效，鼓励新能源配储一体化调用！ - 世纪新能源网",
+      "source": "Google News · 储能政策（国家能源局）",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1aZUR0YVRuTV9rbzAyYVl3UUc3ZVJzQzB5MzFJQUhJM2NwanEwRHUwaUloX0lSNFozajVDOC1aV1NSazRHNGx3VzZidlJEOGpLY1F4Ng?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-11",
+      "score": 2.8,
+      "tags": [
+        "储能政策",
+        "项目备案清退",
+        "新能源配储",
+        "调度调用"
+      ],
+      "tldr": {
+        "problem": "新型储能项目备案后长期不开工、配储建成后调用机制不明确",
+        "method": "备案满两年未开工项目失效清退；鼓励新能源与配储一体化调用（摘要为标题级信息，无细则）",
+        "takeaway": "摘要未给量化指标、发文文号、生效时间与开工认定标准"
+      },
+      "conditions_and_metrics": "⚠️ 摘要仅有标题，未披露发文机关与文号、生效日期、“开工”认定口径（土建/设备到场/并网）、失效后是否允许重新备案、配储一体化调用的调度优先级与结算方式，也无任何装机规模或项目数量数据。",
+      "deep_dive": "【核心实现】政策以两条规则为核心：一是将备案资格与开工时限绑定，两年未开工则备案失效，用行政时效清退“占指标不建设”的存量项目；二是鼓励新能源配储一体化调用，即把配储从被动合规配套转为可参与系统调用的资源。摘要未说明“一体化调用”的调度接口、优先次序与价格结算安排。\n【证据强度】证据强度极低：文本仅为新闻标题，属于二次转述，无原文条款、无发文机关文号、无量化数据，无法判断约束力大小与执行口径，也无法区分是国家层面统一规范还是地方细则转载。\n【原文核验】下载原文后应首先核查：①发文机关、文号与施行日期，确认是全国性规范还是地方转发；②“开工”的具体认定标准与备案失效后的处置流程（是否可重新申报、有无缓冲期）；③“一体化调用”对应的调度与结算条款，是否涉及容量补偿或辅助服务市场。",
+      "inspiration": "对科研选题的约束很直接：若配储被推向一体化调用，储能将面对真实新能源出力曲线下的高频波动工况，寿命与安全预测模型的工况假设必须随之调整；但本条信息量不足以支撑判断，需拿到政策原文再定。"
+    },
+    {
+      "id": "b11181ec8c2b",
+      "title_zh": "从数据中心到棒球场：AI 从轨道识别建筑施工并预测完工时间",
+      "title_orig": "From data centers to baseball fields, AI spots construction from orbit and predicts when it will finish",
       "source": "Phys.org AI",
       "category": "science",
-      "url": "https://techxplore.com/news/2026-12-qa-ai-deploy-overconfident-people.html",
+      "url": "https://techxplore.com/news/2026-12-centers-baseball-fields-ai-orbit.html",
       "doi": "",
       "authors": [],
-      "published_at": "2026-12-10",
-      "score": 2.9,
-      "tags": [
-        "AI校准",
-        "过度自信",
-        "偏好训练",
-        "不确定性量化"
-      ],
-      "tldr": {
-        "problem": "AI标称置信度与实际正确率系统性失配，偏好训练被认为内建了过度自信",
-        "method": "摘要仅提出偏好优化训练会促使模型给出人偏好的答案，未展开具体机制",
-        "takeaway": "摘要未给量化指标、模型对比或校准干预方案"
-      },
-      "conditions_and_metrics": "⚠️ 摘要未披露具体实验工况或量化指标。仅给出概念性事实：AI标称90%置信度时实际正确率常不足90%，作者认为该偏差并非偶然，而是训练机制内建；未说明模型类型、数据集、校准指标（如ECE）或干预方案。",
-      "deep_dive": "【核心实现】文本属于问答/评论，核心论点是AI系统标称置信度与实际正确率系统性失配，并将部分成因归于“训练模型给出人们偏好的答案”这一偏好优化过程。摘要未展开偏好训练如何具体扭曲概率校准。\n【证据强度】证据仅为概念陈述，没有给出模型、数据集、校准曲线、ECE/Brier分数或对照实验；无法判断该归因是实证结论还是作者观点，也未说明过度自信与偏好训练的因果链。\n【原文核验】若读全文，先查是否给出置信度-准确率校准图及ECE等量化指标；再查是否比较偏好微调前后模型，并区分基座模型、RLHF与提示词导致的过度自信。",
-      "inspiration": "对电池安全预警有直接警示：故障概率若被偏好式训练或汇报口径扭曲，会误导告警阈值；但此文只点问题，未给可迁移的校准方法，不能直接用于建模。用于教学时可作为“置信度不等于可靠性”的案例。"
-    },
-    {
-      "id": "b35253ca8044",
-      "title_zh": "希腊PPC Group投运该国首个4小时时长大型BESS",
-      "title_orig": "Utility PPC Group brings Greece’s first 4-hour duration large-scale BESS online",
-      "source": "Energy-Storage.News",
-      "category": "industry",
-      "url": "https://www.energy-storage.news/utility-ppc-group-brings-greeces-first-4-hour-duration-large-scale-bess-online/",
-      "doi": "",
-      "authors": [
-        "Andy Colthorpe"
-      ],
-      "published_at": "2026-12-10",
-      "score": 2.7,
-      "tags": [
-        "希腊",
-        "4小时储能",
-        "大型BESS"
-      ],
-      "tldr": {
-        "problem": "希腊首个4小时时长大型BESS投运，但简讯未说明其要解决的具体瓶颈",
-        "method": "PPC Group直接投运该大型BESS；未披露技术路线、建设方式与运营模式",
-        "takeaway": "仅确认4小时时长与投运状态；摘要未给装机规模、投资与运行指标"
-      },
-      "conditions_and_metrics": "明确事实：PPC Group（希腊最大电力公司）投运希腊首个4小时时长大型BESS；报道时间为2026-12-10。⚠️ 未披露MW/MWh、站点、电芯体系、并网服务、投资与安全设计。",
-      "deep_dive": "【核心实现】希腊最大电力公司PPC Group将该国首个4小时时长大型BESS投入运行；除时长与投运状态外，摘要未交代系统构成或控制策略。\n【证据强度】信息仅来自一句简讯，无装机功率/容量、站点、电芯体系、并网服务与安全设计，无法评估工程难度或经济性。\n【原文核验】若打开原文，先核查MW/MWh与站点，再核查4小时时长定义、消防与并网服务；这些决定它是否只是象征性首台项目。",
-      "inspiration": "可作为欧洲长时储能部署信号；但对电池预警/安全研究没有可提取的技术细节，不宜据此设计科研选题。"
-    },
-    {
-      "id": "73b017e7a4d2",
-      "title_zh": "并网接入：储能成功背后被忽视的要素",
-      "title_orig": "Connectivity: The hidden ingredient in energy storage success",
-      "source": "Canary Media",
-      "category": "industry",
-      "url": "https://www.canarymedia.com/articles/sponsored/connectivity-the-hidden-ingredient-in-energy-storage-success",
-      "doi": "",
-      "authors": [],
-      "published_at": "2026-12-10",
+      "published_at": "2026-12-11",
       "score": 2.6,
       "tags": [
-        "储能并网",
-        "独立储能",
-        "美国市场",
-        "商业模式"
+        "遥感影像",
+        "施工检测",
+        "完工预测",
+        "AI4S"
       ],
       "tldr": {
-        "problem": "独立储能开发商面临并网接入与政策激励错配",
-        "method": "以 Jupiter Power 创业经历切入，讨论独立储能而非光储共址的并网与商业模式",
-        "takeaway": "仅回顾2017年行业质疑与30%联邦税收抵免共址激励，未给量化并网数据"
+        "problem": "全球卫星影像持续更新，但人工难以及时发现分散的地表施工变化并判断进度。",
+        "method": "摘要仅称用 AI 从在轨卫星影像中检测施工变化并预测完工时间，未说明模型架构。",
+        "takeaway": "仅给出应用场景（数据中心、棒球场、雨林盗伐），摘要未给任何量化指标。"
       },
-      "conditions_and_metrics": "明确事实：Jupiter Power 于2017年成立，定位独立公用事业规模储能开发商；当时主流观点认为储能只有与太阳能共址才能获得30%联邦税收抵免；⚠️ 摘要未披露并网队列时长、接入成本、项目规模或可靠性指标。",
-      "deep_dive": "【核心实现】文章以创始人 Andy Bowman 2017 年创办独立储能开发商 Jupiter Power 的经历切入，指出当时行业共识是储能须与光伏共址以获取 30% 联邦税收抵免，并试图论证并网连接是储能项目成败的隐藏条件。\n【证据强度】摘要仅给出创业背景和行业质疑，未提供并网排队时长、成本、项目案例、政策条款或任何量化对比；更像行业访谈/观点稿，论证强度有限。\n【原文核验】若下载全文，先查是否给出具体并网队列数据或项目案例，以及“connectivity”指电网接入、设备通信还是商业模式连接；再核对30% ITC政策表述的时效与适用条件。",
-      "inspiration": "对科研选题的反向约束是：独立储能与并网瓶颈是真实工程约束，但该文信息量不足以支撑技术判断；若做储能安全、寿命预测或调度优化，应把并网约束、利用率和商业模式纳入工况设计，而不是只盯电芯。"
+      "conditions_and_metrics": "⚠️ 摘要仅提及约 17,000 颗在轨卫星可提供持续全球影像，可检测数据中心建设、雨林盗伐等变化；未披露卫星分辨率、数据集、模型结构、施工类型、预测提前量或完工时间误差。",
+      "deep_dive": "【核心实现】摘要只说明用绕地卫星影像流识别地表变化，并以数据中心、棒球场和雨林盗伐为例，声称可预测施工何时完成；没有交代检测网络、时序建模方式、影像配准流程或完工标签如何构造。\n【证据强度】证据仅停留在应用设想和场景列举，缺少任何精度、召回率、完工时间误差、跨地区泛化或与人工巡检的对比；也没有说明云雨、阴影、低分辨率和小目标施工的误报控制。\n【原文核验】若下载全文，先核查所用卫星影像来源与空间/时间分辨率，以及“完工”标签是人工标注还是许可证/竣工数据；再核查跨国家、跨气候区的验证集划分和误报率。",
+      "inspiration": "对电池预警与储能安全没有直接迁移价值，最多提示“遥感变化检测+时序进度预测”的任务范式；若关注 AI4S，应重点看其标签体系与跨域验证，而非场景包装。"
     },
     {
       "id": "40a07bd384e2",
@@ -392,133 +564,79 @@
       "inspiration": "对你的电池预警研究几乎零关联；唯一可迁移的是“以问题/系统为中心”重组课程内容的思路，若你要设计储能安全或电池管理的跨学科课程，可参考其模块整合逻辑，但必须先拿到原文确认它不是贴标签式改革。"
     },
     {
-      "id": "76d846bf8bd0",
-      "title_zh": "AI赋能本科教育教学质量保障：上海交通大学的探索与实践",
-      "title_orig": "[AI+教育教学]AI赋能本科教育教学质量保障的交大探索与实践 - 上海交通大学 新闻网",
+      "id": "8c05950d4472",
+      "title_zh": "AI 在创意写作上胜过人类，但存在一个出人意料的弱点",
+      "title_orig": "AI beats humans at creative writing but has one surprising weakness",
+      "source": "ScienceDaily AI",
+      "category": "science",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261209235637.htm",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-11",
+      "score": 2.2,
+      "tags": [
+        "人机协作",
+        "创造力评估",
+        "AI4S 反思"
+      ],
+      "tldr": {
+        "problem": "人机在创意任务中的能力边界与协作分工尚未厘清",
+        "method": "对比人类与 AI 的创意产出，再测人机协同产出的创造力与原创性",
+        "takeaway": "摘要未给量化指标，仅称协同结果优于任一方单独表现"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露任何具体实验信息：无参与人数、无对照条件、无创造性/原创性的评分量表或评分者一致性、无使用的模型名称与版本、无任务类型（小说/诗歌/广告文案）、无统计检验与效应量。所谓“一个出人意料的弱点”在正文摘要中也未点명。",
+      "deep_dive": "【核心实现】文本只给出结论层的三段论：AI 提升想象力的广度，人类维持输出的多样性，二者叠加可在“创造力—原创性”之间取得平衡；摘要未说明创意任务的类型、评价者是专家还是众包、原创性用何指标量化（如与训练语料的相似度、语义距离、人工盲评）。\n【证据强度】属于典型的新闻稿式概括，没有任何效应量、样本量或消融设计；最关键的“AI 的弱点究竟是什么”在摘要中反而缺失，无法判断这是真发现还是对某篇论文结论的二次包装。\n【原文核验】拿到原文先看两处：一是评分方法学（评分者间信度与是否盲评），二是人机协作组的具体交互协议，是 AI 先写人再改，还是逐句交替，因为这直接决定结论能否复制。",
+      "inspiration": "对电池预警研究没有方法上的迁移价值；唯一可借的是“人机分工”这一实验设计思路——但需先看到真实评分量表，才能判断能否用于课程作业中的人机协同评价。当前信息量不足以支撑任何决策，建议不下载。"
+    },
+    {
+      "id": "68530fe44f38",
+      "title_zh": "第八届全国高等学校航空航天类专业教育教学研讨会举行",
+      "title_orig": "第八届全国高等学校航空航天类专业教育教学研讨会举行 - 钟声网",
       "source": "Google News · 高等教育 教学改革",
       "category": "education",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBxa0FEU1ZVYkdnLWVHVzJsT2FYaHBxRVNMLVNFVHdzWXVPOEZRMU5CN3BJTU14eWNTdGJUbjJ4TTBHQ19pdjNSZ0FIOTU3VTZEOFgtc3I0RGFDcmZZWm9IYnRnTmZJaGUw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE93dC1uU1hRcHdWWElfWmJ5TGl4YnBfMmliN1RXb2JWNXR2RkJZeHA2OXFLRnBRMmtZV3B5eW00OFRDZ1hINjhFcXhwZXhPTFhCbjYwN2ZSX0ZGc3RxNVdtbg?oc=5",
       "doi": "",
       "authors": [],
-      "published_at": "2026-12-08",
-      "score": 2.4,
+      "published_at": "2026-12-07",
+      "score": 2.2,
       "tags": [
-        "AI教育",
-        "教学质量保障",
-        "高校实践",
-        "教学改革"
+        "航空航天教育",
+        "教学研讨会",
+        "高等教育改革"
       ],
       "tldr": {
-        "problem": "本科教学质量保障目前依赖周期性评教与督导听课，缺少常态化的数据驱动监测与闭环反馈。",
-        "method": "⚠️ 正文未提供任何方法细节，仅从标题可知是以AI技术支撑教学质量保障体系。",
-        "takeaway": "摘要未给量化指标；这是一条校级新闻通稿，没有机制、数据与效果证据。"
+        "problem": "航空航天类专业教育教学改革的全国性交流",
+        "method": "举办第八届全国高校航空航天类专业教育教学研讨会",
+        "takeaway": "摘要仅有会议举行信息，未给教改方案、数据或评价机制"
       },
-      "conditions_and_metrics": "⚠️ 摘要未披露具体实验工况或量化指标。全文仅有标题，因此未说明AI具体用在哪个环节（课堂行为识别、评教文本挖掘、课程平台日志分析或培养方案达成度计算），也未说明数据来源、评价指标、覆盖课程门数或实施时间节点。",
-      "deep_dive": "【核心实现】除标题外无实质内容可提炼。按标题推断，应是校级层面将AI嵌入本科教学质量保障链条（如课程目标达成度分析、评教文本情感分析、教学督导数据聚合），但具体技术路线、系统架构与责任部门均未披露。\n【证据强度】证据强度接近于零：既无模型或平台描述，也无前后对比数据（如评教覆盖率、问题课程识别率、整改闭环周期）。此类校媒通稿通常宣传管理举措，而非可复现的教学研究成果，无法据此判断其教学法有效性。\n【原文核验】若仍决定打开，优先核查两点：一是有没有给出AI工具的实际输入数据与判定逻辑（而非仅展示看板截图）；二是有没有教师端与学生端的对照反馈，尤其是AI评分是否被用于教师考核，因为这直接决定该机制是辅助还是监控。",
-      "inspiration": "对你关注的高校教学改革议题而言，这篇内容的可迁移价值极低：它属于院校宣传，不是教学模式或评价机制研究。除非你需要引用国内高校教学质量保障的案例背景，否则不值得花时间；若要找可借鉴的做法，应去找带有具体评价指标设计与前后测数据的教改实证论文。"
+      "conditions_and_metrics": "⚠️ 摘要未披露会议议程、参与院校、教改案例、教学法设计或量化成效；仅知为第八届全国性研讨会，发布日期2026-12-07。",
+      "deep_dive": "【核心实现】文本仅说明“第八届全国高等学校航空航天类专业教育教学研讨会举行”，未披露会议主题、分论坛设置、报告内容或任何具体教改方案，无法提炼可落地的教学法、任务设计或人机协同评价机制。\n【证据强度】信息量极低，只有会议名称与来源，缺少参与院校、报告清单、教改案例和效果数据；对教学改革判断而言证据不足。\n【原文核验】若打开全文，应先核查会议议程与主旨报告是否涉及航空航天类课程体系、实践项目或AI辅助教学；再核查是否有院校案例与可量化评价结果。",
+      "inspiration": "除非你在搜集会议动态，否则对电池预警研究或工程教学没有直接可用信息；不宜据此形成教改判断。"
     },
     {
-      "id": "357210768bcd",
-      "title_zh": "不可承受的工作负荷推动教师转向使用AI，报告发现",
-      "title_orig": "Unmanageable Workloads Push Faculty Toward AI Use, Report Finds",
-      "source": "Inside Higher Ed",
+      "id": "32a331ee222a",
+      "title_zh": "【机电学院】以工程教育专业认证赋能一流本科建设",
+      "title_orig": "【机电学院】以工程教育专业认证赋能一流本科建设 - 西北农林科技大学",
+      "source": "Google News · 本科 课程 教学",
       "category": "education",
-      "url": "https://www.insidehighered.com/news/faculty/teaching/2026/12/03/unmanageable-workloads-push-faculty-toward-ai-use",
-      "doi": "",
-      "authors": [
-        "Emma Whitford"
-      ],
-      "published_at": "2026-12-03",
-      "score": 2.4,
-      "tags": [
-        "教师工作负荷",
-        "AI使用",
-        "AAUP报告"
-      ],
-      "tldr": {
-        "problem": "高校教师工作量不可管理，促使他们使用AI工具",
-        "method": "美国大学教授协会（AAUP）发布报告，梳理教师使用与不使用AI的原因",
-        "takeaway": "摘要未给量化指标，仅提及报告发现工作负荷是推动因素"
-      },
-      "conditions_and_metrics": "⚠️ 摘要未披露报告样本量、调查方法、受访教师类型、AI具体使用场景、使用率或任何量化对比数据；仅提及AAUP报告和发布时间。",
-      "deep_dive": "【核心实现】报道称AAUP新报告归纳了教师使用AI的多种方式，以及他们拒绝使用AI的诸多理由，核心论点是难以管理的工作负荷推动教师采用AI。\n【证据强度】文本仅为新闻简讯，没有给出调查样本量、应答率、使用率分布或质性访谈细节；无法判断结论的代表性和因果强度，也未区分学科、院校类型或教学/科研场景。\n【原文核验】若下载报告，先核查：①调查样本量与抽样方法，是否覆盖不同职称和院校类型；②“unmanageable workloads”的具体测量指标，以及与AI使用行为之间的统计关系。",
-      "inspiration": "对教学改革的可落地参考有限；若用于论证AI工具引入，需先解决教师工作量与评价机制，否则容易把技术当成负荷转嫁工具。建议仅作为背景引用，不宜作为核心证据。"
-    },
-    {
-      "id": "b82c5fc61d95",
-      "title_zh": "从电芯量产到整站交付，宁德时代加速钠电储能规模化落地",
-      "title_orig": "从电芯量产到整站交付，宁德时代加速钠电储能规模化落地 - 国际新能源网",
-      "source": "Google News · 宁德时代 储能",
-      "category": "industry",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0wTTNHSWNJUGxxa3p6OThhYXlsYm9NYVNoNHlmNUZHaVFRNzgxaWtSU19zb2kwRGVHSGx3bE0tVGRKdi1qVmxmek5VTHYtWUpJQ3ktc2xnbUZKZWN3eEY3d3ZEdWt1ZXpU?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5LTTdDeTU2aFRDQWtCMTZYV3ljMkcyNWJVVVV2OHFoTHM1UUVxVjQzQlZybVFkN1FXWFFqRkJ1SmI5M1o2NmhyRkVsVGdhNFlMY2FLbmN5VTBhRWNjNF85cUR5Y3F4QnhObC1jc2poT3lWcWo4bEYw?oc=5",
       "doi": "",
       "authors": [],
-      "published_at": "2026-12-10",
-      "score": 2.3,
+      "published_at": "2026-12-11",
+      "score": 2.0,
       "tags": [
-        "钠离子电池",
-        "储能系统",
-        "产业化",
-        "宁德时代"
+        "工程教育认证",
+        "本科教学",
+        "院校动态"
       ],
       "tldr": {
-        "problem": "钠电储能从电芯量产走向整站交付的规模化与工程验证问题",
-        "method": "以电芯量产和整站交付推进钠离子电池储能商业化，技术细节未披露",
-        "takeaway": "摘要未给项目规模、循环寿命、成本或安全验证数据"
+        "problem": "工程教育专业认证如何与一流本科课程建设衔接（问题由标题推断，正文未展开）",
+        "method": "⚠️ 仅有标题，未披露任何具体认证举措、课程改革方案或实施路径",
+        "takeaway": "⚠️ 摘要未给量化指标，无专业名单、达成度数据或毕业要求支撑矩阵"
       },
-      "conditions_and_metrics": "⚠️ 摘要未披露电芯规格、循环寿命、系统成本、项目规模、并网/安全验证及交付时间节点；仅标题层面信息。",
-      "deep_dive": "【核心实现】标题只表明宁德时代试图打通钠离子电池从电芯量产到储能整站交付的链条，未说明电芯材料体系、系统集成方案或交付模式。\n【证据强度】证据极弱：没有项目容量、循环寿命、度电成本、热安全测试或并网运行数据，属于产业动态/公关简讯而非可核验的技术披露。\n【原文核验】若下载原文，先核查是否给出具体储能电站规模、钠电芯循环与倍率参数，以及整站热管理和安全认证细节；否则仅可作为产业化信号记录。",
-      "inspiration": "对电池预警与储能安全研究没有直接方法价值，只能作为钠电储能产业化进度信号跟踪；若后续披露实测运行与安全数据，才值得纳入对比。"
-    },
-    {
-      "id": "42e5fb479dd0",
-      "title_zh": "储能销量飙涨600%，宁德时代、阳光电源、欣旺达等连获GWh级订单",
-      "title_orig": "储能销量飙涨600%！宁德时代/阳光电源/欣旺达等连获GWh级大单 - 上海有色金属网",
-      "source": "Google News · 宁德时代 储能",
-      "category": "industry",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE4wVExja0lCc0lrME9NeHZ1UmYza0Fsa3NIM2N6ak5NRWFkU2FoLTBrYnE2YnQ5Y3pKSUxsLTBJTVFjTnNLeFNZMWw4ZnBvQTNreGctdHJDWndyR2JpeElhaEROUFkxX3dWMmNhN1hySFRSQQ?oc=5",
-      "doi": "",
-      "authors": [],
-      "published_at": "2026-12-10",
-      "score": 2.3,
-      "tags": [
-        "储能订单",
-        "GWh级",
-        "产业快讯"
-      ],
-      "tldr": {
-        "problem": "储能市场需求与头部企业订单获取情况",
-        "method": "产业快讯：罗列头部企业获GWh级订单并称销量增长600%",
-        "takeaway": "标题给出600%增速与GWh订单，但摘要无统计口径和订单细节"
-      },
-      "conditions_and_metrics": "标题称储能销量增长600%；宁德时代、阳光电源、欣旺达等获GWh级大单。⚠️摘要未披露统计周期、同比/环比口径、订单金额、交付时间、项目地点与业主。",
-      "deep_dive": "【核心实现】这不是研究论文，而是一条产业快讯：以标题宣称储能销量增长600%，并列举宁德时代、阳光电源、欣旺达等获得GWh级订单，正文未给出订单结构或技术路线。\n【证据强度】证据仅为标题级主张，缺少销量统计口径、订单是否框架协议/实际交付、区域与客户信息，无法判断600%增速的基数和可持续性。\n【原文核验】若打开原文，先核查600%的统计周期与数据来源；再核查各GWh订单的签约主体、交付节点和是否已并网投运。",
-      "inspiration": "对储能安全与寿命预警研究只能提供需求侧景气线索；若这些大单进入交付期，真正值得跟踪的是并网运行、热失控预警和质保衰减约束，而非销量数字本身。"
-    },
-    {
-      "id": "291c125d0cc2",
-      "title_zh": "新型储能装机突破160GW，光储融合进入关键期",
-      "title_orig": "新型储能装机突破160GW，光储融合进入关键期 - 21财经",
-      "source": "Google News · 新型储能政策",
-      "category": "industry",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUHhiODJtcjFxTWwxaGo5U0hGZ1JORmsyeW93M3N0NjFVZ2RkZkVDZkZscXp0TC1TQUNrU0dDVUFEdUo5bTNWcTE5cm9DMDB6a2NpQnVTdDhta2lWS0pkdktrSFFXTXNHdUoxUFJ6TncwX29oV2tPSTY1R01jYUxFYk5kdFF4ckNXdVp1bjZXSQ?oc=5",
-      "doi": "",
-      "authors": [],
-      "published_at": "2026-12-09",
-      "score": 2.3,
-      "tags": [
-        "新型储能",
-        "光储融合",
-        "装机规模"
-      ],
-      "tldr": {
-        "problem": "光储融合关键期缺可核验的工程与政策细节",
-        "method": "仅以装机突破160GW为线索，未说明统计口径、区域分布或项目案例",
-        "takeaway": "除160GW外，摘要未给效率、利用率、安全或经济性量化指标"
-      },
-      "conditions_and_metrics": "来源21财经；称新型储能装机突破160GW、光储融合进入关键期。⚠️ 未披露统计口径、时间窗口、区域、储能类型、调用利用率、安全事故或项目收益率。",
-      "deep_dive": "【核心实现】文本仅给出“新型储能装机突破160GW”和“光储融合进入关键期”两个判断，没有展开政策机制、项目投运方式或商业模式。\n【证据强度】唯一硬数据是160GW，但缺少统计截止时间、是否含规划/在建、区域与储能技术构成，无法判断该数字对安全预警或寿命管理的实际约束。\n【原文核验】若下载全文，先核查160GW的统计口径与数据来源；再找光储融合部分是否给出储能利用率、调用次数、安全事件或收益率案例。",
-      "inspiration": "对储能安全与电池预警研究直接价值有限，但可把160GW当作产业规模背景；更值得追踪的是全文是否披露光储项目调用强度与安全运维痛点，否则只是规模通稿。"
+      "conditions_and_metrics": "⚠️ 文本仅为新闻标题，无摘要正文。未披露：参与认证的专业名称、认证结论（通过/有效期）、课程目标达成度评价方法、持续改进闭环机制、师资或实验条件投入、学生能力产出数据。",
+      "deep_dive": "【核心实现】无法判断。全文只有一句标题，属于院校宣传类动态，未说明是以课程支撑毕业要求指标点、还是以达成度评价反哺课程大纲修订，具体落地路径完全缺失。\n【证据强度】证据强度接近零：没有认证协会名称、没有专业通过名单与有效期、没有课程达成度计算样例，也没有任何教学改革前后的对比数据。此类院校通稿通常只宣告“成效显著”，不承载可复用的方法论。\n【原文核验】若仍要打开原文，先查两处：一是文末是否列出通过认证的具体专业及有效期（判断是已获认证还是仅启动建设）；二是有无课程目标达成度评价的具体计算方式或持续改进案例，若无则不必再读。",
+      "inspiration": "对教学改革研究基本无迁移价值，属于院校行政动态而非可借鉴的教学法案例。若你关注专业认证本身，更值得去找认证协会发布的通用标准与该校公开的达成度评价报告，而不是这类新闻稿。"
     }
   ]
 }

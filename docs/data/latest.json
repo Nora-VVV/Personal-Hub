@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-13",
-  "generated_at": "2026-12-13T06:34:06+08:00",
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T06:30:49+08:00",
   "categories": [
     {
       "id": "battery",
@@ -28,11 +28,46 @@
     }
   ],
   "stats": {
-    "fetched": 62,
-    "processed": 16,
-    "high_value": 1
+    "fetched": 66,
+    "processed": 15,
+    "high_value": 2
   },
   "items": [
+    {
+      "id": "392c89e73df2",
+      "title_zh": "基于支持向量机与部分充电片段的锂离子电池在线健康状态估计",
+      "title_orig": "Online State-of-Health Estimation for Li-Ion Battery Using Partial Charging Segment Based on Support Vector Machine",
+      "source": "IEEE Transactions on Vehicular Technology · 2019 · 被引536",
+      "category": "classics",
+      "url": "https://doi.org/10.1109/tvt.2019.2927120",
+      "doi": "10.1109/tvt.2019.2927120",
+      "authors": [
+        "Xuning Feng",
+        "Caihao Weng",
+        "Xiangming He",
+        "Xuebing Han",
+        "Languang Lu",
+        "Dongsheng Ren",
+        "Minggao Ouyang"
+      ],
+      "published_at": "2019-07-22",
+      "score": 4.3,
+      "tags": [
+        "SVM",
+        "部分充电片段",
+        "SOH在线估计",
+        "相似度因子",
+        "车载诊断"
+      ],
+      "tldr": {
+        "problem": "实车充电起点SOC随机，难以稳定获取完整充电曲线做在线SOH估计",
+        "method": "用新鲜电芯充电数据确定SVM支持向量，对不同SOH电芯辨识系数，再以部分充电曲线比对并定义相似度因子量化SOH",
+        "takeaway": "两型商用NMC/石墨电芯上，80%案例误差<2%，95%案例误差<3%，仅需约15分钟充电片段"
+      },
+      "conditions_and_metrics": "电芯：两型商用Li(NiCoMn)1/3O2正极/石墨负极电芯；输入：可从宽电压区间截取的约15 min部分充电曲线；输出：SOH相似度因子；误差：80%案例<2%、95%案例<3%（训练/验证/测试三段划分）；⚠️ 摘要未披露温度、倍率、循环老化区间、单体数量及跨温度/跨倍率泛化验证",
+      "deep_dive": "【核心实现】先用新鲜电芯充电数据提取“支持向量”，把不同SOH电芯的SVM系数一次性辨识出来，构造成一组随老化演化的判别模型库；在线阶段把实测部分充电曲线与库中各SOH模型比对，用相似度因子把匹配程度直接映射为SOH，因此只需15分钟、可从任意电压区间截取的充电片段即可推理，避开“必须从固定SOC起充”的实车限制。\n【证据强度】摘要只给了单一误差统计（80%<2%、95%<3%），未见消融（支持向量数量/电压窗口长度对精度的影响）、未见跨温度与跨倍率验证、未见长期老化数据的样本量说明，也未与ICA/DV、容量增量或其它ML基线做横向对比，泛化证据薄弱。\n【原文核验】建议先看相似度因子定义与SVM系数辨识所用的训练集规模（多少颗电芯、多长老化跨度）；再核查测试集是否与训练集同温度同倍率、电压窗口起点随机化的具体设置，这决定了<2%误差是否只是同工况内的内插结果。",
+      "inspiration": "站在2026年重读：它真正的遗产不是SVM，而是“任意电压窗口的短片段+相似度匹配”这一任务设定，今天完全可换成自监督预训练特征+域适应+不确定性量化重做；但它缺少温度/倍率维度的实验证据，正是当下用物理约束和多工况实车数据最该补的一刀，也适合作为课堂案例讲“特征设计先于模型复杂度”。"
+    },
     {
       "id": "9eebb896eb60",
       "title_zh": "Raman光谱机器学习仍需预处理吗：从化学计量学到表格基础模型的基准",
@@ -123,46 +158,6 @@
       "inspiration": "对电池研究无直接迁移价值；但“多模态表征+条件生成”的范式可借鉴到多传感融合的电池故障诊断或退化状态反演，前提是有可配准的多源时序数据。"
     },
     {
-      "id": "ff5ccebb7728",
-      "title_zh": "物理Kolmogorov-Arnold网络中的非线性异质性学习",
-      "title_orig": "Learning nonlinear heterogeneity in physical Kolmogorov-Arnold networks",
-      "source": "Science Advances",
-      "category": "battery",
-      "url": "https://doi.org/10.1126/sciadv.aej4830",
-      "doi": "10.1126/sciadv.aej4830",
-      "authors": [
-        "Fabiana Taglietti",
-        "Andrea Pulici",
-        "Maxwell Roxburgh",
-        "Gabriele Seguini",
-        "Ian T. Vidamour",
-        "Francesca Urban",
-        "Xing Chen",
-        "Federico Balducci",
-        "Edoardo Franco",
-        "Michele Laus",
-        "Stephan Menzel",
-        "Eleni Vasilaki"
-      ],
-      "published_at": "2026-12-11",
-      "score": 3.6,
-      "tags": [
-        "Kolmogorov-Arnold网络",
-        "物理神经网络",
-        "硅基器件",
-        "电池动态预测",
-        "参数效率"
-      ],
-      "tldr": {
-        "problem": "物理神经网络只训练线性突触权重、器件非线性被固定为不可调资源，导致单位硬件的表达效率低下",
-        "method": "在SOI器件（SYNE）上训练突触非线性本身构成物理KAN，采用时分复用方案执行回归、分类与含噪电池动态预测",
-        "takeaway": "同等任务下参数量比等参数MLP少至多两个数量级；单器件非线性操作约750 fJ、2 MHz、微安电流，数月无退化"
-      },
-      "conditions_and_metrics": "SOI（绝缘体上硅）器件，室温、微安级电流、2 MHz 速率、单次非线性运算约 750 fJ，连续数月未观测到退化；演示任务为非线性函数回归、分类、含噪传感器数据驱动的锂离子电池动态预测；基线为相同参数量的多层感知机（MLP）。⚠️ 摘要未披露电池体系、数据集来源、噪声强度、预测误差或提前量等任何量化指标。",
-      "deep_dive": "【核心实现】把 KAN 中位于边缘的可学习非线性函数直接搬到器件物理层：利用 SOI 器件的非线性 I-V 响应作为可训练基函数（SYNE），再以时分复用让同一器件在不同偏置下承担多条基函数，从而训练“突触非线性”而非固定器件非线性、只调线性权重。\n【证据强度】器件级指标（fJ 能耗、MHz 速率、微安电流、数月稳定性）为实测数据，参数效率的主张是“至多两个数量级”，属上限值而非典型值；摘要未给出任何误差数字、未说明电池任务用的是等效电路模型仿真数据还是实测循环，也未给 KAN 阶数与器件数、精度之间的权衡曲线，器件间非线性离散度与校准开销完全未讨论。\n【原文核验】打开 PDF 先看电池动态预测那张图：数据来自仿真电池模型还是实测/实车传感序列、噪声如何注入、相对 MLP 的误差改善具体倍数；其次核查器件间电学不一致性的分布，以及是否需要逐器件离线标定才能复现 KAN 基函数。",
-      "inspiration": "对电池预警研究的直接价值有限——它本质是硬件计算基元论文，电池只是三个演示任务之一，缺少任何针对 SOH/RUL 或热失控的建模细节；但“用极少参数拟合强非线性、把可学习结构写进物理基函数”这一思路可迁移到小样本退化建模与微弱早期故障特征的提取上，值得作为一种区别于“在特征前加物理约束层”的替代范式留意。"
-    },
-    {
       "id": "c829faa75326",
       "title_zh": "超越动作复制：以指令对比实现文本指令引导的角色动画编辑",
       "title_orig": "Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast",
@@ -198,6 +193,69 @@
       "inspiration": "属于生成式视频/AIGC方向，与电池预警、AI4S、教学改革的直接关联很弱，不必强行关联。唯一可迁移的是方法论：当模型可以靠强势输入（参考视频）压过低损失、从而“绕过”弱势条件信号（文本指令）时，用对比式损失强制其对该弱信号敏感的做法，与电池时序模型里“工况特征淹没退化特征”的问题结构同源，可作为设计物理先验约束项时的类比思路。"
     },
     {
+      "id": "a8c2978ad7ed",
+      "title_zh": "共享并网限值下支持V2G的充电站多电动汽车聚合商协同策略",
+      "title_orig": "Cooperative multi-EV aggregator strategy of V2G-enabled charging stations under shared interconnection limits",
+      "source": "Applied Energy · 历史追溯",
+      "category": "battery",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.128713",
+      "doi": "10.1016/j.apenergy.2026.128713",
+      "authors": [
+        "Abu Zar",
+        "S. M. Nawazish Ali",
+        "Ali Moradi Amani",
+        "Mohammad Imran Azim",
+        "Mahdi Jalili"
+      ],
+      "published_at": "2026-08-27",
+      "score": 3.6,
+      "tags": [
+        "V2G",
+        "多聚合商协同",
+        "非对称纳什议价",
+        "ADMM分布式优化",
+        "电池退化成本"
+      ],
+      "tldr": {
+        "problem": "多个EV聚合商共用并网点容量与聚合相关电价时，非协同调度导致拥堵和互连容量浪费。",
+        "method": "在共享进出口限值下最小化购电成本与电池退化惩罚，用两级非对称纳什议价分配合作收益，ADMM分布式求解。",
+        "takeaway": "10车/2聚合商与80车/4聚合商算例成本分别降3.7%和13.9%，且无主体变差。"
+      },
+      "conditions_and_metrics": "数值算例仅两套规模：10车/2个EVA、80车/4个EVA；约束为公共耦合点（PCC）共享进口与出口限值；目标含购电成本与电池退化惩罚；基线为不协同调度；鲁棒性测试覆盖参数变化、不同议价权重与EV需求随机性。⚠️ 摘要未披露电池体系与退化模型形式、电价与需求数据来源、真实车队或充电站实测验证。",
+      "deep_dive": "【核心实现】把多聚合商在共享PCC进出口限值下的调度耦合建成协同优化问题，目标为购电成本加电池退化惩罚；合作收益用两级非对称纳什议价在聚合商层与车辆层分配，一旦EV级结算不可行即回退到business-as-usual，以保证聚合商与车辆两级个体理性；求解采用分布式ADMM，聚合商间仅交换有限信息以保护车辆隐私。\n【证据强度】摘要给出两套规模的量化降本（3.7%、13.9%）与“不更差”的个体理性保证，并做了参数、议价权重、需求随机性的鲁棒性检验，论证在仿真层面自洽；但缺少真实车队或充电站数据、电池退化惩罚项的模型来源与标定依据、议价权重可行域的定量边界，也未说明ADMM的收敛速度与通信开销随聚合商数量的扩展性。\n【原文核验】打开PDF先查电池退化惩罚的具体函数形式与参数取自何处（是否为实测老化数据标定，还是线性/分段近似）；再查80车4聚合商算例中13.9%收益的来源分解，以及ADMM迭代次数与信息交换量。",
+      "inspiration": "对电芯级寿命预测与热失控预警无直接帮助，其价值在于“合作收益分配决定协同能否维持”这一结论：换到储能电站多电池簇、多主体共享并网容量场景，若不设计个体理性结算机制，协同调度就不成立。若把摘要里的简化退化惩罚替换为实测标定的退化模型，这类工作才真正对得上电池研究的门槛。"
+    },
+    {
+      "id": "6249128cc9d1",
+      "title_zh": "融合 BiLSTM 速度预测与约束 MPC 的电动车能量与热管理策略及硬件在环验证",
+      "title_orig": "A hybrid BiLSTM-MPC predictive control strategy for energy and thermal management of electric vehicles with real-time validation",
+      "source": "Scientific Reports · 历史追溯",
+      "category": "battery",
+      "url": "https://doi.org/10.1038/s41598-026-68673-6",
+      "doi": "10.1038/s41598-026-68673-6",
+      "authors": [
+        "Sreedhar Reddy Aemalla",
+        "Subbarao Mopidevi"
+      ],
+      "published_at": "2026-08-28",
+      "score": 3.4,
+      "tags": [
+        "BiLSTM",
+        "模型预测控制",
+        "能量管理",
+        "电池热管理",
+        "硬件在环"
+      ],
+      "tldr": {
+        "problem": "传统 PID、Fuzzy、ANN 与常规 MPC 难以应对工况动态、未来不确定性及热效应，跟踪误差大，SoC 保持效果差。",
+        "method": "用 BiLSTM 预测预测时域内的未来车速轨迹，再将其输入带约束的 MPC，对跟踪误差、能耗、电池温度偏离最优值和控制量进行多目标优化。",
+        "takeaway": "摘要自述取得最低 RMSE 为 1.48 km/h、末态 SoC 为 85.9%、回馈能量为 210 Wh、电池最高温度为 42.1 °C。"
+      },
+      "conditions_and_metrics": "工况：UDDS、WLTP、HWFET、MIDC 四种行驶循环；平台：MATLAB/Simulink 仿真 + OPAL-RT OP4512 硬件在环；指标：速度跟踪 RMSE 1.48 km/h、末态 SoC 85.9%、回馈制动回收 210 Wh、电池最高温 42.1 °C；对照基线为 PID、Fuzzy、ANN、传统 MPC，但⚠️ 摘要未给出各基线对应的具体数值与逐工况结果。",
+      "deep_dive": "【核心实现】采用两段式结构：先把 BiLSTM 当作未来车速序列预测器，把预测出的轨迹送入带约束的 MPC，目标函数同时抑制速度跟踪误差、总能耗、电池温度偏离最优区间和控制量幅值，从而把“工况预测”与“热-电联合优化”放在同一个滚动时域内。\n【证据强度】证据主要停留在“四种标准工况 + HIL 实时性”层面，量化结果只给出所提方法自身的最优值（RMSE 1.48 km/h、SoC 85.9%、210 Wh、42.1 °C），并未在摘要中列出 PID/Fuzzy/ANN/MPC 的对标数字、BiLSTM 预测精度、逐工况差异与消融结果（如去掉温度项或改用真实未来车速的 oracle 对比），因此无法判断增益中多少来自速度预测、多少来自多目标加权。\n【原文核验】下载全文后先核对：1）各基线在四种工况下的 RMSE/SoC/温度对比表，确认“lowest”是全工况一致还是个别工况；2）MPC 各目标权重与约束（电池温度上限、电流/功率限值）的标定方式，以及 HIL 中 OP4512 的步长与实时性余量；3）温度结果是电热耦合模型输出还是实测，是否存在实测电池数据校验。",
+      "inspiration": "该工作属于控制层而非退化/故障预警层，对做 SOH/RUL 与热失控预警的直接帮助有限；可借用的是“未来工况预测 → 约束优化”的两段式框架和 HIL 验证流程，用于充电策略或热管理设定点在线优化，也可作为“预测+控制”耦合的教学案例；但若要做安全预警，必须补上老化与内短路等故障注入验证，否则只是稳态能效优化。"
+    },
+    {
       "id": "6af2709a1cf0",
       "title_zh": "面向原子尺度模拟的线性标度电荷感知基础势函数",
       "title_orig": "A linear-scaling charge-aware foundation potential for atomistic simulations",
@@ -230,94 +288,6 @@
       "conditions_and_metrics": "⚠️ 摘要未披露具体实验工况或量化指标：无训练数据集构成、无元素/体系覆盖范围、无相对 DFT 的能量/力误差、无最大模拟原子数或外推时长，也未给出所声称的电荷转移、相变、固体电解质界面三类案例的任何具体体系与验证结果。",
       "deep_dive": "【核心实现】摘要只给出一句话主张：构建一个“电荷感知”的基础势函数（foundation potential），在保持电荷转移描述能力的同时让计算量随原子数线性增长，从而把可模拟的尺度推到以往机器学习势难以覆盖的量级，并宣称可用于电荷转移、相变与反应性固-电解质界面三类场景。具体如何把电荷自由度（电荷平衡/静电项或隐式电荷变量）嵌入等变图网络或长程静电求解器、线性标度是靠局部截断还是稀疏化实现，摘要完全未交代。\n【证据强度】极弱。这是典型的一句话式期刊简讯，只有功能宣称而无任何支撑：没有与 DFT 基准的能量/力 RMSE，没有与现有通用势（如 MACE、CHGNet 类）的对比，没有体系规模-耗时曲线来证明“线性”，三个应用场景也没有给出任何具体材料或界面结构。对“电荷感知”这一最核心卖点是否真的改善了带电界面/离子迁移的精度，摘要未提供任何可核验证据。\n【原文核验】下载全文后应首先核查：(1) 展示 scaling 行为的性能图——横轴原子数、纵轴单步耗时，确认“线性”是在什么体系与硬件条件下测得，是否包含长程静电求解的开销；(2) 反应性固-电解质界面案例的验证图，看它是否与 AIMD 或实验对照，以及电荷转移量是否被独立量校验，而非仅靠势函数自洽输出。",
       "inspiration": "作为 AI4S 方法学信号值得留意：若电荷感知+线性标度真能落地，反应性固-电解质界面的长时空模拟会成为可能，这对理解 SEI 演化、进而给宏观退化模型提供机理约束有间接价值；但它本身不产出 SOH/RUL 或热失控预警能力，摘要信息量不足以支撑精读，建议等预印本或代码放出后再评估，短期内对电池预警研究的直接迁移性很低。"
-    },
-    {
-      "id": "a334acd2b04b",
-      "title_zh": "从MACSE到市场化：意大利BESS行业如何经国家拍卖“冷水浴”走向成熟",
-      "title_orig": "From MACSE to merchant?: How Italian BESS industry has matured through the ‘cold shower’ of state-backed auctions",
-      "source": "Energy-Storage.News",
-      "category": "industry",
-      "url": "https://www.energy-storage.news/from-macse-to-merchant-how-italian-bess-industry-has-matured-through-the-cold-shower-of-state-backed-auctions/",
-      "doi": "",
-      "authors": [
-        "Cameron Murray"
-      ],
-      "published_at": "2026-12-11",
-      "score": 3.1,
-      "tags": [
-        "意大利BESS",
-        "MACSE拍卖",
-        "储能市场化",
-        "收益机制"
-      ],
-      "tldr": {
-        "problem": "国家拍卖支持退坡后，意大利BESS如何建立可持续商业化收益模式",
-        "method": "以两轮MACSE拍卖为线索，复盘行业适应过程与后续市场前景",
-        "takeaway": "摘要仅设问，未给拍卖规模、中标价格、项目收益或转型结论"
-      },
-      "conditions_and_metrics": "涉及意大利BESS行业；两轮MACSE国家支持拍卖（去年与上月）；讨论从拍卖依赖转向merchant商业模式。⚠️摘要未披露装机容量、中标电价、项目数量、收益结构、并网时间表或量化对比指标。",
-      "deep_dive": "【核心实现】文本为行业评论式导语，拟通过两轮MACSE拍卖复盘意大利BESS从政策扶持走向市场化收益的适应过程，并展望后续merchant模式前景。\n【证据强度】目前仅有设问，没有拍卖结果、项目经济性、政策条款或企业案例，无法判断“成熟”是事实判断还是叙事框架。\n【原文核验】打开全文先核查两轮MACSE拍卖的中标容量/价格与项目履约情况；再核查merchant收入假设、并网限制和风险分担机制是否有具体数据支撑。",
-      "inspiration": "对理解政策驱动储能市场的收益机制退坡有参考价值，但不能直接支撑电池预警或寿命预测研究；若做储能经济性选题，可关注拍卖转市场化后的收益不确定性如何反向影响BESS运行策略与安全冗余设计。"
-    },
-    {
-      "id": "f73e84ca8118",
-      "title_zh": "固态电池：力学的关键作用",
-      "title_orig": "Solid-state batteries: The critical role of mechanics",
-      "source": "Science · 2023 · 被引544 · 综述",
-      "category": "classics",
-      "url": "https://doi.org/10.1126/science.abg5998",
-      "doi": "10.1126/science.abg5998",
-      "authors": [
-        "Sergiy Kalnaus",
-        "Nancy J. Dudney",
-        "Andrew S. Westover",
-        "Erik G. Herbert",
-        "Steve Hackney"
-      ],
-      "published_at": "2023-09-21",
-      "score": 3.0,
-      "tags": [
-        "固态电池",
-        "固-固界面",
-        "力学-电化学耦合",
-        "失效机制",
-        "综述"
-      ],
-      "tldr": {
-        "problem": "固-固界面机械接触与循环应力演化如何导致固态电池失效",
-        "method": "综述正常/长循环下的应力应变、应力释放机制及失效路径，强调力学与电化学稳定性同等关键",
-        "takeaway": "核心论点是力学与电化学稳定性并重；摘要未给量化指标或具体材料体系"
-      },
-      "conditions_and_metrics": "综述（Science 2023，被引544）：对象为锂金属负极固态电池；讨论正常与长循环的应力/应变、应力释放机制及失效。⚠️ 摘要未披露具体电解质体系、堆叠压力、电流密度、温度、循环数或量化阈值。",
-      "deep_dive": "【核心实现】文章把固态电池的固-固界面机械接触与运行中应力演化提升到与电化学稳定性同等地位，梳理正常循环和延长循环产生的应力/应变，以及应力释放机制如何累积成失效。\n【证据强度】这是高引综述而非原始实验，摘要只给框架性论断，未披露具体材料体系、堆叠压力、倍率/温度工况、循环寿命和失效判据，因此证据强度取决于正文引用的实验是否覆盖真实电芯与工况。\n【原文核验】若下载全文，先核查应力释放机制与失效模式的分类图，并确认作者是否把外加堆叠压力与循环诱导应力分开讨论；再看其是否给出可量化的失效阈值或跨材料体系对比。",
-      "inspiration": "对固态电池寿命/安全预警有机制清单价值，可把堆叠压力、应力释放与失效模式纳入特征/标签设计；但它不是预测模型，不能直接支撑SOH/RUL算法结论。"
-    },
-    {
-      "id": "654c2be2c327",
-      "title_zh": "Saft与RS Asset Advisors签署日本200MWh储能供货协议",
-      "title_orig": "Saft signs 200MWh battery storage supply deal in Japan with RS Asset Advisors",
-      "source": "Energy-Storage.News",
-      "category": "industry",
-      "url": "https://www.energy-storage.news/saft-signs-200mwh-battery-storage-supply-deal-in-japan-with-rs-asset-advisors/",
-      "doi": "",
-      "authors": [
-        "Andy Colthorpe"
-      ],
-      "published_at": "2026-12-11",
-      "score": 2.7,
-      "tags": [
-        "日本电网侧储能",
-        "BESS系统集成",
-        "供货合同"
-      ],
-      "tldr": {
-        "problem": "日本电网侧储能项目设备供应与系统集成落地",
-        "method": "Saft作为电芯制造商兼系统集成商，为两个项目提供BESS成套设备",
-        "takeaway": "仅披露总规模100MW/200MWh，无技术路线、金额与投运时间"
-      },
-      "conditions_and_metrics": "明确事实：供货方Saft（TotalEnergies旗下），买方RS Asset Advisors，日本境内两个独立项目，合计100MW/200MWh，新闻日期2026-12-11。⚠️摘要未披露电芯化学体系、单项目功率/时长拆分、并网服务类型（调频/容量）、合同金额、设备交付与COD时间、本地EPC与运维分工。",
-      "deep_dive": "【核心实现】纯商业供货公告：Saft以设备供应商+系统集成商身份向日本开发方RS Asset Advisors交付两套BESS，总容量200MWh。无任何技术方案细节。\n【证据强度】证据强度极弱，仅为双方对外官宣的合同规模数字，未给电价机制、项目选址、电网接入节点、设备型号（如Intensium系列）与安全设计，也无第三方背书或融资结构信息。\n【原文核验】若追踪该项目，需核查：1）两个项目各自的MW/MWh配比与是否含长时（4h以上）配置；2）Saft设备是否配套日本本地PCS/EMS，以及是否参与容量市场或需给调频市场；3）买方RS Asset Advisors的资本背景与是否绑定日本GIO竞标补贴。",
-      "inspiration": "对科研无直接价值，但可作为日本电网侧储能招标节奏与系统集成商份额的情报点：若关注出海设备在日并网合规（JIS/JET认证、需给调频响应要求），值得追踪其后续EMS控制策略披露。"
     },
     {
       "id": "b11181ec8c2b",
@@ -371,81 +341,81 @@
       "inspiration": "对你的电池预警研究几乎零关联；唯一可迁移的是“以问题/系统为中心”重组课程内容的思路，若你要设计储能安全或电池管理的跨学科课程，可参考其模块整合逻辑，但必须先拿到原文确认它不是贴标签式改革。"
     },
     {
-      "id": "493f3ab275cc",
-      "title_zh": "绿电直连政策落地，储能升级为AIDC刚需｜2026中国智算产业大会算电协同年会",
-      "title_orig": "绿电直连政策深度落地 储能从选择题升级为AIDC刚需|2026中国智算产业大会算电协同年会 - 财联社",
-      "source": "Google News · 储能政策（国家能源局）",
+      "id": "1ef218f49653",
+      "title_zh": "宁德时代与比亚迪的钠电储能雄心",
+      "title_orig": "宁德时代 VS 比亚迪的钠电储能雄心 - 电子工程专辑EE Times China",
+      "source": "Google News · 宁德时代 储能",
       "category": "industry",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1nMlpXTzI0M2RkeGRncjFlNFlzU2NpZ3N4MlVfMTBaUTFueXZlZXJpME1xQkhGNVNpdXdNcFBpOC1UYS1YRzM1Tg?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9NWEFudmk3R2dQaUtwZW96ekd0RVhRRndqaktJY2JsSmphSUlXQlBQMVA0OVd6b0tvZE5PUWZaY2ZJUHVZS243d1VNdGpZWXBDMGtZ?oc=5",
       "doi": "",
       "authors": [],
       "published_at": "2026-12-12",
       "score": 2.3,
       "tags": [
-        "绿电直连",
-        "AIDC",
-        "储能政策",
-        "算电协同"
+        "钠离子电池",
+        "储能",
+        "宁德时代",
+        "比亚迪"
       ],
       "tldr": {
-        "problem": "绿电直连政策落地后，AIDC场景储能的定位与需求边界。",
-        "method": "仅标题称政策深度落地、储能升级为AIDC刚需，无机制或案例展开。",
-        "takeaway": "无量化指标、政策条款或项目数据，仅会议/媒体判断。"
+        "problem": "钠电储能产业化路线与两家龙头竞争格局缺乏可核验细节",
+        "method": "⚠️ 仅有标题，未披露技术路线、产品参数或项目进展",
+        "takeaway": "⚠️ 无量化指标或工程数据，无法判断真实性与进展"
       },
-      "conditions_and_metrics": "⚠️ 摘要未披露具体政策条款、绿电直连适用范围、AIDC储能配置比例、项目规模、成本或并网/备电时长等量化指标；仅提及2026中国智算产业大会算电协同年会。",
-      "deep_dive": "【核心实现】文本未给出任何技术路线或政策落地机制，仅以标题主张绿电直连政策推进使储能在AIDC中由选项变为刚需，实质是会议议题导语而非论证。\n【证据强度】零量化证据：无政策文件编号、适用条件、储能配置时长/功率、项目案例、经济性对比；无法判断是政策约束、电价套利还是备电可靠性驱动。\n【原文核验】若下全文，先核查是否引用具体绿电直连政策原文及AIDC储能配置要求；再核查文中是否有实际数据中心项目、储能规模与投资回收数据，而非仅会议观点。",
-      "inspiration": "对高校选题的反向约束是：若研究AIDC储能，需要抓政策条款、并网/备电时长、负荷波动与经济性边界，而不是停留在“刚需”口号。当前信息不足以支撑精读。"
+      "conditions_and_metrics": "⚠️ 摘要未披露具体实验工况或量化指标。仅知主题为宁德时代与比亚迪的钠离子电池储能布局，无产能、成本、循环寿命、项目地点或时间节点。",
+      "deep_dive": "【核心实现】文本仅给出“宁德时代 VS 比亚迪的钠电储能雄心”标题，未说明任何技术路线、产品形态、产能规划或商业模式，无法提炼落地机制。\n【证据强度】证据强度极低：无摘要正文、无数据、无来源引用；“雄心”是媒体措辞，不能作为产业判断依据。\n【原文核验】若下载全文，先核查是否给出具体钠电储能项目规模/时间表，以及成本、循环寿命与安全性对比；再核验两家企业口径是官方发布还是二手转述。",
+      "inspiration": "对科研选题的反向约束有限：只能提示钠电储能是产业竞争热点，但无事故、并网、经济性数据，不能据此调整电池预警或寿命预测研究。"
     },
     {
-      "id": "1b39abafd7c9",
-      "title_zh": "山东省能源局发布关于做好2027年全省电力市场建设有关工作的通知",
-      "title_orig": "山东省能源局发布关于做好2027年全省电力市场建设有关工作的通知 - 碳索储能网",
-      "source": "Google News · 储能政策（国家能源局）",
-      "category": "industry",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5kazZhb2JlZ05wS3oxUS1YNTByeTJFYTBLbDhzem9FUWhyNHU0V29XbGljNTZNQ2hsN25jU2RRb25aUTBvSHgxZlRncXk1eGRPN3otT3BsWXRKYWtuRFMw?oc=5",
-      "doi": "",
-      "authors": [],
-      "published_at": "2026-12-11",
-      "score": 2.3,
-      "tags": [
-        "电力市场",
-        "储能政策",
-        "山东"
-      ],
-      "tldr": {
-        "problem": "省级2027年电力市场规则如何安排，直接决定储能电站的收益模式与并网调用方式",
-        "method": "山东省能源局下发年度电力市场建设工作通知（具体条款未在文本中披露）",
-        "takeaway": "⚠️ 仅有标题，摘要未给任何规则条款、价格机制或量化目标"
-      },
-      "conditions_and_metrics": "⚠️ 摘要未披露具体内容：无现货市场限价区间、辅助服务补偿标准、储能容量租赁或容量电价安排、参与主体准入条件、时间节点（仅标题含“2027年”与发布日期2026-12-11）。",
-      "deep_dive": "【核心实现】文本仅为一条政策发布简讯，转述山东省能源局就2027年全省电力市场建设下发通知这一事实，未列出任何条款、机制设计或市场参数。\n【证据强度】证据强度接近于零：无法判断该通知是否涉及储能独立参与现货/辅助服务、容量补偿、顶峰调用考核或新能源配储转独立储能的身份切换等关键内容，也没有任何数字。\n【原文核验】若需下载，应直接去山东省能源局官网找通知原文，优先核查：①储能参与现货与调频的报价/结算规则；②容量补偿或容量租赁的价格与考核条款；③独立储能与配建储能的准入与转换条件。",
-      "inspiration": "作为政策时点信号可记录（2027年山东市场规则定调），但对科研几无直接可用信息；建议只做政策台账，等原文出来再判断是否值得据此调整储能收益建模或寿命-收益耦合研究的假设。"
-    },
-    {
-      "id": "eb3421558858",
-      "title_zh": "200MW/800MWh，宁德时代再签储能订单",
-      "title_orig": "200MW/800MWh！宁德时代再签储能订单 - 世纪新能源网",
+      "id": "2522e5ba1bd2",
+      "title_zh": "宁德时代及合作方印尼电池工厂正式投产",
+      "title_orig": "宁德时代及合作方印尼电池工厂正式投产 - 碳索储能网",
       "source": "Google News · 宁德时代 储能",
       "category": "industry",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBTVHgzS2hHQ3hFLVFfTU1iZVBxcWdSUzh4ZTJvcjdFMmtSNEF5dVBmblVEb1RyaHgtdWJ4T29JakNmanQwOUpvNThEWmhnV0VOc3h2eg?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9rb3FtYkRJYmZjMndvQWhUNHFSSjNpMTdVaUZmSlFiZ2NIcV91SnZDSDAzSnhaRm1EWVY0V0lkZGNLQnEtcG1xTFZsaS1QUmR1dl9tTTNZc3JCWE93Q180?oc=5",
       "doi": "",
       "authors": [],
       "published_at": "2026-12-11",
       "score": 2.2,
       "tags": [
-        "储能订单",
         "宁德时代",
-        "长时储能",
-        "产业动态"
+        "印尼电池工厂",
+        "储能产业"
       ],
       "tldr": {
-        "problem": "这条信息只有标题，无法判断订单对应的工程痛点与技术约束",
-        "method": "摘要未给出任何技术路线、供货范围或项目实施方案",
-        "takeaway": "仅确认规模为200MW/800MWh，折算时长为4小时，其余量化指标均未披露"
+        "problem": "非技术论文，仅宣告印尼工厂投产，未指向具体产业瓶颈",
+        "method": "无方法披露；仅一句投产新闻，未见产能、产品路线或合作模式",
+        "takeaway": "摘要未给产能、投资额、产品类型、达产时间等任何量化指标"
       },
-      "conditions_and_metrics": "⚠️ 摘要仅有一句话标题：规模200MW/800MWh，即功率200MW、容量800MWh，折算储能为4小时。未披露项目选址、业主方、电芯体系（是否搭载大容量储能专用电芯）、并网/投运时间、合同金额、供货边界（电芯、直流舱或EPC总包），以及循环寿命或效率考核条款。",
-      "deep_dive": "【核心实现】摘要未提供任何可核查的技术内容，无从判断该项目采用的产品平台。唯一可提取的结构性事实是200MW/800MWh，对应4小时时长，属于当前国内电网侧与共享储能的主流配置区间。\n【证据强度】证据强度极低：这是转载的企业签约简讯，没有中标价格、没有业主名称、没有投运节点，也没有技术规格表。与同类简讯相比，本文甚至缺少项目所在地这类最基本的背景信息，因此无法用于判断订单是否真实落地。\n【原文核验】若下载全文，需要优先确认三点：一是项目业主与选址（决定收益模式是容量租赁还是现货套利）；二是电芯型号与直流侧效率、循环次数考核值；三是签约与投运时间差，这是判断该订单是否属于“框架协议式宣传”的关键。",
-      "inspiration": "对你几乎没有科研价值，只能当产业节奏信号看：4小时配置仍是主流，说明系统级长时运行下的衰减建模与热管理、容量保持预测仍是真需求；但这类简讯永远不提供工况数据，不必为它花时间。"
+      "conditions_and_metrics": "⚠️ 摘要未披露工厂产能、投资额、产品路线（动力/储能）、合作方、投产时间节点、达产节奏及订单/并网信息。",
+      "deep_dive": "【核心实现】文本仅披露宁德时代及合作方在印尼的电池工厂“正式投产”，未说明产品是电芯、模组还是储能系统，也未交代技术路线、产线自动化或本地供应链配套。\n【证据强度】信息仅来自一条新闻标题式简讯，缺少产能规模、投资额、合作方名称、投产时间、达产节奏与客户/项目来源，无法评估其产业影响。\n【原文核验】下载全文后先核查工厂规划产能与分期投产表，再确认产品路线（动力/储能）及是否已有并网或订单交付证据；若正文仍只有通稿措辞，则参考价值有限。",
+      "inspiration": "对电池预警与储能安全研究无直接技术价值；仅可作为印尼本地化产能与供应链布局的时点信息，需等官方公告核验后再引用。"
+    },
+    {
+      "id": "533268fee861",
+      "title_zh": "国科能源兰州基地投产暨588Ah电芯新品发布",
+      "title_orig": "国科能源兰州基地投产暨588Ah新品发布 - 世纪新能源网",
+      "source": "Google News · 储能电站 中标 投产",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB1UWE4MXEtaU5qMkhGVUZhYVhaSXBqemw1VlJaNElvckdmTHliSWgtY0N2YmtuU25CTWFMM2dEdkU3Nmp0VnVkYXlXYUMzazFpQmpydw?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-08",
+      "score": 2.2,
+      "tags": [
+        "储能电芯",
+        "588Ah大电芯",
+        "产能投产",
+        "工商储"
+      ],
+      "tldr": {
+        "problem": "储能电芯向超大容量（500Ah+）迭代中的产能落地与产品验证问题",
+        "method": "兰州基地投产并发布588Ah储能电芯，属产能与产品发布动作",
+        "takeaway": "摘要未给量化指标，无能量密度、循环寿命、认证或订单数据"
+      },
+      "conditions_and_metrics": "⚠️ 摘要仅有一句标题式信息：主体为国科能源，地点兰州基地，事件为投产+588Ah新品发布；未披露电芯化学体系（磷酸铁锂？）、循环次数、能效、热管理设计、产线GWh规模、客户订单或并网验证项目。",
+      "deep_dive": "【核心实现】文本仅交代“兰州基地投产”与“588Ah电芯发布”两个事实节点，未说明该电芯的正极体系、叠片/卷绕工艺、极片尺寸放大后的热扩散抑制手段，也未说明产线节拍与良率控制方案。\n【证据强度】证据强度极低：无任何第三方检测、循环老化数据、UL/GB认证进展或实际电站挂网运行记录。588Ah级别电芯的核心争议在于大尺寸带来的散热不均与热失控传播风险，摘要对此零回应，属于典型的企业发布通稿而非技术披露。\n【原文核验】若下载原文，先查两点：一是588Ah电芯是否给出0.5C/1C循环1000次后的容量保持率与直流内阻增长曲线；二是兰州基地一期产能（GWh）与投产是否为满产、是否有配套储能电站中标或供货合同作为需求侧佐证。",
+      "inspiration": "对你直接价值有限，但可作为一个行业信号记录：500Ah+大电芯正从样品走向量产，意味着未来储能BESS热失控预警研究需针对超大容量电芯的“低产热密度、慢传播、长时演化”特性重设传感布局与预警时间尺度；若要做工程选题，可从该类大电芯的簇级不一致性与热扩散实验数据缺口切入。"
     },
     {
       "id": "68530fe44f38",

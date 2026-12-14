@@ -1,0 +1,552 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T06:39:33+08:00",
+  "categories": [
+    {
+      "id": "battery",
+      "name": "电池与储能学术"
+    },
+    {
+      "id": "classics",
+      "name": "🏛️ 经典回溯"
+    },
+    {
+      "id": "ai",
+      "name": "AI 前沿"
+    },
+    {
+      "id": "science",
+      "name": "科学发现与 AI4S"
+    },
+    {
+      "id": "education",
+      "name": "教育教学"
+    },
+    {
+      "id": "industry",
+      "name": "储能产业"
+    }
+  ],
+  "stats": {
+    "fetched": 71,
+    "processed": 18,
+    "high_value": 3
+  },
+  "items": [
+    {
+      "id": "28da6ee08129",
+      "title_zh": "从我的机器人到你的：将本地经验转化为可迁移的机器人技能",
+      "title_orig": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.17072",
+      "doi": "10.48550/arXiv.2612.17072",
+      "authors": [
+        "Peiyan Li",
+        "Tianyi Xia",
+        "Yunfan Lou",
+        "Yutao Wang",
+        "Xiyu Zhu",
+        "Tianle Jin",
+        "Chengdong Xu",
+        "Zihan Wang",
+        "Zeding Li",
+        "Junjian Chi",
+        "Qisen Ma",
+        "Wenke Xia"
+      ],
+      "published_at": "2026-12-11",
+      "score": 4.3,
+      "tags": [
+        "机器人技能迁移",
+        "编码智能体",
+        "显式技能蒸馏"
+      ],
+      "tldr": {
+        "problem": "机器人经验跨本体、相机或场景迁移时需重新采数据并训练权重，成本高且难复用。",
+        "method": "编码智能体将本地经验蒸馏为平台无关任务技能，并与平台绑定环境MCP分离，经OpenSauce共享和适配。",
+        "takeaway": "跨8个仿真平台与2种真机，迁移成功率最高94.4%，适配成本较VLA/世界模型低100倍以上；已开源。"
+      },
+      "conditions_and_metrics": "8个仿真平台、2种真机；sim2sim/sim2real/real2real；适应时间↓33.5-46.5%、token↓29.8-47.7%；成功率41.1→93.3%、30.0→89.4%、30.0→94.4%；跨平台成功率100% vs ≤61.3%，扰动83.3% vs ≤70.7%，成本0.88 vs 192。",
+      "deep_dive": "【核心实现】OpenSauce将任务技能表示为平台无关的显式技能，环境MCP负责封装平台操作接口；编码智能体从本地调试经验中蒸馏技能，另一智能体无需新数据或重训权重即可适配新平台。\n【证据强度】摘要给出跨8个仿真平台、2种真机的迁移成功率与适配成本，并与VLA/world action模型对比；但未披露技能表示格式、任务数量、MCP接口细节、失败案例与安全性验证。\n【原文核验】优先核查技能/MCP的具体接口与蒸馏流程；核对跨平台与真机实验的任务清单、统计口径及成本0.88 vs 192的计算方式，并查看是否报告失败模式与安全约束。",
+      "inspiration": "对电池预警无直接算法迁移价值；其“技能与环境接口分离”可启发跨电池测试台/诊断系统的可复用SOP和工具层设计，但SOH/RUL预测与不确定性量化仍需专用时序模型。"
+    },
+    {
+      "id": "ab75911a8522",
+      "title_zh": "基于物理的机器学习：讲义",
+      "title_orig": "Physics-Based Machine Learning: Lecture Notes",
+      "source": "arXiv cs.LG (算法与时序精选)",
+      "category": "ai",
+      "url": "https://arxiv.org/abs/2612.17513",
+      "doi": "10.48550/arXiv.2612.17513",
+      "authors": [
+        "Romulo M. Silva, Alvaro L. G. A. Coutinho"
+      ],
+      "published_at": "2026-12-14",
+      "score": 4.2,
+      "tags": [
+        "PINN",
+        "神经算子",
+        "加权残差法"
+      ],
+      "tldr": {
+        "problem": "PINN与神经算子缺乏统一数学框架，且存在损失权重敏感、残差小但误差大的问题。",
+        "method": "用加权残差法统一子域、配点、Galerkin与最小二乘，将PINN视为神经网络试探空间的离散最小二乘，并连接DeepONet、FNO与PINO。",
+        "takeaway": "给出统一推导、算例、检查题及开源代码和基准数据集；摘要未给量化效果。"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体实验工况或量化指标；仅说明按子域/配点/Galerkin/最小二乘的比较维度展开，覆盖PINN、DeepONet、FNO、PINO，并附算例、检查题、开源代码与基准数据集。",
+      "deep_dive": "【核心实现】以加权残差法为主线，从模型边值问题出发，把子域法、配点法、Galerkin法和最小二乘法统一为测试空间的不同选择，并比较对应线性系统、正则性需求与最优范数；将固定基替换为神经网络后，线性求解转为非线性优化，PINN被解释为神经网络试探空间上的离散最小二乘。随后把单解学习扩展到解算子学习，将DeepONet、FNO和PINO分别对应到经典基展开。【证据强度】摘要属于教学性理论综合，未提供新算法实证、消融实验或跨问题量化对比；其对损失权重敏感性和残差-误差鸿沟的解释是概念性归因，尚需全文推导与算例验证。【原文核验】若下载全文，优先核查最小二乘到PINN的误差界推导是否严格，以及开源代码和基准数据集清单是否覆盖多物理场、多工况与不确定性量化。",
+      "inspiration": "对电池热演化/退化PDE建模有直接方法论价值：损失权重敏感性与残差-误差鸿沟正是PINN用于热失控预警和SOH预测时的关键风险点；也可作为研究生AI4S课程中连接经典数值方法与神经算子的教学材料，但需自行补充电芯多尺度边界条件与实测验证。"
+    },
+    {
+      "id": "914859d9908b",
+      "title_zh": "从性能到决策：决定虚拟筛选结论的是评估而非架构",
+      "title_orig": "From Performance to Decision: Evaluation, Not Architecture, Drives Virtual-Screening Conclusions",
+      "source": "arXiv cs.LG (算法与时序精选)",
+      "category": "ai",
+      "url": "https://arxiv.org/abs/2612.17675",
+      "doi": "10.48550/arXiv.2612.17675",
+      "authors": [
+        "Marvellous O. Ajala"
+      ],
+      "published_at": "2026-12-14",
+      "score": 4.0,
+      "tags": [
+        "虚拟筛选",
+        "评估方法论",
+        "类别不平衡",
+        "富集指标"
+      ],
+      "tldr": {
+        "problem": "随机划分并看准确率和ROC-AUC，会让ML虚拟筛选产生两个误导性结论：深度模型更强，不平衡使模型失效",
+        "method": "在ChEMBL抗疟数据上按严格结构划分，对比7种经典分类器、两种分子表示、ChemBERTa-2及GCN/GAT/MPNN；多seed重复、bootstrap置信区间、类加权、富集指标与模拟筛选",
+        "takeaway": "描述符RF/MLP/XGB（≈0.68）与ChemBERTa-2（0.683）的AUC统计上不可分；类加权召回升1.2–60×、AUC损失≤0.02；top-1% EF达5.5×"
+      },
+      "conditions_and_metrics": "ChEMBL抗疟活性数据集；严格结构划分 vs 随机划分；7种经典分类器×2种分子表示 vs ChemBERTa-2、GCN/GAT/MPNN；指标ROC-AUC、EF@1%、BEDROC、recall@k、top-1k纯度、准确率（全体模型=0.827多数类下限）；多seed重复+bootstrap CI、类不平衡扫描、学习曲线、模拟筛选（测约1000化合物回收5%活性物、top-1k纯度约96%）；随机划分乐观偏差最高+0.054 AUC（XGB-desc为-0.014）。",
+      "deep_dive": "【核心实现】重点在评估协议而非新模型：在ChEMBL抗疟数据上按严格结构划分，把7种经典分类器（两种分子表示）与预训练化学Transformer ChemBERTa-2、三种GNN（GCN/GAT/MPNN）放进同一对比框架，用多seed重复、bootstrap置信区间、类加权训练、富集指标（EF@1%、BEDROC、recall@k）、模拟筛选与不平衡扫描，把ROC-AUC层面的平局拆解到实际筛选决策层面。\n【证据强度】论证依靠统计分析而非单点指标：在AUC层面，描述符RF/MLP/XGB（≈0.68）与ChemBERTa-2（0.683）构成统计上不可分的最高组，但EF@1%/BEDROC/top-1k纯度会分化；“灾难性召回”是默认阈值且不加权的评价假象。缺失：摘要未披露数据集规模与活性物比例、两种分子表示的具体类型（指纹/描述符）、类权重取值与阈值选择规则，也未说明各模型超参搜索预算是否对齐。\n【原文核验】打开PDF先看EF@1%/BEDROC对比表，确认“AUC平局但富集指标分化”的幅度是否足以扭转筛选决策；再查结构划分的具体实现（scaffold split还是相似度切片）、类权重与阈值设定，以及随机划分+0.054 AUC乐观偏差的置信区间。",
+      "inspiration": "可直接迁移：电池早期故障/热失控预警本质也是极端类别不平衡下的排序问题，本文“阈值与评价标准制造假象”“类加权几乎不损排序质量”“准确率只是多数类下限”的量化论证，可直接用于预警论文的评价章节设计与审稿人反驳。"
+    },
+    {
+      "id": "86007b53efc0",
+      "title_zh": "非受控协作伙伴时序偏移下的机器人策略能力评测与改进",
+      "title_orig": "Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.17541",
+      "doi": "10.48550/arXiv.2612.17541",
+      "authors": [
+        "Hyeongmin Lee",
+        "Seonghu Jeon",
+        "Sunghwan Hong",
+        "Jaeyoon Jung",
+        "Suhwan Choi",
+        "Jin Hyeon Kim",
+        "Seungryong Kim",
+        "Yunsung Lee"
+      ],
+      "published_at": "2026-12-10",
+      "score": 3.9,
+      "tags": [
+        "机器人策略",
+        "动作分块",
+        "时序对齐",
+        "人机协作"
+      ],
+      "tldr": {
+        "problem": "演示训练的机器人策略能否适应伙伴的时序变化（停顿、变速）？",
+        "method": "提出 CollaParte 双臂基准与 Fermata 三种补救：用等待姿态替换泄漏动作、掩蔽损失、学习等待检测器。",
+        "takeaway": "长停顿时 π0.5 成功率从 46% 降至 10%，补救后回升至 27%~34%；实机 8 秒停顿从 22% 升至 50%。"
+      },
+      "conditions_and_metrics": "基准由双臂演示构成，左臂由策略控制，右臂作为独立伙伴改变时序（停顿、放慢、加快）。π0.5 在交接式长停顿下成功率 46%→10%；Fermata 三种补救使其恢复至 27%~34%；物理双臂机器人在 8 秒停顿下 22%→50%。⚠️ 摘要未披露任务数量、演示规模、停顿与速度变化的完整档位以及跨伙伴泛化数据。",
+      "deep_dive": "【核心实现】将双臂演示拆成“左臂策略 + 右臂自由伙伴”的评测设定，伙伴保持角色与轨迹，仅改变时序。诊断落在动作分块：模型预测的未来动作块中已含“等待之后的离开”,因而在等待期内被训练成猜何时离开，而非等伙伴。Fermata 的三种补救是直接替换泄漏的离开动作、在损失中掩蔽该段、或学一个等待检测器保持左臂。\n【证据强度】有清晰的因果对照：同一策略在“持续保持不动”下恢复到 46%，证明能力在而不在定时；三种补救各自翻倍以上，并在物理双臂上复验 8 秒停顿。但摘要未给出消融细节、任务与演示数量、以及等待检测器在未见过伙伴动作时的误触发率。\n【原文核验】先看图：成功率随停顿长度与速度偏移的曲线（判断是否只在长停顿退化）；再核“保持不动即可恢复 46%”的实验是人工干预还是自动触发，以及惩罚系数/掩蔽阈值是否需按任务调参。",
+      "inspiration": "对电池预警的可迁移点很有限但明确：动作分块中的“猜何时离开”与长序列预测里教师强制/未来信息泄漏导致的提前跳变同源，而“等待检测器”本质是事件触发的门控，可类比于在退化平稳期抑制误报的预警门控设计；双臂协作场景本身与电芯时序差距大，不必强行套用。"
+    },
+    {
+      "id": "dd8d9125336a",
+      "title_zh": "将表格异常检测底座模型蒸馏为高效逻辑电路",
+      "title_orig": "Distilling Tabular Outlier Foundation Models into Efficient Logic Circuits",
+      "source": "arXiv cs.LG (算法与时序精选)",
+      "category": "ai",
+      "url": "https://arxiv.org/abs/2612.17774",
+      "doi": "10.48550/arXiv.2612.17774",
+      "authors": [
+        "Tim Katzke, Dehn Xu, Jonas Sternemann, Daniel Neider, Emmanuel M\\\"uller"
+      ],
+      "published_at": "2026-12-14",
+      "score": 3.8,
+      "tags": [
+        "表格异常检测",
+        "逻辑电路蒸馏",
+        "模型压缩",
+        "推理加速",
+        "无标签蒸馏"
+      ],
+      "tldr": {
+        "problem": "表格异常检测底座模型推理慢、显存占用大；KV缓存部署成本高",
+        "method": "只用 teacher 分数做输出级蒸馏：训练逻辑门网络拟合无标签目标行分数，再编译为数据集专属独立电路",
+        "takeaway": "47个ADBench数据集上，检测性能常超过教师本身，中位参数3.2 KiB，CPU时延最低；1024行批处理比KV缓存 teacher 快数千倍"
+      },
+      "conditions_and_metrics": "4个 teacher；47个 ADBench 表格异常检测数据集；对照 TabM、XGBoost 两类 student；中位参数量3.2 KiB；CPU推理时延最低；1024行batch下比 KV-cached teacher 快最多数千倍；未见消融、误差棒和真实业务部署数据。",
+      "deep_dive": "【核心实现】方法做 teacher-agnostic、仅用输出的蒸馏：不访问教师内部表征或梯度，只用其对无标签目标行的打分作监督训练逻辑门网络，再编译成数据集专属独立电路；因此推理无需teacher权重、KV缓存或浮点大矩阵。\n【证据强度】证据覆盖面较好：4个teacher交叉验证、47个ADBench数据集、3类student对照，并明确给出中位参数量与batch时延；但摘要未披露逻辑门网络结构、可微训练/编译算法、分数保留阈值、跨数据集泛化或分布偏移表现，也无方差与显著性检验；“常超过自己的teacher”缺乏归因。\n【原文核验】下载后先看逻辑门网络训练与编译流程图和参数量-性能散点图，核查性能提升是否来自特定 teacher 或数据集噪声；再看有无异常分数校准与阈值稳定性分析；否则快速部署时假阳性会失控。",
+      "inspiration": "对你电池/储能方向：可直接迁移到表格型电池监测特征的在线故障与离群检测，把大模型在线推理换成 KiB 级电路以适配BMS边缘芯片；但需先验证退化数据分布漂移下电路不失效，且输出分数要能校准成预警阈值。"
+    },
+    {
+      "id": "2509ce2fdd1f",
+      "title_zh": "以用户为中心的紧凑型粒子加速器优化",
+      "title_orig": "User-aligned optimization of a compact particle accelerator",
+      "source": "Nature Machine Intelligence",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s42256-026-01341-6",
+      "doi": "",
+      "authors": [
+        "Christoph Eberle",
+        "Faran Irshad",
+        "Nils Weiße",
+        "Shingo Sato",
+        "Kai Huang",
+        "Zhan Jin",
+        "Tomonao Hosokai",
+        "Masaki Kando",
+        "Andreas Döpp"
+      ],
+      "published_at": "2026-12-14",
+      "score": 3.6,
+      "tags": [
+        "贝叶斯优化",
+        "人机对齐",
+        "奖励黑客",
+        "不确定性量化",
+        "AI4S"
+      ],
+      "tldr": {
+        "problem": "手工设计的优化目标（奖励函数）与操作者真实意图不一致，容易诱发奖励黑客并带来设备安全风险",
+        "method": "提出基于贝叶斯推断的方法，从用户在线反馈中直接学习其真实目标，并用不确定性感知的策略驱动优化",
+        "takeaway": "摘要声称该方法优于手工设计的目标函数，能减少奖励黑客，实现更安全、符合用户意图的自动化；未给出量化指标"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体的加速器参数空间、反馈采集方式、对比基线、优化收敛步数或设备安全裕度等量化指标；仅说明发表于 Nature Machine Intelligence、作者为 Eberle 等、在线日期为 2026-12-14。",
+      "deep_dive": "【核心实现】该方法将优化目标函数从人工设定改为从用户反馈中在线推断，即用贝叶斯方法把用户偏好转成概率化的目标后验分布，再以不确定性感知策略选点；这与常规“固定 reward+BO”的范式不同。\n【证据强度】摘要只给出“优于手工目标函数”的方向性主张，缺少评价协议、反馈噪声、跨用户一致性、是否真机在线验证，以及奖励黑客减少程度的量化证据；也没有说明加速器运行指标（束流亮度、发射度等）或安全约束的形式化。\n【原文核验】若下载全文，优先核查：①偏好学习的对比实验设置与收敛曲线（相对手工 reward 的量化增益）；②所谓“reward hacking 减少”的度量方式与消融；③不确定性感知策略在安全约束或硬件限幅下的实际运行证据，而非仅仿真。",
+      "inspiration": "思路可迁移：电池/储能优化中的“目标函数即工程师主观偏好（寿命 vs 安全 vs 成本）”同样难以手工设定，用在线用户反馈学习目标，并保持不确定性，对电池预警阈值标定、主动实验设计（如化成/充电策略优化）有直接借鉴；但要先验证其反馈噪声鲁棒性。"
+    },
+    {
+      "id": "7d0cc3241867",
+      "title_zh": "莫尔斯电码基准测试脑启发AI的时序感知能力",
+      "title_orig": "Morse code benchmark puts brain-inspired AI's sense of timing to the test",
+      "source": "Phys.org AI",
+      "category": "science",
+      "url": "https://techxplore.com/news/2026-12-morse-code-benchmark-brain-ai.html",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-14",
+      "score": 3.0,
+      "tags": [
+        "脉冲神经网络",
+        "时序编码",
+        "基准测试",
+        "神经形态计算"
+      ],
+      "tldr": {
+        "problem": "脉冲神经网络是否真正利用时序信息，而非仅依赖静态发放率，缺乏公开检验基准。",
+        "method": "构建TEMPO基准：用莫尔斯电码及人类发报的自然时序变异，测试SNN的时序编码利用能力。",
+        "takeaway": "摘要仅宣布基准开源并发表于期刊专刊，未给准确率、对比基线或时序扰动幅度。"
+      },
+      "conditions_and_metrics": "机构：Boise State University；基准：TEMPO（Temporal Encoding Morse Protocol for Operators）；对象：SNN时序信息利用；载体：莫尔斯电码与人类发送自然变异；发表：Neuromorphic Computing and Engineering神经形态计算生态专刊；开源。⚠️ 摘要未披露数据集规模、SNN架构、基线模型、分类/检测指标及噪声/抖动范围。",
+      "deep_dive": "【核心实现】TEMPO把莫尔斯电码作为时序信号载体，利用不同人发报时点划长度和间隔的自然差异，构造开放基准，检验SNN是否真正依赖精确时序，而非退化为静态发放率或表面统计特征。\n【证据强度】摘要只说明基准已开源并进入期刊专刊，未给SNN模型、传统基线、准确率/时延、时序抖动范围或消融结果；无法判断它能否区分“真时序编码”与“利用简单捷径”。\n【原文核验】下载全文后先查基准构造图与人类发报变异分布，确认任务难度和标签泄漏风险；再查SNN对比实验是否包含非时序/率编码基线及噪声鲁棒性测试。",
+      "inspiration": "对电池预警没有直接迁移价值，但若做神经形态低功耗前端或事件驱动热失控/故障检测，可借鉴其“用天然时序变异检验模型是否真用时序”的基准设计思路；不能直接用于SOH/RUL预测。"
+    },
+    {
+      "id": "89275532f7a8",
+      "title_zh": "两年未开工须作说明：《新型储能项目管理规范》公开征求意见",
+      "title_orig": "两年未开工须说明！《新型储能项目管理规范》征求意见 - 上海有色金属网",
+      "source": "Google News · 新型储能政策",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE43UklaSFRmSFlsZjVVVWg0T3E0a0VGSE5hcnR2eDNNbzI5WXoyWFMtblM0UTN0b0g4aGdtZDJXWjYxN1RQYWZUZktvczlRTUVseTZvZHZ5OTdKb3NSZEh0UF84T2xGb21WZ3ZoeFAxbHc2QQ?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-14",
+      "score": 3.0,
+      "tags": [
+        "新型储能",
+        "项目管理规范",
+        "政策征求意见",
+        "圈而不建",
+        "并网与备案"
+      ],
+      "tldr": {
+        "problem": "针对储能项目备案后长期不动工、占用指标与并网资源却不建设的“圈而不建”现象",
+        "method": "通过《新型储能项目管理规范》征求意见稿，拟要求两年未开工项目作出说明；具体机制未披露",
+        "takeaway": "摘要仅为标题，无条款细节与量化指标；核心信号是项目开工履约将受到监管约束"
+      },
+      "conditions_and_metrics": "⚠️ 摘要仅为标题：未披露起草或发布单位、征求意见截止日期、适用储能技术路线（锂电、压缩空气、飞轮、液流等）、开工认定标准（备案、用地、并网、首台设备到货）、说明程序与后续处置或退出机制；亦无项目规模门槛与惩戒条款。",
+      "deep_dive": "【核心实现】该文是一条政策简讯。其可识别信息只有一项：征求意见稿拟规定新型储能项目若两年未开工须作出说明，指向存量备案项目的履约监管，正文未给出任何条款内容。\n【证据强度】除标题外，摘要没有提供任何可供核验的细节；缺少起草机构、适用技术路线、开工认定口径、说明提交对象与逾期后果，无法判断这是备案清理、指标回收还是并网排序的前置条件；媒体摘要的信息强度接近零。\n【原文核验】若下载全文或查政策原文，先核查：①“开工”的法定认定标准是什么（是否要求实质土建或首台设备到场）；②未说明或说明不实项目如何处置（撤销备案、收回规模指标，还是延迟并网）；③存量项目是否有过渡期。",
+      "inspiration": "对科研选题的反向约束很直接：如果备案清理和开工履约趋严，电站开发侧的关注点会从“规模扩张”转向全生命周期利用率与安全运维；建议把“投运后实际利用率、调频调峰响应、衰减与安全事件”作为选题落点，而不是只做备案口径的容量统计。"
+    },
+    {
+      "id": "7f0fa3f4eacb",
+      "title_zh": "国家能源局：算电协同，储能为AIDC提供灵活保障",
+      "title_orig": "国家能源局：算电协同，\"储能\"为AIDC提供灵活保障 - CPEM全国电力设备管理网",
+      "source": "Google News · 储能政策（国家能源局）",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1BbXByRFpZNTNGQkNUbUx0cnl0MlhzYWZ1SnRpWlNOUmdfZGl1dkFmUlZJZ2RoZnJYTm43UDNObkZ6N3ZkSHluSmZPaVkwMFNqTkNZ?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-11",
+      "score": 2.8,
+      "tags": [
+        "算电协同",
+        "AIDC",
+        "储能政策"
+      ],
+      "tldr": {
+        "problem": "AI数据中心负载波动、供电可靠性与绿电消纳需要灵活调节资源。",
+        "method": "国家能源局在“算电协同”框架下提出由储能AIDC提供灵活保障，具体机制未披露。",
+        "takeaway": "摘要未给量化指标"
+      },
+      "conditions_and_metrics": "⚠️ 摘要仅有标题，未披露政策文号、发布时间、AIDC储能配置规模、充放电倍率、并网/备电时长要求或任何量化指标。",
+      "deep_dive": "【核心实现】文本仅给出“算电协同、储能为AIDC提供灵活保障”的政策表述，未说明储能是用于削峰填谷、备用电源、绿电消纳还是参与电网调频，也未给出调度机制。\n【证据强度】信息量极低，属于标题级转载，无政策原文条款、试点项目、装机数据或安全标准，无法判断实际约束力。\n【原文核验】若下载原文，先核查是否引用国家能源局正式文件或发布会实录、是否给出AIDC储能配置比例与并网/安全要求；避免把媒体标题当成政策细则。",
+      "inspiration": "对电池预警研究是需求侧信号：AIDC储能若走向高频调峰与高倍率备电，会放大热管理与寿命预警价值；但当前文本不足以支撑选题，需等正式政策或项目细则。"
+    },
+    {
+      "id": "547704690e7f",
+      "title_zh": "美国商务部就电池进口232国家安全调查公开征求意见",
+      "title_orig": "US Department of Commerce seeks comments in Section 232 National Security Investigation on battery imports",
+      "source": "Energy-Storage.News",
+      "category": "industry",
+      "url": "https://www.energy-storage.news/us-department-of-commerce-seeks-comments-in-section-232-national-security-investigation-on-battery-imports/",
+      "doi": "",
+      "authors": [
+        "Andy Colthorpe"
+      ],
+      "published_at": "2026-12-14",
+      "score": 2.6,
+      "tags": [
+        "Section 232",
+        "电池进口关税",
+        "储能供应链",
+        "美国贸易政策",
+        "国家安全调查"
+      ],
+      "tldr": {
+        "problem": "美国电池进口是否会以“国家安全”为由被加征关税或受限制，目前尚无定论",
+        "method": "美国商务部依据《1962年贸易扩展法》第232条发起调查，现已进入公开征求意见阶段",
+        "takeaway": "摘要仅说明调查已持续一个多月、正在征集公众意见，未给出税率、覆盖范围或时间表"
+      },
+      "conditions_and_metrics": "⚠️ 原文仅为简讯：未披露调查的起始日期、涵盖的产品范围（电芯、模组或储能系统是否纳入）、拟议税率或配额、意见提交截止日期，以及涉及的主要供应国和受影响的中国企业清单，也未引用任何美国储能装机或进口依赖度数据。",
+      "deep_dive": "【核心实现】这篇内容不是研究论文，也不是事件复盘，只是一条程序性动态：美国商务部对电池进口的第232条国家安全调查已持续一个多月，目前转入公众意见征询环节。第232条与反倾销、301关税不同，它以“国家安全”而非“不公平贸易”为法律依据，一旦认定成立，征税范围、税率和期限可由行政部门裁量，因此对储能系统集成商来说，其不确定性高于普通关税案。\n【证据强度】该简讯几乎没有信息量：无税率区间、无覆盖范围界定，尤其未说明电芯、电池模组和储能系统（BESS）是否同等纳入，也没有回答调查是否会区分动力电池与储能电池，而这些正是决定它对储能项目经济性影响大小的关键分歧点。\n【原文核验】若追踪此案，建议不要只读这篇简讯，应直接查阅美国商务部在联邦公报（Federal Register）上的正式调查通知与意见征询文件：重点核对产品范围HS编码清单、意见提交截止日，以及调查是否会纳入电网级储能电池这一细分品类。",
+      "inspiration": "对高校科研选题没有直接方法论价值，但它是判断美国储能装机成本与供应链格局的关键政策变量：若232条最终覆盖储能电池，短期会推高美国BESS的系统成本并刺激本土产能与替代化学体系（如钠电其、LFP本土化）的工程需求。做储能技术经济性与供应链风险研究的团队，应把这类贸易政策节点作为情景假设纳入模型，而不是当作背景噪音。"
+    },
+    {
+      "id": "40a07bd384e2",
+      "title_zh": "【交大金课】张旻：器官系统整合课程——呼吸系统",
+      "title_orig": "【交大金课】张旻：器官系统整合课程-呼吸系统 - 上海交通大学 新闻网",
+      "source": "Google News · 本科 课程 教学",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0wLU1vRHBhSHFRT2hGSmY4MHhIV0s3U055clczNnc2OGJwMGp1TWc1TEc4dUdKeUNCbWptMkR3U29VV0lDUVZoVi1yN3VGY0stU2VoTExPblFPWWFsS25GUWZka0Rkdw?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-03",
+      "score": 2.6,
+      "tags": [
+        "器官系统整合课程",
+        "医学本科教学",
+        "课程改革"
+      ],
+      "tldr": {
+        "problem": "医学本科以学科分割授课，学生难以建立呼吸系统整体认知",
+        "method": "⚠️ 摘要未披露具体整合方式、课时分配与教学组织",
+        "takeaway": "摘要未给量化指标，仅有课程名称与主讲人信息"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露任何可核验事实：无课程学时、班级规模、整合模块清单、PBL/CBL 占比、考核方式、学生成绩或满意度对比数据。仅可知：来源为上海交通大学新闻网“交大金课”栏目，主讲人张旻，主题为器官系统整合课程中的呼吸系统模块，发布日期 2026-12-03。",
+      "deep_dive": "【核心实现】从标题可判断，该课程属于医学教育里“以器官系统为中心”替代“以学科为中心”的整合范式；呼吸系统模块通常需要把解剖、生理、病理、药理与临床呼吸科内容打通。但摘要没给出任何落地细节：整合是纵向还是横向、由谁牵头协调、临床案例如何嵌入，均不清楚。\n【证据强度】零证据。整篇内容只有标题、栏目名与主讲人姓名，属于典型的校园宣传通稿体裁，既无课程设计框架图示，也无学生成绩、执业医师考试通过率或评教分数等任何佐证。这类“金课”报道的说服力完全依赖正文细节，而正文当前缺失。\n【原文核验】若下载原文，先看两处：一是有没有给出整合课程的具体模块地图与各学科课时比例（这是判断是真正的课程整合还是把几门课简单合并的关键）；二是有没有学生评价或考核数据的横向对比（整合班 vs 传统班）。若无这两项，则只是宣传稿。",
+      "inspiration": "对你的电池预警研究几乎零关联；唯一可迁移的是“以问题/系统为中心”重组课程内容的思路，若你要设计储能安全或电池管理的跨学科课程，可参考其模块整合逻辑，但必须先拿到原文确认它不是贴标签式改革。"
+    },
+    {
+      "id": "ebb76abfa76d",
+      "title_zh": "印度 Pai Kane Energy 将半固态 LFP 电芯定位为储能更安全方案",
+      "title_orig": "India’s Pai Kane Energy positions semi-solid LFP cells as safer solution for battery storage applications",
+      "source": "Energy-Storage.News",
+      "category": "industry",
+      "url": "https://www.energy-storage.news/indias-pai-kane-energy-positions-semi-solid-lfp-cells-as-safer-solution-for-battery-storage-applications/",
+      "doi": "",
+      "authors": [
+        "Shreeyashi Ojha"
+      ],
+      "published_at": "2026-12-14",
+      "score": 2.5,
+      "tags": [
+        "半固态电池",
+        "LFP",
+        "储能安全",
+        "印度BESS",
+        "产业访谈"
+      ],
+      "tldr": {
+        "problem": "印度 BESS 市场对电池本征安全性与供应链本地化的需求",
+        "method": "企业 CEO 访谈，主张以半固态 LFP 电芯替代常规液态 LFP，作为 BESS 安全方案",
+        "takeaway": "摘要未给量化指标，仅为观点与产品定位陈述"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露任何电芯规格（容量、能量密度）、半固态电解质体系（聚合物/氧化物复合比例）、热失控测试条件（针刺/热箱/ARC 温升速率）、循环寿命数据、BESS 项目规模或并网实测信息；仅点出受访者为 Pai Kane Energy CEO Kapil Kane，刊发于 ESN Premium 访谈栏目。",
+      "deep_dive": "【核心实现】内容仅呈现企业主张：以半固态电解质替代常规液态电解液，降低 LFP 电芯在储能工况下的热失控与可燃性风险，并借此切入印度本土 BESS 供应链。未见具体电解质材料路线、界面阻抗控制手段或量产工艺说明。\n【证据强度】几乎为零。摘要属访谈导语，无第三方测试、无与液态 LFP 的对照数据、无循环/日历老化曲线，也无任何电站级部署验证；“更安全”停留在企业自我定位层面。\n【原文核验】若追原文，重点核查三点：①是否给出 ARC/针刺等热失控量化对比（自产热起始温度、峰值温升速率）；②半固态电解质的离子电导率与低温倍率表现如何权衡；③印度本地量产良率、成本（$/kWh）与循环寿命质保条款是否有明确数字。",
+      "inspiration": "对高校科研的直接价值有限，但提示一个产业风向：印度等新兴市场以“半固态+LFP”作为安全性叙事的差异化卖点，可反推科研选题应尽早建立半固态电芯的热失控临界参数与寿命模型，否则后续安全认证与保险定价将缺少可量化的评价依据。"
+    },
+    {
+      "id": "f4df2512b17c",
+      "title_zh": "学习判别面部几何的模型：高效任务泛化与类人面孔知觉",
+      "title_orig": "Efficient task generalization and human-like face perception in models that learn to discriminate face geometry",
+      "source": "Nature Machine Intelligence",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s42256-026-01363-0",
+      "doi": "",
+      "authors": [
+        "Seojin Lee",
+        "Zhuofan Ying",
+        "Ahana Dey",
+        "You-Nah Jeon",
+        "Elias B. Issa"
+      ],
+      "published_at": "2026-12-14",
+      "score": 2.4,
+      "tags": [
+        "人脸几何知觉",
+        "任务泛化",
+        "小样本归纳偏置",
+        "认知启发AI"
+      ],
+      "tldr": {
+        "problem": "探究神经网络如何获得对三维人脸形状的知觉，以及什么训练信号能带来类人的泛化能力",
+        "method": "分别用在数百万张人脸照片上训练、以及仅用4个性个体的情绪标注信号训练网络，再对比两者对三维形状的识别与错误模式",
+        "takeaway": "用百万照片训练的模型无法单凭3D形状识别人脸，用4个体的情绪信号训练的模型却能泛化出类人的错误模式；摘要未给量化指标"
+      },
+      "conditions_and_metrics": "训练信号对比：数百万张人脸照片 vs 仅4个性个体的情绪信号；评估内容：3D形状识别能力与人类式错误模式。⚠️ 摘要未给出准确率数值、网络架构细节及消融实验设置。",
+      "deep_dive": "【核心实现】核心发现是一个反直觉对比：在海量二维人脸照片上预训练的网络并未学到真正的三维几何表征，而来自极少（4个）个体情绪标注的监督信号，反而足以让网络抽取面部几何结构，并在下游任务上泛化、表现出接近人类的识别错误模式。这说明关键不在数据量，而在训练信号本身携带的几何归纳偏置。\n【证据强度】摘要仅给出定性结论（失败 vs 成功、类人错误），未披露准确率、模型规模、情绪信号到几何的映射机制、以及是否做了对照消融；Nature Machine Intelligence 的评审通常要求这一点，但摘要层面无法核验。\n【原文核验】下载后优先查：一是训练数据量与性能的对照曲线，确认“4个体”是否经过精心挑选、结论是否稳健；二是所谓类人错误的具体量化指标与置信区间。",
+      "inspiration": "与你做的电池预警/储能安全基本无直接迁移价值；唯一可借鉴的是它揭示的结论：少量但信息结构正确的监督信号可能优于海量无偏置数据。这对小样本电池故障与退化模式诊断的标注策略设计有间接启发，但不宜强行套用。"
+    },
+    {
+      "id": "a6d4ba94c1c6",
+      "title_zh": "哈萨克斯坦萨乌兰300兆瓦光储项目顺利完成倒送电",
+      "title_orig": "哈萨克斯坦萨乌兰300兆瓦光储项目顺利完成倒送电 - 碳索储能网",
+      "source": "Google News · 储能电站 中标 投产",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE85WE9JM2JJdU9DczliY1Blcm44M1RycmxUNHI3cDdvekVHd1hFamNGcDNEaWZ0NGZTSmNvbHg0YmlqRkVZTjBVeDdxeTlrRVJ5T0s2SGJjQnZMd1JGS1pr?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-11",
+      "score": 2.3,
+      "tags": [
+        "光储项目",
+        "海外储能",
+        "倒送电",
+        "并网调试"
+      ],
+      "tldr": {
+        "problem": "海外光储项目并网前的厂用电倒送电与调试节点",
+        "method": "项目工程建设推进至倒送电阶段，无技术方案披露",
+        "takeaway": "仅确认完成倒送电这一节点；摘要未给储能容量、电池类型和投运时间"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露储能装机容量（MWh）、电池体系、PCS/EMS 配置、并网电压等级及哈萨克斯坦当地电网规范。消息只说明项目位于哈萨克斯坦萨乌兰，光伏 300MW，已完成倒送电节点。",
+      "deep_dive": "【核心实现】该项目是 300MW 光伏配储能的一体化电站，本次完成“倒送电”阶段，即从外部电网向站内设备反向送电，用于厂用电系统、升压站与储能系统的调试。\n【证据强度】这是工程节点通稿，没有储能容量、循环寿命、并网性能测试或电价与收益数据，也没有说明储能时长与电站设计规模，因此无法评估其技术含量。\n【原文核验】若下载原文，应先查是否给出储能系统的 MW/MWh 配置与电池类型，以及并网时间表；“倒送电”本身不是“并网发电”，不要将节点等同于全面投运。",
+      "inspiration": "对电池预警算法研究基本无直接价值，只可作为“中国 EPC 带储能出海”的产业线索；可关注的科研延伸点是高寒、宽温域工况下的储能热管理与并网调试，但该通稿未提供任何可用工况数据。"
+    },
+    {
+      "id": "129ae837ba45",
+      "title_zh": "比铜更导电的纳米细线：磷化铌有望改写芯片互连",
+      "title_orig": "Tiny wires that outperform copper could revolutionize computer chips",
+      "source": "ScienceDaily AI",
+      "category": "science",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261213004654.htm",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-14",
+      "score": 2.2,
+      "tags": [
+        "磷化铌",
+        "纳米互连",
+        "芯片互连",
+        "材料物理",
+        "低相关"
+      ],
+      "tldr": {
+        "problem": "纳米尺度下铜互连电阻率因表面散射急剧上升，限制芯片尺寸微缩与能效",
+        "method": "用磷化铌（niobium phosphide）薄膜替代铜互连，其电导率随厚度减小反而提升",
+        "takeaway": "摘要未给量化指标（如具体厚度、电阻率数值、与铜的对比倍数均未披露）"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露薄膜厚度区间、沉积工艺、电阻率/电导率实测值、与铜互连的对照数据、温度条件及器件级验证；仅提及斯坦福团队与磷化铌材料，无任何量化指标。",
+      "deep_dive": "【核心实现】斯坦福团队发现磷化铌薄膜在厚度减小时电导率反而上升，与铜在纳米尺度因表面/晶界散射而电阻率飙升的趋势相反，据此提出可替代铜作为先进制程互连材料。\n【证据强度】摘要仅给出方向性结论，完全缺失关键证据：无薄膜厚度—电阻率曲线、无与铜/钌/钴等互连候选材料的对照、无沉积温度与工艺兼容性、无电迁移可靠性测试，也无任何芯片级集成演示，属新闻通稿式披露。\n【原文核验】若下原文，优先核查电阻率随厚度变化的实测曲线及其测量方法（四探针/输运），以及该材料能否与后道工艺（BEOL）热预算兼容；其次看是否有电迁移与应力可靠性数据，以及是否仅基于理论/单晶薄膜而非可量产多晶薄膜。",
+      "inspiration": "与你的电池预警、SOH 预测及 AI4S 方向几乎无交集，仅可作“纳米尺度下材料电阻随尺度逆转”的物理直觉储备；除非你关注芯片级互连功耗对储能/算力基础设施的间接影响，否则不必下载原文。"
+    },
+    {
+      "id": "4babd3235191",
+      "title_zh": "AI电话实验：消息在智能体之间逐级传递时如何变形",
+      "title_orig": "AI telephone experiment: How messages change as they pass from one agent to the next",
+      "source": "Phys.org AI",
+      "category": "science",
+      "url": "https://techxplore.com/news/2026-12-ai-messages-agent.html",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-14",
+      "score": 2.2,
+      "tags": [
+        "LLM智能体",
+        "多智能体信息传播",
+        "信息失真"
+      ],
+      "tldr": {
+        "problem": "LLM智能体相互传话与在智能体社交平台上扩散时，信息如何被扭曲甚至变成虚假信息。",
+        "method": "设计“AI电话”传话实验，观察消息在多级智能体接续传递中的变形；摘要未说明代理数量、消息编码方式与轮次设计。",
+        "takeaway": "摘要未给任何量化指标，只有“错误信息可能被传递”的定性判断。"
+      },
+      "conditions_and_metrics": "⚠️ 摘要仅为科普式简讯：提到LLM智能体之间存在交互、智能体拥有自己的类社交平台频道，并类比我方社媒的虚假信息问题；未披露模型型号、代理拓扑、传播轮数、失真度评估指标或任何统计结果。",
+      "deep_dive": "【核心实现】这是一篇面向大众的简讯，核心仅是对“AI电话”这一传话实验的类比描述：消息经过多个LLM智能体依次转述后会发生漂移，作者把这种现象与智能体社交频道上的虚假信息传播并置讨论。摘要中没有任何关于实验设计、消息表征或评估方法的实质描述。\n【证据强度】极弱。除“消息会变形”和“智能体社媒存在不实信息”这两句定性主张外，摘要未给出任何量化结果，也没有代理间协议、上下文长度、温度参数等关键设置。\n【原文核验】若追查，需先确认原始论文出处（本页未给DOI/预印本链接）；打开原文后应优先核查失真度量定义（语义相似度还是事实错误率）以及传话链长度与错误累积曲线的对照实验。",
+      "inspiration": "对电池预测预警与储能安全研究几乎无直接价值，属于LLM多智能体现象层面的科普报道；唯一可迁移的警示是：若你用LLM流水线生成运维告警或SOH摘要报告，多级转述会引入不可控的信息漂移，需保留原始传感器数据链路而非依赖代理口口相传。"
+    },
+    {
+      "id": "68530fe44f38",
+      "title_zh": "第八届全国高等学校航空航天类专业教育教学研讨会举行",
+      "title_orig": "第八届全国高等学校航空航天类专业教育教学研讨会举行 - 钟声网",
+      "source": "Google News · 高等教育 教学改革",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE93dC1uU1hRcHdWWElfWmJ5TGl4YnBfMmliN1RXb2JWNXR2RkJZeHA2OXFLRnBRMmtZV3B5eW00OFRDZ1hINjhFcXhwZXhPTFhCbjYwN2ZSX0ZGc3RxNVdtbg?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-07",
+      "score": 2.2,
+      "tags": [
+        "航空航天教育",
+        "教学研讨会",
+        "高等教育改革"
+      ],
+      "tldr": {
+        "problem": "航空航天类专业教育教学改革的全国性交流",
+        "method": "举办第八届全国高校航空航天类专业教育教学研讨会",
+        "takeaway": "摘要仅有会议举行信息，未给教改方案、数据或评价机制"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露会议议程、参与院校、教改案例、教学法设计或量化成效；仅知为第八届全国性研讨会，发布日期2026-12-07。",
+      "deep_dive": "【核心实现】文本仅说明“第八届全国高等学校航空航天类专业教育教学研讨会举行”，未披露会议主题、分论坛设置、报告内容或任何具体教改方案，无法提炼可落地的教学法、任务设计或人机协同评价机制。\n【证据强度】信息量极低，只有会议名称与来源，缺少参与院校、报告清单、教改案例和效果数据；对教学改革判断而言证据不足。\n【原文核验】若打开全文，应先核查会议议程与主旨报告是否涉及航空航天类课程体系、实践项目或AI辅助教学；再核查是否有院校案例与可量化评价结果。",
+      "inspiration": "除非你在搜集会议动态，否则对电池预警研究或工程教学没有直接可用信息；不宜据此形成教改判断。"
+    },
+    {
+      "id": "4aff38b0ef55",
+      "title_zh": "陈向明教授谈教师专业发展的思路与方法（中国石油大学（华东）讲座简讯）",
+      "title_orig": "陈向明教授谈教师专业发展和学习的思路与方法 - 中国石油大学（华东）",
+      "source": "Google News · 本科 课程 教学",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0zTDZCSnp1Z2FZWUpwaEFwZmw4R1Q5cmQxblc0Nko5MUphQ1gtVXRWV1RQOHMxOGxOUEY3RkE2Qk9JeE1zWHEzb0dHX3NnY1E4MFFuY3hvWkJYd0tJZ3c?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-12",
+      "score": 2.0,
+      "tags": [
+        "教师专业发展",
+        "教学学术",
+        "讲座简讯"
+      ],
+      "tldr": {
+        "problem": "高校教师专业发展与学习路径缺乏可操作方法（简报未展开具体问题）",
+        "method": "⚠️ 摘要仅为讲座标题，未披露具体理念、框架或案例",
+        "takeaway": "摘要未给量化指标或可操作结论"
+      },
+      "conditions_and_metrics": "⚠️ 摘要全文仅一句标题式信息：主讲人为陈向明教授（北京大学教育学院，质性研究与教师实践性知识领域），场合为中国石油大学（华东）举办的教师发展活动，日期为 2026-12-12。无议程、无讲座要点、无参与数据。",
+      "deep_dive": "【核心实现】仅可知这是一场关于教师专业发展与学习“思路与方法”的校内讲座，未提供任何框架、模型或实施路径信息。\n【证据强度】零证据：既无讲座内容摘要，也无教学改革案例、评价机制或成效数据，属于典型的校园新闻标题抓取，信息密度不足以支撑任何判断。\n【原文核验】若仍要点开，需核查：一是讲座是否给出可迁移的教师学习/教研共同体操作流程；二是是否涉及AI或数据驱动的教学评价与人机协同；否则可跳过。",
+      "inspiration": "陈向明的“实践性知识”与质性研究对教学改革有方法论价值，但此条仅为活动通知，无实质内容；对电池类专业课程教改或AI教学评估无直接可提取的抓手，可略过。"
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T05:51:48+08:00",
+  "categories": [
+    {
+      "id": "battery",
+      "name": "电池与储能学术"
+    },
+    {
+      "id": "classics",
+      "name": "🏛️ 经典回溯"
+    },
+    {
+      "id": "ai",
+      "name": "AI 前沿"
+    },
+    {
+      "id": "science",
+      "name": "科学发现与 AI4S"
+    },
+    {
+      "id": "education",
+      "name": "教育教学"
+    },
+    {
+      "id": "industry",
+      "name": "储能产业"
+    }
+  ],
+  "stats": {
+    "fetched": 66,
+    "processed": 16,
+    "high_value": 3
+  },
+  "items": [
+    {
+      "id": "f8695cbafaf5",
+      "title_zh": "AASIST4：跨基础模型、数据与基准的大规模语音深伪检测研究",
+      "title_orig": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.23279",
+      "doi": "10.48550/arXiv.2612.23279",
+      "authors": [
+        "Kirill Borodin",
+        "Maxim Maslov",
+        "Vasilii Kudryavtsev",
+        "German Berezin",
+        "Ksenia Lysikova",
+        "Nikita Vasiliev",
+        "Ivan Viakhirev",
+        "Grach Mkrtchian"
+      ],
+      "published_at": "2026-12-14",
+      "score": 4.4,
+      "tags": [
+        "语音深伪检测",
+        "大规模基准评测",
+        "消融实验",
+        "开源排行榜",
+        "数据规模效应"
+      ],
+      "tldr": {
+        "problem": "语音深伪检测器在自家基准上看似已解决，换生成器、语言或信道即失效。",
+        "method": "用 W2V-BERT 2.0 作前端，用加深加宽的 AASIST 图后端，训练数据为 2.6 万小时、42 语料、40+ 语言。",
+        "takeaway": "15 个公开基准合并 EER 4.05%（此前最好为 16.3%），20 个测试集中 16 个最优，10 个基准 EER<1%。"
+      },
+      "conditions_and_metrics": "训练规模：26,000 小时 / 42 个语料 / 40+ 语言；评测：15 个公开基准 + 5 个新集（阿拉伯语、俄语、构音障碍），共 20 个测试集。指标：合并 EER 4.05%，此前最好为 16.3%；10 个基准 EER<1%；在强噪声和时间拉伸下，AASIST4 的准确率仍高于任何已发布系统在干净音频上的表现。消融：80+ 个训练模型，前端影响最大；去掉数据增强使合并 EER 上升 59%；KAN 层在大规模训练下无增益。资源：Speech Anti-Spoofing Arena（76 系统 / 34 数据集）、LRLspoof（66 语言）等。",
+      "deep_dive": "【核心实现】架构改动本身并不激进：前端换成自监督的 W2V-BERT 2.0 特征，后端把 AASIST 图注意力网络加宽加深；真正的重点是构建了 26,000 小时、42 语料、40+ 语言的训练池，并配套 20 个测试集进行零样本异域评测。\n【证据强度】摘要给出的证据扎实：合并 EER 从 16.3% 降到 4.05%，16/20 测试集最优，且基于 80+ 训练模型的系统消融给出可复现的因果结论，包括数据规模而非架构主导跨域缺口、增强不可缺少且去掉后 EER 上升 59%、KAN 层在大规模训练下无增益等负面结果，这类负面结果比主结果更有价值。摘要承认的短板也很明确：未见过的生成器家族、对抗性过滤、单元拼接和商用语音仍会失败；但摘要未披露各基准的分项 EER 分布、构音障碍集上的具体数字，以及是否存在按语言分层的细粒度误差分解。\n【原文核验】建议先去核查 80+ 模型消融中“前端 vs 后端 vs 数据”的控制变量表：训练预算是否对齐，否则“数据比架构重要”的结论可能被算力差异污染；其次核查无增强时 EER +59% 结论在低资源语言集（LRLspoof）上是否仍然成立。",
+      "inspiration": "对你的电池时序预警虽不能直接借模型，但方法论可直接复用：其“领域内刷榜、跨域崩塌”的诊断，正好对应电池 SOH 模型在同体系实验室数据高精度、却在跨批次或实车工况失效的情况；其“80+ 模型受控消融得出数据>架构、增强不可省”的结论，对判断是否值得再堆一个新注意力模块是清晰的反面警示；Speech Anti-Spoofing Arena 的统一排行榜、多数据集协议，也值得作为电池寿命预测基准的模板参考。"
+    },
+    {
+      "id": "7225165043be",
+      "title_zh": "基于非概率机器学习的锂离子电池健康状态估计技术综述",
+      "title_orig": "A review of non-probabilistic machine learning-based state of health estimation techniques for Lithium-ion battery",
+      "source": "Applied Energy · 2021 · 被引489",
+      "category": "classics",
+      "url": "https://doi.org/10.1016/j.apenergy.2021.117346",
+      "doi": "10.1016/j.apenergy.2021.117346",
+      "authors": [
+        "Xin Sui",
+        "Shan He",
+        "Søren Byg Vilsen",
+        "Jinhao Meng",
+        "Remus Teodorescu",
+        "Daniel‐Ioan Stroe"
+      ],
+      "published_at": "2021-07-09",
+      "score": 4.3,
+      "tags": [
+        "锂离子电池",
+        "SOH估计",
+        "机器学习综述",
+        "非概率方法"
+      ],
+      "tldr": {
+        "problem": "锂离子电池SOH估计缺少非概率ML方法的原理与适用性系统对比",
+        "method": "系统梳理五类非概率ML算法，统一流程图推导原理，并按五项指标、十年发文趋势和特征选择训练模式对比",
+        "takeaway": "SVM与ANN仍是热点；深度学习适合复杂老化+大数据；集成学习折中数据量与精度；摘要未给统一量化基准"
+      },
+      "conditions_and_metrics": "综述对象：五类非概率ML算法（摘要未列全名）；比较维度：五项性能指标、近十年发文趋势、特征提取/选择与训练模式；结论：SVM/ANN为热点、DL适合复杂老化大数据、集成学习折中。⚠️ 摘要未披露具体电池体系、数据集、温度/倍率工况及指标数值。",
+      "deep_dive": "【核心实现】以统一流程图和理论推导梳理五类非概率ML算法用于SOH估计的基本原理，横向比较优势与适用性，并从五项性能指标、十年发文趋势及特征提取/选择训练模式三个维度汇总文献。结论指出SVM与ANN仍是热点，深度学习在复杂老化且大数据条件下潜力更大，集成学习提供数据量与精度间的折中。\n【证据强度】属于系统性综述，框架完整但证据来自异质文献而非统一数据集复现；摘要未列全五类算法名称、五项指标定义、纳入文献的电池体系/工况，也未给出跨数据集泛化或消融级定量对比。\n【原文核验】打开PDF先核验：哪一节给出五类算法的统一流程图与五项指标汇总表；文献筛选是否覆盖实车/储能工况，还是以实验室恒温老化数据为主；是否讨论不确定性量化与物理约束的缺失。",
+      "inspiration": "站在2026年重读，这篇综述的价值在于把非概率ML-SOH的算法原理、指标与训练模式框架化，可作为基线地图；但其“非概率”边界正是今天的安全短板——预警必须补上不确定性量化、物理约束和跨工况泛化验证。"
+    },
+    {
+      "id": "7a6be64acfb0",
+      "title_zh": "FEAL：首个面向自主实验室的智能体考试",
+      "title_orig": "FEAL: The First Exam for Agentic Laboratories",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.25628",
+      "doi": "10.48550/arXiv.2612.25628",
+      "authors": [
+        "Renxiong Wang",
+        "Jingxuan Fan",
+        "Xueying Ding",
+        "Harish Adsule",
+        "Summer Eunhyung Ann",
+        "Yiran Cheng",
+        "Emma Covey",
+        "Xiangfeng \"William\" Deng",
+        "Yusong \"Sebastian\" Deng",
+        "Kelsey Fu",
+        "Ya Gao",
+        "Austin Granmoe"
+      ],
+      "published_at": "2026-12-15",
+      "score": 4.0,
+      "tags": [
+        "AI4S",
+        "智能体评测",
+        "实验室安全"
+      ],
+      "tldr": {
+        "problem": "自主实验AI智能体缺乏识别失败测量和安全停止的能力",
+        "method": "构建FEAL虚拟实验基准，用真实实验室记录测量与仪器设置测试智能体在预算内选择、解读与决策",
+        "takeaway": "12模型在90实验家族上测试，GPT-6 Astra最高通过率仅15/90，50.1%失败源于误读测量，安全违规率6.4%"
+      },
+      "conditions_and_metrics": "90个实验家族、9个领域、每模型2317个实例；12个模型；GPT-6 Astra通过15/90任务；失败分类中50.1%涉及误读测量、伪影当信号或证据不足下结论；安全审计2800次运行、14个实验、6.4%违规。⚠️摘要未披露评分阈值、误差棒及模型完整列表。",
+      "deep_dive": "【核心实现】FEAL用真实实验室记录测量与仪器设置构建虚拟实验，要求智能体在固定预算内选择信息性测量、检测受损数据、安全停止，由领域科学家审核仪器行为和成功标准。\n【证据强度】大规模测试给出量化失败模式与安全违规率，但未披露失败判定规则、任务难度分布、模型间统计显著性及安全违规的具体类型分布。\n【原文核验】优先核查失败分类的标注一致性、安全违规的明确定义与案例、以及GPT-6 Astra在75/90任务失败是能力不足还是任务设计过严。",
+      "inspiration": "对电池预警研究有间接启发：电池传感器故障诊断与热失控安全停止可借鉴其“证据 grounded 状态维护”思路，但需自行将异常检测映射到电池时序决策；AI4S方向值得跟踪，对具体SOH/RUL模型无直接迁移。"
+    },
+    {
+      "id": "09ce963ed655",
+      "title_zh": "基于机器学习代理模型的软木基复合材料数据驱动设计用于电动汽车电池电芯热管理",
+      "title_orig": "Data-driven design of cork-based composites for thermal management of EV battery cells using a machine learning surrogate",
+      "source": "Cell Reports Physical Science",
+      "category": "battery",
+      "url": "https://doi.org/10.1016/j.xcrp.2026.103708",
+      "doi": "10.1016/j.xcrp.2026.103708",
+      "authors": [
+        "Markus Wagner",
+        "Florian Feist",
+        "Alexander Schmid",
+        "Alexander Schneider",
+        "Peter Bliem",
+        "Stefan Pinkl",
+        "Georg Baumann"
+      ],
+      "published_at": "2026-12-18",
+      "score": 3.4,
+      "tags": [
+        "电池热管理",
+        "PCM软木复合夹持件",
+        "有限元代理模型",
+        "自编码器",
+        "循环容量衰减"
+      ],
+      "tldr": {
+        "problem": "缺乏快速参数化手段评估PCM浸渍软木复合电芯夹持件对EV锂电热管理与衰减的影响",
+        "method": "参数化有限元扫参生成数据集，用秩缩减自编码器+前馈回归器构建全温度-时间曲线代理模型",
+        "takeaway": "测试集R²=0.99；50 wt% PCM软木件比聚氨酯泡沫均温低约2°C，估算循环容量衰减相对降低约5.9%"
+      },
+      "conditions_and_metrics": "锂离子电池、EV快充参考工况；PCM掺量50 wt%（相对软木重）；对比基线为常规聚氨酯泡沫夹持件；数据集全部来自参数化有限元仿真；代理模型测试集R²=0.99。⚠️摘要未披露电芯体系/容量、快充倍率、环境温度、PCM类型与相变点，且无热台架或循环老化实测数据。",
+      "deep_dive": "【核心实现】软木同时充当结构件和PCM载体，提供潜热缓冲；先建参数化有限元模型扫参数生成训练集，再用秩缩减自编码器压缩温度-时间输出的维度，并接前馈回归器，实现参数空间内近实时的全时程温度场预测。\n【证据强度】R²=0.99仅说明代理模型对自身仿真数据的拟合精度，不代表物理正确；2°C温差与5.9%衰减降幅均为仿真推算，摘要未见实测温升曲线、循环老化验证或秩缩减必要性的消融实验。\n【原文核验】先查是否有热电偶/红外实测的温升曲线与FEM结果对照；再查5.9%衰减百分比从何种经验寿命模型、何种倍率与环境温度换算而来，以及PCM相变潜热与导热系数取值。",
+      "inspiration": "这是结构散热设计，并用代理模型加速优化，不涉及退化预警，对电池预警研究直接借鉴有限；但“用低维潜变量表征全时程温度曲线以实现近实时热仿真”的思路可迁移到电芯温度场重构与快速热评估。核心教训：只凭FEM估算得到的衰减收益，没有实测就不应轻信。"
+    },
+    {
+      "id": "4849a67d426c",
+      "title_zh": "Looped Transformer、DGX Spark 上的 Qwen4 与开源权重差距（月度 AI 简讯合集）",
+      "title_orig": "Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap",
+      "source": "Ahead of AI (Sebastian Raschka)",
+      "category": "ai",
+      "url": "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4",
+      "doi": "",
+      "authors": [
+        "Sebastian Raschka, PhD"
+      ],
+      "published_at": "2026-12-19",
+      "score": 3.3,
+      "tags": [
+        "LLM架构",
+        "开源权重模型",
+        "混合注意力",
+        "稀疏注意力",
+        "模型动向"
+      ],
+      "tldr": {
+        "problem": "开源LLM架构更新很快（单月10个新模型），缺少横向梳理，难以比较不同架构路线。",
+        "method": "按时间线列出2026年10月的10个开源模型架构卡片，并统计全注意力向混合注意力、无全注意力演进的占比趋势。",
+        "takeaway": "2026下半年“部分全注意力”混合架构与“完全不含全注意力”的模型各占50%，纯全注意力模型已归零。"
+      },
+      "conditions_and_metrics": "10月开源模型清单：Kolibri-1 78B（GQA+SWA）；Ling 3.1 Flash 560B（Kimi Delta Attention、门控 MLA）；Muse Spark Open 816B（GQA+SWA+LatentMoE，Meta 自 Llama 后首个主要开源权重模型）；Nemotron 3.5 Super VL 120B（Mamba-2+仅8层注意力+LatentMoE）；Dory1.0 4B（looped transformer）；Reflection Beam 501B；Recursive Flint 40B（标准 MoE+GQA+SWA）；MiniMax M3.1-Flash 428B（自研稀疏注意力）；LFM3 1.7B（短卷积+注意力混合）；Mistral Large 4 1T（MLA+稀疏注意力）。⚠️ 全文未给出任何精度、吞吐、显存或成本量化数据；标题提到的 Qwen4/DGX Spark 与“开源权重差距”章节在正文中未出现（文本被截断）。",
+      "deep_dive": "【核心实现】用“模型架构卡片+时间序列占比图”的形式，横向列出10月10个开源模型的关键注意力设计（GQA/SWA、MLA、Delta Attention、Sparse Attention、Mamba-2 混合），并据此画出全注意力使用率从2025年的“全程全注意力”→“部分全注意力混合”→“2026下半年50/50分裂且无纯全注意力”的演进曲线。\n【证据强度】只是公开架构信息的汇总与人工统计分类，没有基准测评、消融或速度与显存实测；“全注意力=每层均为 Global MHA/GQA/dense MLA/CCA”的判定标准依赖作者自建图库的定义，样本选择偏差与模型数量（图2未披露分母）在正文中无法核查，因此只能作为“趋势观察”，不能当作性能证据。\n【原文核验】下载或打开全文后，先看图2：统计覆盖多少个模型、时间区间与分母是多少；再到 LLM Architecture Gallery 核对被归为“部分全注意力”的模型的层级配置，以及循环层（Dory1.0）对 KV-cache 与推理成本的声称是否给出实测。",
+      "inspiration": "它对你做电池长序列老化时序预测有间接迁移价值：SWA/稀疏注意力/循环层（looped transformer）正对应跨工况长程依赖与 KV-cache 成本问题；但这篇只有架构清单、零精度与效率数据，只能当选题线索源，不能当方法依据。"
+    },
+    {
+      "id": "a77c7085cae0",
+      "title_zh": "成败之间：生成式基于结构的药物设计中的开放问题",
+      "title_orig": "Hit or miss: open problems in generative structure-based drug design",
+      "source": "Nature Computational Science",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s43588-026-01104-8",
+      "doi": "",
+      "authors": [
+        "Rebecca M. Neeser",
+        "Arne Schneuing",
+        "Ilia Igashov",
+        "Bruno Correia"
+      ],
+      "published_at": "2026-12-18",
+      "score": 3.0,
+      "tags": [
+        "AI4S",
+        "生成式药物设计",
+        "SBDD",
+        "开放问题"
+      ],
+      "tldr": {
+        "problem": "生成式SBDD虽热，但一次性计算流程很少产出类先导化合物",
+        "method": "这是一篇观点评论：梳理该领域的关键挑战与待解瓶颈，并提出增强SBDD作用的路径",
+        "takeaway": "摘要未给量化指标，仅声明“计算活动很少单轮命中先导化合物”"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体靶点、数据集（如CrossDocked/Pocket2Mol基准）、生成模型类别或成功率、合成可及性、对接打分等任何量化指标；文体为Perspective，无实验。",
+      "deep_dive": "【核心实现】这是一篇Nature Computational Science的Perspective（doi:10.1038/s43588-026-01104-8），核心主张是：当前生成式SBDD管线（口袋条件生成、扩散/自回归分子生成）在单轮计算中难以产出类先导化合物，因此需要系统性解决若干开放问题；摘要未点明具体问题清单。\n【证据强度】摘要仅有问题陈述与“梳理挑战”的定位，无数据、无基准对比、无案例复盘，属于议程设定型评论而非证据型研究，不能当作方法或性能结论引用。\n【原文核验】下载全文后先核查：①它列出的开放问题中，哪些属于评价体系（对接/亲和力打分不可靠、缺乏前瞻性湿实验验证）而非模型容量；②是否给出可操作的基准或评测协议建议；③是否讨论合成可及性与多目标（亲和力、选择性、ADMET）取舍，而非仅谈生成质量。",
+      "inspiration": "对你的电池研究没有直接可迁移的方法，但问题设定方式值得借鉴：它直指“生成/预测模型在真实闭环中单轮命中率低、评价指标与下游目标脱节”，这与你做电池寿命/故障预警时常见的“离线指标好、上工况失效”是同一类病；可把文中“评价体系不可靠”的批评，类比迁移到SOH/RUL模型的跨工况验证设计上。"
+    },
+    {
+      "id": "e2949c13267a",
+      "title_zh": "信念优先于奖励：人类与 AI 博弈中的策略学习",
+      "title_orig": "Belief over reward in human and AI competition",
+      "source": "Nature Computational Science",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s43588-026-01111-9",
+      "doi": "",
+      "authors": [
+        "Thibaud Griessinger",
+        "Giorgio Coricelli",
+        "Mehdi Khamassi"
+      ],
+      "published_at": "2026-12-18",
+      "score": 2.9,
+      "tags": [
+        "人机博弈",
+        "策略学习",
+        "奖励-策略冲突",
+        "AI 公平性"
+      ],
+      "tldr": {
+        "problem": "高诱导性奖励选项与最优策略冲突时，即便策略水平高的玩家也会失误，机制不明。",
+        "method": "⚠️ 摘要未披露具体博弈范式、实验设计或计算模型，仅称“奖励–策略冲突”会约束学习。",
+        "takeaway": "摘要未给量化指标，仅声称结果可为策略学习建模与公平人机系统设计提供依据。"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露被试规模、博弈类型（如囚徒困境/拍卖/多臂赌博）、AI 对手算法与强度、奖励参数设置、学习曲线指标及统计显著性；仅知发表于 Nature Computational Science，在线日期 2026-12-18，DOI: 10.1038/s43588-026-01111-9。",
+      "deep_dive": "【核心实现】论文认为，当“显著高收益选项”与“最优策略”存在结构性冲突时，玩家会被高收益信号牵制，形成错误信念，从而约束策略学习；即便玩家策略水平很高，仍会系统性表现不佳。据此，论文提出“信念（belief）”比“奖励（reward）”更能解释竞争中的次优行为，并称可据此指导更公平的人机系统设计。\n【证据强度】摘要仅为预告式陈述，未给出任何博弈设定、样本量、对照组或效应量，也未说明该结论来自人类被试实验、AI 智能体模拟，还是两者混合；没有消融或跨任务泛化证据。当前信息只能说明作者的主张，无法判断其论证强度。\n【原文核验】下载全文后，先核查行为实验部分：被试在“高收益但次优”选项上的选择率与学习曲线，以及是否存在被试间设计或奖励强度梯度；再核查计算模型部分：信念更新模型的参数可辨识性，以及它相对纯强化学习基线的拟合优度比较（如 AIC/BIC、交叉验证）。若只有说明性框架而无量化对比，则结论应降级看待。",
+      "inspiration": "与电池预警/储能安全基本无关，不必为此花时间下载；唯一可迁移的抽象点是“人类操作员面对 AI 建议时的信念偏差”，对电池管理系统人机协同界面设计有微弱借鉴，但不足以支撑选题。"
+    },
+    {
+      "id": "a9a9470a5b5c",
+      "title_zh": "你的声音可能揭示大脑与身体衰老的速度",
+      "title_orig": "Your voice may reveal how fast your brain and body are aging",
+      "source": "ScienceDaily AI",
+      "category": "science",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261213035442.htm",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-18",
+      "score": 2.9,
+      "tags": [
+        "语音生物标志物",
+        "生物年龄时钟",
+        "认知衰退筛查",
+        "AI4S"
+      ],
+      "tldr": {
+        "problem": "缺乏低成本、非侵入的生物学衰老与认知衰退早期筛查手段",
+        "method": "基于近3000人语音训练AI“语音时钟”，用语音特征预测表观年龄，并做关联分析",
+        "takeaway": "语音显老与加速衰老、认知更差相关，且反映终身社会困境；摘要未给量化指标"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露样本队列来源（国别、年龄段）、录音设备与语音任务时长、模型架构、预测误差（如MAE）、认知量表名称和相关系数/AUC；仅给出约3000人规模及定性结论。",
+      "deep_dive": "【核心实现】研究用近3000人的语音训练AI“语音时钟”，输出“语音表观年龄”，把它与实际年龄的差值作为衰老偏差指标；再将偏差与生理衰老指标、认知功能测试和终身社会困境经历做相关性分析，主张语音年龄偏大者的衰老加速、认知更差。【证据强度】目前只见到ScienceDaily通稿，属横断面相关性证据，不是因果证据；摘要未给出预测误差、模型结构、认知量表、队列名称，也未说明是否控制年龄、性别、语种、听力下降、抑郁与共病等混杂因素，因此“语音显老→衰老加速”很容易被教育水平、慢病与社会经济地位混淆。【原文核验】打开原文先看预测误差与年龄偏差分布（主图或主表），再看是否做了跨语种/跨队列的外部验证和混杂变量回归校正。",
+      "inspiration": "对电池研究只能借思路：用易采集的低成本信号（充电片段、阻抗、工况日志）构造“电池年龄时钟”，可迁移的核心是混杂因素控制与跨数据集外部验证；本文无量化细节，不可直接迁移，需要再找原始论文。"
+    },
+    {
+      "id": "56f181dc3fd1",
+      "title_zh": "EnBW、Luxcara与ju:niz、Tesvolt及远景推进3.5GWh德国4/5小时储能项目，赶在2027年FID截止前",
+      "title_orig": "EnBW, Luxcara and ju:niz, Tesvolt & Envision advance 3.5GWh of 4/5-hour German BESS ahead of 2027 FID deadline",
+      "source": "Energy-Storage.News",
+      "category": "industry",
+      "url": "https://www.energy-storage.news/enbw-luxcara-juniz-tesvolt-envision-advance-3-5gw-4-5-hour-germany-bess-2027-fid-deadline/",
+      "doi": "",
+      "authors": [
+        "Cameron Murray"
+      ],
+      "published_at": "2026-12-18",
+      "score": 2.9,
+      "tags": [
+        "德国储能",
+        "BESS",
+        "项目融资",
+        "FID",
+        "长时储能"
+      ],
+      "tldr": {
+        "problem": "德国4/5小时长时BESS项目需在2027年FID截止前落地，行业信息零散。",
+        "method": "汇总三家项目进展：EnBW 2.7GWh已投决、Luxcara 600MWh开建、ju:niz/Tesvolt/远景240MWh达RTB。",
+        "takeaway": "合计约3.5GWh项目进入FID或施工阶段；均为4/5小时时长，摘要未给技术路线与单价。"
+      },
+      "conditions_and_metrics": "EnBW：2.7GWh BESS，已作出FID（最终投资决定）；Luxcara：600MWh，进入施工；ju:niz Energy、Tesvolt与Envision：240MWh系统，达到RTB（具备开工条件）；项目时长均为4/5小时；均须赶在2027年FID截止前推进。摘要未披露电芯供应商、系统集成商、并网节点、项目投资额与收益模式。",
+      "deep_dive": "【核心实现】该文属于行业简讯，并非研究论文，核心是汇总德国三家5小时级BESS项目的最新里程碑：EnBW完成2.7GWh最终投资决定、Luxcara启动600MWh建设、ju:niz与Tesvolt及远景的240MWh联合项目达到准备开工状态。\n【证据强度】仅提供容量、时长与FID/RTB节点，未给出储能介质（锂电或非锂电）、循环效率、度电成本、并网方式与长期容量保持率等关键工程参数，属于新闻级信息，尚未达到证据级。\n【原文核验】若下载原文，应先核对：1）是否列出各项目所用电池体系与集成商；2）是否披露2027年FID截止政策来源及项目收益机制（容量市场或调频辅助服务）。",
+      "inspiration": "对科研选题的直接约束有限，但提示德国长时储能（4至5小时）正进入FID密集窗口，可反推电网级调度、长时衰减与热安全预警等研究需要面向4至5小时充放工况；若做产业调研，需进一步查找各项目技术路线与并网规范。"
+    },
+    {
+      "id": "ec442630685c",
+      "title_zh": "Benchmark：GWh级项目与非中国市场增长定义2026年电池储能",
+      "title_orig": "Gigawatt-hour-scale projects and growth outside of China defined 2026 in battery storage, Benchmark says",
+      "source": "Energy-Storage.News",
+      "category": "industry",
+      "url": "https://www.energy-storage.news/gigawatt-hour-scale-projects-and-growth-outside-of-china-defined-2026-in-battery-storage-benchmark-says/",
+      "doi": "",
+      "authors": [
+        "Andy Colthorpe"
+      ],
+      "published_at": "2026-12-18",
+      "score": 2.6,
+      "tags": [
+        "储能装机",
+        "GWh级项目",
+        "市场统计",
+        "Benchmark"
+      ],
+      "tldr": {
+        "problem": "缺乏对2026年全球GWh级储能项目落地规模与地域分布的系统盘点",
+        "method": "Benchmark Mineral Intelligence年度统计，汇总十个国家的GWh级项目及部署量同比增速",
+        "takeaway": "2026年全球储能部署量同比增34%，GWh级项目落地十国，非中国市场成为增长引擎"
+      },
+      "conditions_and_metrics": "• 数据源：Benchmark Mineral Intelligence 年度统计\n• 覆盖范围：10个国家出现GWh级电池储能项目\n• 同比增速：部署量较2025年增长34%\n• ⚠️ 摘要未披露：分国家装机量、项目清单、储能时长、电芯体系、中国以外市场的绝对数值与占比",
+      "deep_dive": "【核心实现】这是一则市场统计简讯，并非工程或方法学研究。核心内容仅为两个数字：GWh级项目已在十个国家落地，2026年全球部署量同比增长34%，增长贡献主要来自中国以外市场。\n【证据强度】论证强度很低：通篇只有两个汇总指标，没有给出各国装机规模、项目名单、时长配置（2h/4h）、电芯技术路线，也没有区分电网侧与工商业、独立储能与配储。34%这一数据是否包含在建项目、统计标准（容量口径为MWh还是MW）均未说明，也无法判断Benchmark的统计范围与更新时点。\n【原文核验】如需追原文，优先核查：①34%同比增速对应的分母（2025年基准值）和统计范围；②文中是否列出十个GWh级项目所在国的具体名单与单体容量，看有无可用于后续研究的数据线索，例如可获取的并网运行数据来源。",
+      "inspiration": "对我关注的储能安全与预警研究几乎没有直接技术增量，但有间接参考价值：GWh级项目向十国扩散意味着大量工程数据分散在美国、中东、澳洲等非中国市场，可作为后续真实电站运行数据、事故复盘和安全标准案例的外部线索来源。仅凭本简讯不足以支撑选题决策。"
+    },
+    {
+      "id": "4e0e0ead55a7",
+      "title_zh": "数据中心催生离网燃气电厂热潮：分布在哪里",
+      "title_orig": "Data centers are fueling a boom in off-grid gas plants. Here’s where.",
+      "source": "Canary Media",
+      "category": "industry",
+      "url": "https://www.canarymedia.com/articles/data-centers/off-grid-gas-plants-map-us",
+      "doi": "",
+      "authors": [
+        "Ysabelle Kempe"
+      ],
+      "published_at": "2026-12-18",
+      "score": 2.6,
+      "tags": [
+        "数据中心供电",
+        "离网燃气发电",
+        "并网排队",
+        "AI算力基建"
+      ],
+      "tldr": {
+        "problem": "美国数据中心为抢AI算力上线，想绕开电网并网排队",
+        "method": "转向自建离网燃气电厂自发自供（具体选址与规模正文未展开）",
+        "takeaway": "摘要截断，未给装机规模、选址分布或投资数据"
+      },
+      "conditions_and_metrics": "⚠️ 内容在导语后截断，未披露具体装机容量、拟建地点（标题所称“where”未呈现）、投资额或投运时间节点，也未与其他供电方案（储能、核电、并网）做量化对比。",
+      "deep_dive": "【核心实现】报道指出美国数据中心开发商为满足AI算力的紧迫上线需求，倾向跳过漫长的电网并网排队，改用离网燃气电厂自发电，反映算力扩张速度与电网接入能力之间明显错配。\n【证据强度】摘要仅有一段导语，“Chart of the Week”图表内容、选址州名、容量与时间表全部缺失，也无电网可靠性、电价影响或与储能竞争的论据，信息强度极弱。\n【原文核验】打开原文先核查图表口径：统计的是已签约、在建还是已投运容量；以及是否提及并网排队时长现状与对周边电网、储能调峰需求的影响。",
+      "inspiration": "对储能选题有间接信号价值：数据中心“绕开电网”意味着离网燃气挤压储能参与调峰的空间，同时暴露并网排队与快速备用能力不足的真实痛点，可作为需求侧“快部署储能+备用”研究方向的市场依据，但本篇本身无技术干货。"
+    },
+    {
+      "id": "24f349138fa2",
+      "title_zh": "国家能源局修订印发《国家能源局研发创新平台管理办法》",
+      "title_orig": "国家能源局修订印发《国家能源局研发创新平台管理办法》 - https://www.gdshe.org/",
+      "source": "Google News · 储能政策（国家能源局）",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9zTzBJSTU1VXZJMzZqRTVITzd6TE5vZkJsMjAxd1NoSWNqckZlSzMzMmFSd3IwNGJVRExMMEVPT0lnb3l6S1hTQnRBQ0R4M1pickE?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-16",
+      "score": 2.6,
+      "tags": [
+        "储能政策",
+        "研发平台管理",
+        "国家能源局",
+        "科研平台申报"
+      ],
+      "tldr": {
+        "problem": "国家能源局对既有研发创新平台的设立、运行与考核规则进行修订，但修订动因未公开。",
+        "method": "以“修订印发管理办法”的形式发布新规；具体章节、平台类型与考核机制在给定文本中完全缺失。",
+        "takeaway": "摘要未给量化指标；仅能确认这是一份管理办法修订的官方发布。"
+      },
+      "conditions_and_metrics": "发布主体：国家能源局；发布日期：2026-12-16；文件：《国家能源局研发创新平台管理办法》（修订版）；转载源：gdshe.org。⚠️ 摘要未披露具体条款：未列平台类别（重点实验室/工程研究中心/创新联合体）、申报与验收条件、评估周期、退出机制、与储能方向的关联比例。",
+      "deep_dive": "【核心实现】本条信息仅有标题，说明了国家能源局以“修订”方式印发研发创新平台管理办法。结合常规政策逻辑可以推断，修订主要涉及平台全生命周期管理（申报、建设、考核、撤销），但这是推断，不是文本事实。\n【证据强度】证据强度极弱：没有出现新增条款、平台数量变化、考核指标口径或对新型储能/电池安全方向的倾斜说明，也没有说明这份办法与“十四五/十五五”能源科技创新规划如何衔接，因此无法判断它对储能科研平台申报是否有实质影响。\n【原文核验】若决定下载全文：第一，先查“平台类型与定位”章节，确认是否有面向新型储能安全、电化学储能检测的专门方向；第二，核查“运行评估与退出”条款的评估周期和量化指标（专利、转化、标准、数据共享要求），这直接决定高校课题组在共建平台中的角色分工和考核压力。",
+      "inspiration": "对储能安全科研的现实意义仅在于平台资质与资源分配：如果你所在团队想依托国家能源局平台体系争取储能安全方向的平台授权或数据接口，值得看原文细则；就技术判断而言，本条不含任何与电池预警、热失控或算法相关的信息，无需精读。"
+    },
+    {
+      "id": "40a07bd384e2",
+      "title_zh": "【交大金课】张旻：器官系统整合课程——呼吸系统",
+      "title_orig": "【交大金课】张旻：器官系统整合课程-呼吸系统 - 上海交通大学 新闻网",
+      "source": "Google News · 本科 课程 教学",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0wLU1vRHBhSHFRT2hGSmY4MHhIV0s3U055clczNnc2OGJwMGp1TWc1TEc4dUdKeUNCbWptMkR3U29VV0lDUVZoVi1yN3VGY0stU2VoTExPblFPWWFsS25GUWZka0Rkdw?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-03",
+      "score": 2.6,
+      "tags": [
+        "器官系统整合课程",
+        "医学本科教学",
+        "课程改革"
+      ],
+      "tldr": {
+        "problem": "医学本科以学科分割授课，学生难以建立呼吸系统整体认知",
+        "method": "⚠️ 摘要未披露具体整合方式、课时分配与教学组织",
+        "takeaway": "摘要未给量化指标，仅有课程名称与主讲人信息"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露任何可核验事实：无课程学时、班级规模、整合模块清单、PBL/CBL 占比、考核方式、学生成绩或满意度对比数据。仅可知：来源为上海交通大学新闻网“交大金课”栏目，主讲人张旻，主题为器官系统整合课程中的呼吸系统模块，发布日期 2026-12-03。",
+      "deep_dive": "【核心实现】从标题可判断，该课程属于医学教育里“以器官系统为中心”替代“以学科为中心”的整合范式；呼吸系统模块通常需要把解剖、生理、病理、药理与临床呼吸科内容打通。但摘要没给出任何落地细节：整合是纵向还是横向、由谁牵头协调、临床案例如何嵌入，均不清楚。\n【证据强度】零证据。整篇内容只有标题、栏目名与主讲人姓名，属于典型的校园宣传通稿体裁，既无课程设计框架图示，也无学生成绩、执业医师考试通过率或评教分数等任何佐证。这类“金课”报道的说服力完全依赖正文细节，而正文当前缺失。\n【原文核验】若下载原文，先看两处：一是有没有给出整合课程的具体模块地图与各学科课时比例（这是判断是真正的课程整合还是把几门课简单合并的关键）；二是有没有学生评价或考核数据的横向对比（整合班 vs 传统班）。若无这两项，则只是宣传稿。",
+      "inspiration": "对你的电池预警研究几乎零关联；唯一可迁移的是“以问题/系统为中心”重组课程内容的思路，若你要设计储能安全或电池管理的跨学科课程，可参考其模块整合逻辑，但必须先拿到原文确认它不是贴标签式改革。"
+    },
+    {
+      "id": "a54e5fb46831",
+      "title_zh": "国家能源局2027年监管工作会议在京召开：优化高比例新能源与新型储能参与市场机制",
+      "title_orig": "国家能源局2027年监管工作会议在京举行！优化高比例新能源、新型储能等参与市场机制 - 国际储能网",
+      "source": "Google News · 储能政策（国家能源局）",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5pZ3RUeDNoQWM3ZC1NaUZVRlBSZU1tUjFiT000b0pORnpTNzR2LWx2ZnJndGFMaVluNTNWcEZaSl9VWmVxYWtsbXUwaTBMa0JVb2hSa1YzYzFOMkU5LS1FVw?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-18",
+      "score": 2.3,
+      "tags": [
+        "储能政策",
+        "电力市场机制",
+        "国家能源局"
+      ],
+      "tldr": {
+        "problem": "新型储能参与电力市场的机制和收益模式仍不清晰，监管规则有待统一",
+        "method": "国家能源局2027年度监管工作会议作出部署，提出优化高比例新能源和新型储能的入市机制",
+        "takeaway": "摘要只列会议标题与方向性表述，没有给出规则条文、时间表或量化目标"
+      },
+      "conditions_and_metrics": "⚠️ 文本仅有一行，未披露会议具体部署内容、涉及省份、储能调用和收益相关规则、容量补偿机制、辅助服务市场品类，以及文件发布时间节点。",
+      "deep_dive": "【核心实现】这不是技术论文，而是政策会议简讯。可提取的事实只有两项：会议主体为国家能源局，议题包含“高比例新能源”和“新型储能”参与市场机制的优化。具体是现货、辅助服务、容量补偿还是调度规则，文本均未展开。\n【证据强度】信息量很低，只有标题，没有任何政策文本摘录、试点范围或量化指标（如储能利用率、调用次数、容量补偿标准），无法据此判断政策执行力度，也无法判断它会影响商业模型中的哪些变量。\n【原文核验】若找到原文链接，建议优先查看会议通稿中的“重点监管任务清单”部分：是否点名“新型储能调度与调用监管”，是否有对电网企业、储能业主的具体考核或结算规则，以及是否附带时间节点。",
+      "inspiration": "作为政策动向追踪有其价值，但只有标题，不足以支撑科研选题；若有实际条文出台，应重点关注“储能调用率监管”和“容量补偿定价规则”，这两项直接决定BESS衰减成本和RUL预测在电站资产核算中的经济意义。"
+    },
+    {
+      "id": "ebeb20cb97a8",
+      "title_zh": "中国石油大学（华东）启动青年教师教学改革项目专项支持计划",
+      "title_orig": "青年教师教学改革项目专项支持计划启动 - 中国石油大学（华东）",
+      "source": "Google News · 高等教育 教学改革",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE42ZHhlRXB3eGJKRFJJanI0aG1BamFPRGZ3ZHdUOFF3YmozbV9yTlhKWHJPM2M5YUtwTlUwdWpPZkczcmxmWkprRTdxQ2FaV3VnNmlJcVFBTDJsX1hBQkE?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-15",
+      "score": 2.2,
+      "tags": [
+        "教学改革",
+        "青年教师",
+        "高校教改项目",
+        "教育新闻"
+      ],
+      "tldr": {
+        "problem": "高校青年教师开展教学改革缺乏启动资源与专项支持",
+        "method": "中国石油大学（华东）设立青年教师教学改革项目专项支持计划，具体机制未披露",
+        "takeaway": "摘要未给任何量化指标，没有资助额度、立项数量和结项要求"
+      },
+      "conditions_and_metrics": "⚠️ 文本仅为一行新闻标题：发布主体为中国石油大学（华东），时间节点为 2026-12-15；未给出资助额度、申报条件、立项数量、评审标准、项目周期，也未提及是否与 AI 教学、人机协同评价或课程改革挂钩的具体方向。",
+      "deep_dive": "【核心实现】文本只说明中国石油大学（华东）启动了面向青年教师的教改项目专项支持计划，除能看出校内教改项目设有专项并面向青年教师外，看不出文件形式（通知、办法还是项目指南）、覆盖范围，也看不出是否与课堂教学、评价机制等具体环节挂钩。\n【证据强度】标题新闻，没有可核验内容：既无项目数、资助经费、申报门槛，也无配套的激励与考核安排；因此无法判断它是实体性资源投入，还是例行宣传。\n【原文核验】若下载原文，应先核查：①计划文件是否列出资助额度与立项数量，以及申报是否限定在编青年教师；②是否要求产出可迁移的课程设计、评价方案或教学数据，而不是只要求结题报告。",
+      "inspiration": "对教研选题基本无用，可作为申报校内或省级教改项目时的风向参考。如果你关注人机协同评价或 AI 助教进课堂，更需要的是同类计划对课程改革方向与结项指标的明确规定；该计划恰好可作窗口，但它本身没有提供可迁移的教学法内容。"
+    },
+    {
+      "id": "738036fd47aa",
+      "title_zh": "高校综合评估与智慧评价专委会2026年全体会议暨智慧评价交流研讨会在同济大学召开",
+      "title_orig": "高校综合评估与智慧评价专委会2026年全体会议暨智慧评价交流研讨会在同济大学召开 - 同济大学新闻网",
+      "source": "Google News · 教育部 高等教育",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QdWJmaUg3anREMTQxVURjbGFIUnN2YldreFFVc1M2eURVZm8welpyWlhKSmxsTGJSNHZ5elNhT0lpd2loSi12SF85WDNwLTBoMVI4QUpBbWFqQQ?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-18",
+      "score": 2.0,
+      "tags": [
+        "高校评估",
+        "智慧评价",
+        "教育评价改革",
+        "会议简讯"
+      ],
+      "tldr": {
+        "problem": "高校综合评估与智慧评价的专委会年度会议消息，未提出具体问题",
+        "method": "⚠️ 仅为会议召开简讯，未披露任何评价模型、指标体系或技术方案",
+        "takeaway": "摘要未给量化指标，也没有任何方法或案例细节"
+      },
+      "conditions_and_metrics": "⚠️ 仅可确认：主办方为高校综合评估与智慧评价专委会，2026年全体会议暨交流研讨会，地点同济大学，日期2026-12-18。无参会规模、议题清单、评价指标框架、数据平台或试点高校信息。",
+      "deep_dive": "【核心实现】文本仅为一条会议召开消息（组委会+地点+时间），不包含任何可提炼的方法论、评价指标体系、数据治理方案或AI赋能评价的技术路线。\n【证据强度】证据强度为零：既无会议议程、发言要点，也无试点高校的案例与效果数据；无法判断这是政策吹风、学术研讨还是工作部署。\n【原文核验】若确需跟进，打开原文后应核查两点：一是有无发布新的评估指标框架或“智慧评价”平台/工具清单；二是有无涉及本科教育教学审核评估、学科评估与AI评价权重调整的具体表述，其余内容大概率可跳过。",
+      "inspiration": "对教学改革研究基本无直接价值，属于会议动态信息；除非你正在做“高校评价数字化转型”课题，需要追踪政策风向与专委会动向，否则不建议投入时间。若需相关实质内容，应直接找该专委会的会议纪要、评估指标体系白皮书，或教育部关于教育评价改革的正式文件。"
+    }
+  ]
+}

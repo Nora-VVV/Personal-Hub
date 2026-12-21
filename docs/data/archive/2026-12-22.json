@@ -1,0 +1,582 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T05:58:37+08:00",
+  "categories": [
+    {
+      "id": "battery",
+      "name": "电池与储能学术"
+    },
+    {
+      "id": "classics",
+      "name": "🏛️ 经典回溯"
+    },
+    {
+      "id": "ai",
+      "name": "AI 前沿"
+    },
+    {
+      "id": "science",
+      "name": "科学发现与 AI4S"
+    },
+    {
+      "id": "education",
+      "name": "教育教学"
+    },
+    {
+      "id": "industry",
+      "name": "储能产业"
+    }
+  ],
+  "stats": {
+    "fetched": 77,
+    "processed": 18,
+    "high_value": 1
+  },
+  "items": [
+    {
+      "id": "ea594bdfc6c8",
+      "title_zh": "厘清“用图像思考”的真实作用机制",
+      "title_orig": "Demystifying Thinking With Images",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.12272",
+      "doi": "10.48550/arXiv.2612.12272",
+      "authors": [
+        "Bingyang Wang",
+        "Xinyan Velocity Yu",
+        "Yunjie Tian",
+        "Haozheng Luo",
+        "Di Fu",
+        "Nuno Vasconcelos",
+        "Yijiang Li"
+      ],
+      "published_at": "2026-12-08",
+      "score": 4.2,
+      "tags": [
+        "多模态推理",
+        "Thinking with Images",
+        "消融实验",
+        "分辨率填补"
+      ],
+      "tldr": {
+        "problem": "TWI持续提升多模态基准性能，但其有效机制与适用边界不清楚。",
+        "method": "跨Thyme SFT、DeepEyes、Chain-of-Focus三框架与13个基准，在测试、SFT和RL阶段消融TWI组件，并检查HART的缩减输入RL配方。",
+        "takeaway": "TWI并非通用推理支架，而是学习到的分辨率差距填补策略；一般基准上不用TWI也至少同等准确。"
+      },
+      "conditions_and_metrics": "文本明确：三个代表性框架（Thyme SFT、DeepEyes、Chain-of-Focus）、13个基准、一组受控分辨率图像、HART的reduced-input RL配方；未披露具体基准名单、分辨率数值、增益幅度或统计显著性。",
+      "deep_dive": "【核心实现】对TWI的grounding、裁剪聚焦、后续引用三个环节在测试时、SFT与RL阶段逐一消融，并配合受控分辨率图像检验增益来源；另在Thyme SFT与缩减输入RL中逐层改动训练条件。\n【证据强度】覆盖三框架、13基准与受控分辨率，发现“一般基准无需TWI仍至少等效”“高分辨率增益主要来自grounding而非focus内容”“训练需crop反馈”“模型对已答对问题也滥用grounding”较有说服力；但摘要未给具体数值、各基准拆解、消融幅度或显著性检验。\n【原文核验】先查高分辨率基准按输入/裁剪分辨率的增益曲线，确认“分辨率差距”定量关系；再查逐题配对结果与crop反馈消融，核实“仅在缺细节时grounding”是否在各框架稳定复现。",
+      "inspiration": "对电池时序预测/小样本故障诊断不能直接照搬图像裁剪，但“仅当输入信息不足时触发局部增采样或高分辨率窗口复核”的按需填补思想可迁移到多采样率传感与故障波形复核；其系统消融设计也适合作为工程教学案例。"
+    },
+    {
+      "id": "fbcafa5eeb8b",
+      "title_zh": "时序基础模型可有效预测不规则时间序列",
+      "title_orig": "Time Series Foundation Models Can Be Effective Forecasters for Irregular Time Series",
+      "source": "arXiv cs.LG (算法与时序精选)",
+      "category": "ai",
+      "url": "https://arxiv.org/abs/2612.29573",
+      "doi": "10.48550/arXiv.2612.29573",
+      "authors": [
+        "Chin-Chia Michael Yeh, Minghua Xu, Leo Arnal, Mukul Goyal, Jingze Sun, Yuhan Ellen Song, Surya Vamsi Kurella, Aravind Padmasanan, Udaya Prasad Vakalapudi, Abhinav Ayush, Praneet Pabolu, Kristal Curtis, Joseph Ross, Abhinav Mathur, Liang Gou"
+      ],
+      "published_at": "2026-12-21",
+      "score": 3.9,
+      "tags": [
+        "时序基础模型",
+        "不规则采样",
+        "事件序列接口",
+        "零样本预测",
+        "时序点过程"
+      ],
+      "tldr": {
+        "problem": "冻结时序基础模型在稀疏不规则采样序列上的零样本预测受限于规则网格输入接口",
+        "method": "提出推理时事件序列接口，用观测值与事件间隔表示事件，无需插值即可预测下一事件的值与时间",
+        "takeaway": "5个冻结TSFM在85条Time-IMM序列上值MAE/MSE均优于规则网格接口，在7个EasyTPP数据集上时序误差具竞争力"
+      },
+      "conditions_and_metrics": "85条Time-IMM序列（9个数据集族）；5个冻结TSFM；与4个训练的不规则基线对比；7个EasyTPP数据集；指标为归一化值MAE/MSE及下一事件时序误差。⚠️ 摘要未给出具体误差数值与提升幅度。",
+      "deep_dive": "【核心实现】将每个观测事件表示为(值, 事件间隔)，使冻结TSFM无需规则网格插值即可自回归输出下一事件的值与时间，思路借鉴时序点过程建模。\n【证据强度】对比扎实：85条序列覆盖9个数据集族，5个TSFM、4个训练基线，证明输入接口是性能瓶颈；但摘要未给具体误差数值、时序误差OTD指标、推理开销，也未说明TSFM预训练语料是否含类似不规则模式。\n【原文核验】先核查各数据集族上不同TSFM的MAE/MSE逐项对比图与方差，再核查训练基线的超参调优与预训练数据泄漏风险。",
+      "inspiration": "电池实车与储能运行数据常因事件触发或通信丢包呈现不规则采样；该接口思路可迁移到冻结大模型的小样本稀疏SOH/故障预警，但需先验证其预训练分布与电池退化时序的匹配度。"
+    },
+    {
+      "id": "f27bd5c24867",
+      "title_zh": "面向实时量子纠错的并行解码学习",
+      "title_orig": "Learning parallel decoding for real-time quantum error correction",
+      "source": "Nature Machine Intelligence",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s42256-026-01337-2",
+      "doi": "",
+      "authors": [
+        "Kai Zhang",
+        "Zhengzhong Yi",
+        "Shaojun Guo",
+        "Linghang Kong",
+        "Situ Wang",
+        "Xiaoyu Zhan",
+        "Tan He",
+        "Weiping Lin",
+        "Tao Jiang",
+        "Dongxin Gao",
+        "Yiming Zhang",
+        "Fangming Liu"
+      ],
+      "published_at": "2026-12-21",
+      "score": 3.9,
+      "tags": [
+        "量子纠错",
+        "实时解码",
+        "神经解码器",
+        "AI4S",
+        "硬件加速"
+      ],
+      "tldr": {
+        "problem": "量子纠错解码需要同时满足低延迟与高吞吐，传统解码器难以在码距增大时保持实时性。",
+        "method": "提出一种并行解码的神经网络解码器，在单个张量处理单元（TPU）上以并行化方式完成综合征到逻辑错误的映射。",
+        "takeaway": "在多个超导量子处理器实验数据上取得高解码精度，码距扩展至 25，单 TPU 实现高解码吞吐。"
+      },
+      "conditions_and_metrics": "实验数据来自多个超导量子处理器（非纯仿真）；码距最高达 25；在单个 TPU 上评估吞吐。⚠️ 摘要未给出具体逻辑错误率、每轮解码延迟（微秒级）、对比基线（MWPM/其他神经解码器）及码距扩展下精度的量化衰减。",
+      "deep_dive": "【核心实现】把量子纠错解码重构为可由神经网络并行执行的映射任务，取代逐轮串行匹配的经典解码流程，并在单个 TPU 上做吞吐优化，目标是让解码速度与码距扩展脱钩。\n【证据强度】摘要的关键支撑是“多台超导量子处理器的实验数据+码距 25”，比纯仿真可信度高；但逻辑错误率数值、解码时延、与 MWPM 等基线的对比、以及并行化带来的精度代价全部缺失，无法判断是否真正满足实时闭环（通常需微秒级）。\n【原文核验】打开 PDF 先看码距-逻辑错误率曲线与延迟/吞吐随码距的标度图，确认实验数据中是否含泄漏误差与相关噪声；再核查 TPU 部署是否包含预处理/后处理开销，以及是否报告最坏情况延迟而非平均。",
+      "inspiration": "与电池预警无直接方法迁移关系，但“把串行推断重构为硬件友好并行解码、并以多硬件实测数据验证可扩展性”的范式，对 BMS 端侧多电芯并行 SOH 推断与低延迟故障判定有可借鉴的工程思路；也提醒 AI4S 论文的硬门槛是实测硬件与延迟标度曲线，而非精度单点。"
+    },
+    {
+      "id": "4802b4ffdf81",
+      "title_zh": "视频生成模型真的能学会推理吗？",
+      "title_orig": "Can Video Generation Models Really Learn to Reason?",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.19990",
+      "doi": "10.48550/arXiv.2612.19990",
+      "authors": [
+        "Hongji Chen",
+        "Jingqi Tong",
+        "Hangcheng Li",
+        "Mingzhe Li",
+        "Yurong Mou",
+        "Yongzhuo Yang",
+        "Haowei Zhang",
+        "Zile Wang",
+        "Zhide Xie",
+        "Shenling Qiu",
+        "Ke Chen",
+        "Xiaomeng Hu"
+      ],
+      "published_at": "2026-12-12",
+      "score": 3.8,
+      "tags": [
+        "视频生成模型",
+        "泛化边界",
+        "后训练",
+        "评估基准"
+      ],
+      "tldr": {
+        "problem": "只靠后训练，视频生成模型能否真正获得推理能力，还是只是记住熟悉的任务模式？",
+        "method": "构建 VideoGym 评测框架，覆盖 7 个泛化层级，逐帧验证；跨模型骨干、训练集对比 SFT 与 RLVR 后训练。",
+        "takeaway": "基础模型得分近零；后训练只在熟悉任务模式内提升，未见任务与规则组合上得分近零，跨骨干与训练集一致。"
+      },
+      "conditions_and_metrics": "7 个泛化层级：训练任务→组合规则、同类别新任务、另一基准；验证方式为逐帧核验生成结果；对比对象包括基础模型、SFT 和 RLVR 后训练，并在不同模型骨干与训练集上复核结论。⚠️ 摘要未披露具体模型名称与规模、各层级得分数值、规则组合的具体构造方式及逐帧判分实现。",
+      "deep_dive": "【核心实现】VideoGym 按从简单到复杂的 7 个泛化层级组织训练与测试，逐帧核验生成视频，检查模型是把规则真正泛化，还是只复制训练分布中的模式；同时把单一规则掌握与规则组合任务区分开，并加入跨基准迁移，还用 SFT、RLVR 两种后训练路线和不同模型骨干、训练集重复实验。\n【证据强度】证据来自多维度对照：跨骨干、跨训练集、跨后训练方法都出现同一泛化边界，因此“组合规则失效”的结论说服力较强；但摘要没有报告各层级的具体分数、规则组合复杂度控制，也没有做消融实验来定位失效是在哪一步（视觉渲染先验、奖励设计还是数据分布）；此外，逐帧核验无法验证推理过程本身是否正确，只验证结果。\n【原文核验】打开 PDF 后先看规则组合层级的分数表与失败样例图，确认“近零分”的判定门槛是否过严；再检查 RLVR 在可验证奖励是否实际构成规则真值，以及结论是否只适用于合成渲染类任务。",
+      "inspiration": "对电池预警的直接迁移有限，但方法论上的警示有效：只靠微调或后训练，难以获得对未见工况和规则组合的泛化能力；你的 SOH/RUL、故障诊断模型也应设置“规则组合+跨工况组合”的留出测试，而不是只在同分布数据集上比 RMSE，否则很容易把“拟合熟悉模式”误判为“学会了退化机理”。"
+    },
+    {
+      "id": "7cc33f80b771",
+      "title_zh": "递归任务演化：学习者引导的终端智能体任务构造",
+      "title_orig": "Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents",
+      "source": "Hugging Face Daily Papers",
+      "category": "ai",
+      "url": "https://huggingface.co/papers/2612.10994",
+      "doi": "10.48550/arXiv.2612.10994",
+      "authors": [
+        "Derek Li",
+        "Shaopeng Guo",
+        "Chen Zhong",
+        "Zhenhang Weng",
+        "Siyu Qi",
+        "Qianyi Sun",
+        "Kaiyang Guo",
+        "Longfei Li",
+        "Yingxue Zhang",
+        "Feng Wen"
+      ],
+      "published_at": "2026-12-07",
+      "score": 3.8,
+      "tags": [
+        "终端智能体",
+        "任务合成与环境扩展",
+        "自演化课程"
+      ],
+      "tldr": {
+        "problem": "终端智能体训练可执行任务稀缺，环境扩展多为盲目造任务，缺乏“下一题该考什么”的信号",
+        "method": "由模型在既有任务上的失败操作与可达中间状态驱动新任务生成：技能嫁接改既有任务、状态嫁接切中间状态为起点；环境构建器实现，独立验证者写测试",
+        "takeaway": "Terminal-Bench 2.1 上 Qwen3.5-27B 的 pass@1 42.70%→62.64%、pass@4 61.80%→76.40%，共 5.8k 审核轨迹做 SFT"
+      },
+      "conditions_and_metrics": "基准：Terminal-Bench 2.1；模型：Qwen3.5-27B；两轮演化；SFT 使用 5.8k 条经审核轨迹；指标 pass@1/pass@4。⚠️ 摘要未披露对照基线（同量随机或人工任务 SFT）、技能嫁接与状态嫁接的消融、验证者测试有效率，以及其他模型规模或基准的结果。",
+      "deep_dive": "【核心实现】把环境扩展做成闭环：先让智能体在现有任务上执行，记录它漏掉的操作（技能缺口）与可达的中间状态；技能嫁接改动既有任务以强制考察弱技能，状态嫁接从中间状态切出新的起始条件，新任务再作为下一轮种子。环境构建器把改动落成可执行环境，另设独立验证者依据公开指令写测试。两轮演化后取 5.8k 条审核轨迹做 SFT。\n【证据强度】摘要中唯一确凿证据是单一基准 Terminal-Bench 2.1 上的 pass@1/pass@4 提升（+19.94 / +14.60），幅度不小；但缺少同量随机任务或人工任务的对照、两种嫁接策略的消融、验证者自写测试的通过率、任务质量有效率，以及跨基准与不同模型规模的泛化验证。\n【原文核验】先查消融表，即技能嫁接与状态嫁接各自贡献、增益是否只是“任务量变多”所致；再查验证者自写测试的误判与人工剔除比例，以及两轮演化后任务难度分布是否塌缩到少数模式。",
+      "inspiration": "与大模型、物理融合、储能安全无直接交集，终端智能体本身对你的课题无用；但“用模型失败点与中间状态反推下一批训练样本”的课程构造思路，可迁移到小样本故障诊断的工况/故障合成，前提是自带可靠验证器，否则自动生成标签易造假。"
+    },
+    {
+      "id": "de4f1712bb81",
+      "title_zh": "基于权重共享递归网络与深度集成的小时级多区域电力需求预测",
+      "title_orig": "Short-term multi-region electricity demand forecasting using multitasking weight-tied recursive networks with deep ensembling",
+      "source": "arXiv cs.LG (算法与时序精选)",
+      "category": "ai",
+      "url": "https://arxiv.org/abs/2612.29763",
+      "doi": "10.48550/arXiv.2612.29763",
+      "authors": [
+        "Ammar Kamoona, Hui Song, Mahdi Jalili, Peter McTaggart, Xinghuo Yu"
+      ],
+      "published_at": "2026-12-21",
+      "score": 3.7,
+      "tags": [
+        "多任务学习",
+        "负荷预测",
+        "权重共享递归",
+        "深度集成",
+        "负迁移"
+      ],
+      "tldr": {
+        "problem": "多区域联合负荷预测受负迁移影响，而MoE路由会增加参数与结构复杂度",
+        "method": "Rec.MTR使用共享的两层LSTM编码器，并加入权重共享循环块（looped transformer）和门控残差更新；每个区域还有自己的FiLM条件与独立预测头，再对N个独立副本做深度集成",
+        "takeaway": "单模型（约17.5k参数）的平均误差较逐区域基线降低52%；N=5集成在20个区域-时域组合中的16个取得最低误差，且20个组合全部为正向迁移（对比基线有4个负迁移）"
+      },
+      "conditions_and_metrics": "数据为澳大利亚NEM的5个区域连续3个月、半小时粒度的负荷，4个预测时域；参数为：单模型约17,500个，5个副本集成共约87,500个（相当于5个单区域模型）；误差平均下降52%，正向迁移为20/20个组合。⚠️ 摘要未说明具体误差指标（MAPE/RMSE）、与MoE多任务基线的量化对比、不确定性校准的具体指标（覆盖率/PICP）与统计显著性检验。",
+      "deep_dive": "【核心实现】用权重共享的循环块替代MoE专家路由：共享两层LSTM编码器后接带门控残差的递归（looped）Transformer块，通过区域专属FiLM特征线性调制注入区域标识，并各自保留预测头；集成规模N既可取1（单模型），也可取5（5个独立训练副本取平均）。\n【证据强度】证据以单个数据集（澳大利亚NEM的5个区域、3个月）的误差和迁移分析为主，正向迁移在20/20个格子成立，这一点有说服力；但摘要把52%的降幅只归因于逐区域基线，缺少与MoE多任务、单一区域大模型等强基线的量化对照，也缺少跨地域、跨年泛化与消融实验来验证权重共享循环块是否真正必要，不确定性校准只说“已校准”而无数字。\n【原文核验】先看结果表：52%的对比基线究竟是谁，是否包含同参数量的共享编码器（去掉递归块）消融；再查不确定性校准章节的覆盖率与分层误差曲线，以及是否报告了多随机种子方差。",
+      "inspiration": "负迁移诊断和权重共享递归块（只需1个模型即可完成多任务）可直接迁移到多电芯、多储能站、多工况下的SOH/RUL联合预测；用FiLM按电芯或电站做条件注入思路，适合处理批次差异极小的电池批量建模。需注意：摘要的绝对误差值和工况覆盖不足以支撑电芯级结论，作者能否把误差要求（提前量、误报率）纳入多任务目标才是关键。"
+    },
+    {
+      "id": "9edc96b2c7cd",
+      "title_zh": "计算流体力学基础模型的前瞻：透明扩展框架",
+      "title_orig": "A forward look on AI foundation models in computational fluid dynamics",
+      "source": "Nature Machine Intelligence",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s42256-026-01342-5",
+      "doi": "",
+      "authors": [
+        "Neil Ashton",
+        "Johannes Brandstetter",
+        "Siddhartha Mishra"
+      ],
+      "published_at": "2026-12-21",
+      "score": 3.4,
+      "tags": [
+        "CFD基础模型",
+        "扩展定律",
+        "算力与数据成本",
+        "AI4S",
+        "科学机器学习"
+      ],
+      "tldr": {
+        "problem": "CFD基础模型究竟该把钱和算力投在“造仿真数据”还是“训练模型”上，缺乏量化依据",
+        "method": "Ashton等人建立一个透明的扩展框架（scaling framework），量化仿真数据生成与模型训练各自的算力、存储与成本占比",
+        "takeaway": "摘要仅给出框架定位，未披露任何具体数值、交叉点或验证结果"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体实验工况或量化指标。仅提及框架覆盖三类成本维度：计算（compute）、存储（storage）、成本（cost）；未给出具体CFD算例（如Reynolds数范围、网格规模）、模型参数量级、数据集来源或跨模型对比的量化数值。",
+      "deep_dive": "【核心实现】提出一个透明的扩展框架，用来刻画CFD基础模型从数据生成到训练全链条的资源开销，核心是把“仿真数据生成成本”和“模型训练成本”放在同一坐标系中做量化对比，从而判断不同规模下的主导项。【证据强度】内容仅为简讯级别，未给出任何标度律指数、成本交叉点数据或不同CFD任务（层流、湍流、高Re）下的验证，也没有说明该框架是基于实测集群开销还是解析估算，因此“透明”和“量化”目前只是主张而非可核查证据。【原文核验】下载全文后优先查：① 扩展框架的输入假设清单（网格分辨率、物理模型、求解器与并行效率按什么设定）；② 文中给出数据生成与训练成本主导权切换的具体参数量级与图；③ 是否用真实GPU集群实测数据校验过估算模型。",
+      "inspiration": "不直接做CFD，但“造数据成本 vs 训练成本主导权切换”这一判断可直接迁移到电池领域基础模型：当你考虑为SOH预测批量生成伪老化仿真数据时，该框架提醒应先算出与真实老化实验数据的成本交叉点，再决定投入方向；值得速览，不必精读。"
+    },
+    {
+      "id": "c324a34494c2",
+      "title_zh": "可微自由能面：用生成深度模型直接观测稀有事件的变分方法",
+      "title_orig": "Differentiable free-energy surface as a variational approach to directly observing rare events using generative deep learning models",
+      "source": "Nature Machine Intelligence",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s42256-026-01361-2",
+      "doi": "",
+      "authors": [
+        "Shuo-Hui Li",
+        "Chen Chen",
+        "Yao-Wen Zhang",
+        "Ding Pan"
+      ],
+      "published_at": "2026-12-21",
+      "score": 3.0,
+      "tags": [
+        "生成式深度学习",
+        "自由能面",
+        "稀有事件采样"
+      ],
+      "tldr": {
+        "problem": "反应路径、蛋白折叠等稀有事件采样依赖海量模拟数据，难以直接观测",
+        "method": "变分生成框架，从分子能量映射可微自由能面，直接生成稀有事件构型",
+        "takeaway": "无需模拟数据即揭示反应路径与蛋白折叠态；摘要未给量化指标"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体分子体系、数据集、采样效率或自由能精度对比；仅定性提及两类验证对象：反应路径与蛋白折叠态。属 AI4S 方法学，非电池体系。",
+      "deep_dive": "【核心实现】以分子势能为输入，构建可微自由能面作为变分训练目标，让生成模型直接采样高能垒稀有事件构型，绕过传统 MD/MC 需大量轨迹数据的瓶颈。\n【证据强度】摘要仅给“揭示反应路径与蛋白折叠态”的定性主张，缺失与 metadynamics/伞形采样等增强采样的定量对比、自由能面误差与效率提升数据。\n【原文核验】重点核查：自由能面如何与参考计算/实验基准对齐；生成构型是否经物理有效性（能量、键长）校验；框架向复杂多体体系的扩展性局限。",
+      "inspiration": "“可微自由能面+生成模型免模拟数据采样”的思路可类比迁移到电池稀有事件（析锂突发、热失控前兆）的小样本生成与预警；但需替换为电化学/热耦合物理势能，且本文与电池直接关联弱，仅作方法储备。"
+    },
+    {
+      "id": "e911e39c0efc",
+      "title_zh": "让细胞快照动起来",
+      "title_orig": "Setting cell snapshots in motion",
+      "source": "Nature Computational Science",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s43588-026-01110-w",
+      "doi": "",
+      "authors": [
+        "Parsa Idehpour",
+        "Hani Goodarzi"
+      ],
+      "published_at": "2026-12-21",
+      "score": 2.9,
+      "tags": [
+        "单细胞组学",
+        "多智能体强化学习",
+        "AI4S",
+        "虚拟扰动",
+        "轨迹推断"
+      ],
+      "tldr": {
+        "problem": "单细胞测序只能提供静态快照，无法直接观测细胞状态转移，也无法开展虚拟扰动实验。",
+        "method": "用多智能体强化学习让每个细胞作为智能体在学到的潜在空间中移动，把静态测量重构为可重放轨迹。",
+        "takeaway": "摘要为研究简讯，未给量化指标；核心卖点是轨迹可在虚拟基因敲除后重跑。"
+      },
+      "conditions_and_metrics": "⚠️ 摘要为 Nature Computational Science 研究简讯（doi:10.1038/s43588-026-01110-w），未披露数据集来源、细胞类型与数量、基线方法、任何定量评估指标，也未说明虚拟基因敲除的验证方式。",
+      "deep_dive": "【核心实现】把每个细胞的静态表达谱视作潜在空间中的一个智能体，用多智能体强化学习（MARL）学出细胞间迁移的规则，从而将彼此孤立的单细胞快照连成可执行的动态轨迹；轨迹一旦可执行，就可在潜在空间中“虚拟敲除”某个基因后重新运行，模拟扰动后的状态演化。\n【证据强度】这只是一则研究简讯，不含任何定量结果：没有与 RNA velocity、最优传输、动力学建模等既有轨迹推断基线的对比，也没有虚拟敲除预测与真实扰动实验（如 Perturb-seq）的一致性验证，因此无法据此判断该方法是否真优于现有方案。\n【原文核验】若下载全文，优先核查：①潜在空间的轨迹是否与真实时间序列、谱系追踪数据对齐；②虚拟敲除的预测是否与实测扰动数据存在定量一致性（相关系数或 AUROC）及消融实验。",
+      "inspiration": "思路本身（把静态快照视为某条动力学轨迹的采样，再用虚拟扰动重放）与电池退化研究很相似：能否将零散的静态 EIS、容量点反演为退化轨迹并做参数虚拟扰动？但需警惕：该文属单细胞生物学，与电池预警无直接迁移路径，且简讯未提供任何证据，不建议为此耗时精读。"
+    },
+    {
+      "id": "d00f9c49bb89",
+      "title_zh": "我在睡眠中构建的机器",
+      "title_orig": "Machines I Built in My Sleep",
+      "source": "One Useful Thing (Ethan Mollick)",
+      "category": "education",
+      "url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
+      "doi": "",
+      "authors": [
+        "Ethan Mollick"
+      ],
+      "published_at": "2026-12-21",
+      "score": 2.9,
+      "tags": [
+        "AI自主性",
+        "项目式学习",
+        "人机协同"
+      ],
+      "tldr": {
+        "problem": "AI在极少指令下自主完成复杂创作任务时，教育者如何界定并评估其判断力与责任边界。",
+        "method": "展示Claude Opus 5.6与GPT-6.3 Astra从视频识别、3D建模到纯代码生成电影的多模态自主执行。",
+        "takeaway": "摘要未给量化指标，仅以案例展示AI自主完成复杂项目的能力跃迁。"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体实验工况或量化指标。仅提及模型版本（Claude Opus 5.6、GPT-6.3 Astra、Gemini 4 Carbon 1）、时间节点（六周内三家发布新模型）和项目案例（黄铜机械语言模型、49分钟纯代码电影）。",
+      "deep_dive": "【核心实现】作者以反讽式低约束指令要求AI构建复杂机器并完成恶搞，结果AI自主跳过恶搞，用虚拟黄铜齿轮、滑轮与绳弦搭建可运行的小型语言模型（仅24词），并编码解释结果；另一案例用87000行纯代码生成49分钟电影并模拟树木生长、山丘侵蚀与衣物垂坠。\n【证据强度】证据仅为作者自述的项目演示与视频链接，无教学干预、学习效果、学生样本或对照数据，AI自主判断的可靠性与可复现性未量化。\n【原文核验】下载全文应核查：AI自主决策的记录日志与人工干预次数；项目任务是否具备可迁移的教学目标与评价量规。",
+      "inspiration": "对教育者而言，该文可作为“低约束项目式任务”的设计参照，展示AI如何自主选择实现路径；但缺乏教学法证据，不能直接作为人机协同评价机制的依据，需补做学习效果实证。"
+    },
+    {
+      "id": "d1923fb0b388",
+      "title_zh": "CellTRIP：用多智能体强化学习推断虚拟细胞模型，表征细胞动力学与相互作用",
+      "title_orig": "Using multi-agent reinforcement learning to infer virtual cell models representing cell dynamics and interactions with CellTRIP",
+      "source": "Nature Computational Science",
+      "category": "science",
+      "url": "https://www.nature.com/articles/s43588-026-01102-w",
+      "doi": "",
+      "authors": [
+        "Noah Cohen Kalafut",
+        "Chenfeng He",
+        "Jie Sheng",
+        "Pramod Bharadwaj Chandrashekar",
+        "Jerome Choi",
+        "Daifeng Wang"
+      ],
+      "published_at": "2026-12-21",
+      "score": 2.8,
+      "tags": [
+        "虚拟细胞",
+        "多智能体强化学习",
+        "AI4S",
+        "时空细胞动力学"
+      ],
+      "tldr": {
+        "problem": "如何从观测数据推断可模拟细胞时空动态与细胞间相互作用的虚拟细胞模型。",
+        "method": "CellTRIP：以多智能体强化学习框架把细胞建模为智能体，学习其状态演化与相互作用规则。",
+        "takeaway": "摘要仅称可表征并模拟时空细胞动力学与相互作用，未给任何量化指标或对比基线。"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露具体实验工况或量化指标：未说明数据来源（成像/单细胞测序/扰动筛选）、细胞类型与组织体系、模拟时间尺度与空间分辨率、与基线方法（如常规动力学模型、图神经网络或基于规则的 agent-based 模型）的对比误差，也无消融与泛化验证信息。",
+      "deep_dive": "【核心实现】把细胞视为可决策的智能体，用多智能体强化学习反推出驱动细胞状态转移与相互作用的隐式“规则”，进而在虚拟环境中前向模拟细胞群体的时空演化。核心创新点声称是让虚拟细胞模型同时刻画时间动态与空间交互。\n【证据强度】证据极薄：仅有期刊名与方法一句话概述，无数据集、无误差指标、无与已有虚拟细胞或 agent-based 模型的量化对比，也无消融实验说明强化学习组件贡献；可复现性与外推能力在摘要层面完全不可判断。\n【原文核验】若下载全文，优先核查：①用于推断的观测数据模态与真实扰动实验的对照图（模拟轨迹 vs 实测细胞轨迹）；②跨细胞类型或未见扰动条件的泛化实验，以及奖励函数设定是否引入先验偏置。",
+      "inspiration": "与你关注的电池预测预警无直接迁移路径，更多是 AI4S 方法范式参考：把“单元智能体 + 逆推交互规则”用于电解液-电芯多尺度耦合的建模，可作为跨学科方法论借用；但建议先观望，暂不值得为它中断当前工作流。"
+    },
+    {
+      "id": "07695e393ec8",
+      "title_zh": "新泽西州通过州储能计划批准810MW电池储能项目",
+      "title_orig": "New Jersey approves 810MW of BESS through state energy storage programme",
+      "source": "Energy-Storage.News",
+      "category": "industry",
+      "url": "https://www.energy-storage.news/new-jersey-approves-810mw-of-bess-through-state-energy-storage-programme/",
+      "doi": "",
+      "authors": [
+        "April Bonner"
+      ],
+      "published_at": "2026-12-21",
+      "score": 2.6,
+      "tags": [
+        "储能政策",
+        "美国BESS市场",
+        "并网审批"
+      ],
+      "tldr": {
+        "problem": "州级储能装机目标需要具体监管审批通道才能落地为真实项目",
+        "method": "新泽西州公共事业委员会（NJBPU）依据州储能激励计划，一次性批准5个BESS项目",
+        "takeaway": "仅披露总规模810MW；摘要未给开发商、储能时长、投运时间与补贴金额"
+      },
+      "conditions_and_metrics": "审批机构：NJBPU；获批规模：5个项目合计810MW；发布时间：2026-12-21；⚠️ 未披露各项目MW/MWh配比、业主与EPC、选址与电网接入点、商业投运时间表、州补贴或容量费率机制。",
+      "deep_dive": "【核心实现】这是一则监管审批进展简讯：NJBPU通过州级储能计划放行5个BESS项目，合计810MW，属于美国州级储能目标从政策文本转入项目核准的环节。\n【证据强度】信息量很低，全文仅为一句声明式报道。没有项目清单、储能时长（MWh）、补贴结构、并网队列位置或成本数据，也无法判断是独立储能还是配储、是否有长时储能占比，因此无法评估其对产业链的真实拉动。\n【原文核验】若追踪此事，建议优先查找NJBPU的审批令原文（Board Order）与州储能激励计划的申报细则，核查两点：810MW是否为交流侧额定功率、对应时长与单位补贴（$/kWh或$/kW），以及项目是否已拿到PJM并网许可与本地市政许可。",
+      "inspiration": "对科研无方法层面价值，但可作为“政策审批与并网队列决定储能项目落地节奏”的实例：若做储能电芯寿命/热安全预测，电网侧削峰场景的充放电频次、倍率与调度模式恰恰要由这类州级计划与并网规则反推，可作为工况假设的现实依据；建议只做信息记录，不占精读时间。"
+    },
+    {
+      "id": "9f2a115443e3",
+      "title_zh": "多米尼加总统阿比纳德尔主持该国首个接入主电网的电池储能项目投运",
+      "title_orig": "Dominican Republic’s President Abinader inaugurates first battery storage project to connect to main power grid",
+      "source": "Energy-Storage.News",
+      "category": "industry",
+      "url": "https://www.energy-storage.news/dominican-republic-president-inaugurates-first-battery-storage-project-main-power-grid/",
+      "doi": "",
+      "authors": [
+        "Andy Colthorpe"
+      ],
+      "published_at": "2026-12-21",
+      "score": 2.6,
+      "tags": [
+        "BESS并网",
+        "多米尼加",
+        "电网侧储能",
+        "新兴市场"
+      ],
+      "tldr": {
+        "problem": "多米尼加主电网此前无大型电池储能，首套BESS需完成并网接入与商业化运营",
+        "method": "摘要未披露技术路线，仅说明总统阿比纳德尔出席投运仪式，项目已进入商业运行",
+        "takeaway": "摘要未给量化指标：无功率/容量、持续时长、技术供应商、电价机制等数据"
+      },
+      "conditions_and_metrics": "⚠️ 摘要只有事实性表述：项目是首个接入多米尼加主电网的大型BESS；已实现商业运营（commercial operation）；由国家元首主持投运；时间节点为2026年12月前后。缺失：MW/MWh规模、储能时长、电芯与PCS供应商、并网电压等级、调频/备用等电网服务类型、购电协议或容量补偿机制。",
+      "deep_dive": "【核心实现】这是一条投运简讯，未提供技术实现。只交代了两件事：这是该国首个接入主电网的大型电池储能系统，且已完成投运并进入商业运行阶段，政治层级上由国家总统出面站台。\n【证据强度】证据强度极低——没有任何容量、时长、技术路线、参与方或电网服务品种的信息。对判断其工程价值最关键的三项均缺失：一是规模（MW/MWh）决定其在电网中的实际调节能力；二是弱电网/岛国电网条件下并网惯性与保护配合方案；三是商业模式的可持续性（是否有容量市场、辅助服务补偿或PPA支持）。\n【原文核验】若打开原文，优先核查：项目的投资方与EPC/系统集成商、具体MW/MWh与储能时长；以及该国电力监管机构对储能并网的技术标准或采购机制说明（是否含频率调节、旋转备用替代等条款）。",
+      "inspiration": "对我们更像一条“弱电网/岛状电网储能从零到一”的市场信号，而非技术情报；若做储能并网或安全研究，值得关注拉美与加勒比岛国这类高可再生渗透、弱电网市场对构网型和调频能力的需求，但该文本身不足以支撑任何技术判断。"
+    },
+    {
+      "id": "40a07bd384e2",
+      "title_zh": "【交大金课】张旻：器官系统整合课程——呼吸系统",
+      "title_orig": "【交大金课】张旻：器官系统整合课程-呼吸系统 - 上海交通大学 新闻网",
+      "source": "Google News · 本科 课程 教学",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0wLU1vRHBhSHFRT2hGSmY4MHhIV0s3U055clczNnc2OGJwMGp1TWc1TEc4dUdKeUNCbWptMkR3U29VV0lDUVZoVi1yN3VGY0stU2VoTExPblFPWWFsS25GUWZka0Rkdw?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-03",
+      "score": 2.6,
+      "tags": [
+        "器官系统整合课程",
+        "医学本科教学",
+        "课程改革"
+      ],
+      "tldr": {
+        "problem": "医学本科以学科分割授课，学生难以建立呼吸系统整体认知",
+        "method": "⚠️ 摘要未披露具体整合方式、课时分配与教学组织",
+        "takeaway": "摘要未给量化指标，仅有课程名称与主讲人信息"
+      },
+      "conditions_and_metrics": "⚠️ 摘要未披露任何可核验事实：无课程学时、班级规模、整合模块清单、PBL/CBL 占比、考核方式、学生成绩或满意度对比数据。仅可知：来源为上海交通大学新闻网“交大金课”栏目，主讲人张旻，主题为器官系统整合课程中的呼吸系统模块，发布日期 2026-12-03。",
+      "deep_dive": "【核心实现】从标题可判断，该课程属于医学教育里“以器官系统为中心”替代“以学科为中心”的整合范式；呼吸系统模块通常需要把解剖、生理、病理、药理与临床呼吸科内容打通。但摘要没给出任何落地细节：整合是纵向还是横向、由谁牵头协调、临床案例如何嵌入，均不清楚。\n【证据强度】零证据。整篇内容只有标题、栏目名与主讲人姓名，属于典型的校园宣传通稿体裁，既无课程设计框架图示，也无学生成绩、执业医师考试通过率或评教分数等任何佐证。这类“金课”报道的说服力完全依赖正文细节，而正文当前缺失。\n【原文核验】若下载原文，先看两处：一是有没有给出整合课程的具体模块地图与各学科课时比例（这是判断是真正的课程整合还是把几门课简单合并的关键）；二是有没有学生评价或考核数据的横向对比（整合班 vs 传统班）。若无这两项，则只是宣传稿。",
+      "inspiration": "对你的电池预警研究几乎零关联；唯一可迁移的是“以问题/系统为中心”重组课程内容的思路，若你要设计储能安全或电池管理的跨学科课程，可参考其模块整合逻辑，但必须先拿到原文确认它不是贴标签式改革。"
+    },
+    {
+      "id": "27160a852056",
+      "title_zh": "美国麻省埃弗里特市议会批准 Jupiter Power 2,800MWh 储能项目 2.8 亿美元协议",
+      "title_orig": "Massachusetts city council approves US$280 million agreement for 2,800MWh Jupiter Power BESS",
+      "source": "Energy-Storage.News",
+      "category": "industry",
+      "url": "https://www.energy-storage.news/massachusetts-city-council-approves-us280-million-agreement-for-2800mwh-jupiter-power-bess/",
+      "doi": "",
+      "authors": [
+        "April Bonner"
+      ],
+      "published_at": "2026-12-21",
+      "score": 2.5,
+      "tags": [
+        "电网侧储能",
+        "BESS项目审批",
+        "美国储能市场",
+        "Jupiter Power"
+      ],
+      "tldr": {
+        "problem": "大型电网侧储能项目需要取得市政审批与协议，才能推进落地",
+        "method": "埃弗里特市议会通过与开发商 Jupiter Power 的协议，批准 700MW/2,800MWh 的 Trimount 储能项目",
+        "takeaway": "协议金额 2.8 亿美元，规模 700MW/2,800MWh，时长 4 小时；⚠️ 摘要未给投运时间、并网节点与技术路线"
+      },
+      "conditions_and_metrics": "项目规模 700MW/2,800MWh（4 小时时长），协议金额 2.8 亿美元；地点为美国马萨诸塞州埃弗里特市；审批主体为市议会。⚠️ 摘要未披露电芯体系、并网电压等级、消防与热失控防护方案、容量租赁或收益模式、投运时间表及是否有本地电网拥堵约束。",
+      "deep_dive": "【核心实现】这是一条项目审批简讯：市议会与开发商 Jupiter Power 达成 2.8 亿美元协议，批准 700MW/2,800MWh 的 Trimount 储能电站。4 小时时长是典型容量型预测度电收益配置。\n【证据强度】仅给出规模与金额，没有技术方案、消防标准、并网条件和时间表的信息，属于单一消息源通稿，不足以支撑技术判断。\n【原文核验】若下载原文，先核查：协议是否附有消防或社区安全条款（例如锂电火灾应急预案、选址退距），以及该项目是否涉及容量市场或电价补贴，以及并网排队情况。",
+      "inspiration": "对科研方向基本无直接帮助，但可作为“大型 BESS 项目审批环节开始附加安全与社区约束”的早期信号，提示消防和热失控预警研究在工程准入中的潜在价值。"
+    },
+    {
+      "id": "cc5e71e1b253",
+      "title_zh": "宁德时代与CIP合作，推动墨西哥储能进入GWh级应用",
+      "title_orig": "宁德时代携手CIP，推动墨西哥储能迈入GWh级应用阶段 - 国际新能源网",
+      "source": "Google News · 宁德时代 储能",
+      "category": "industry",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9OX01CdXM1ZExrbWRkREtUT3UyNjRiY2V6cU1SU2ZuN1NaTUJnejZ3MFd0ckU0aVctQTBibHZNblhNSkVkSC1qY3NxVjhjNG5uNF9kX09INHp5MnJiNFRWRnFNYVlUbW96?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-21",
+      "score": 2.4,
+      "tags": [
+        "储能出海",
+        "GWh级BESS",
+        "宁德时代",
+        "墨西哥市场"
+      ],
+      "tldr": {
+        "problem": "墨西哥电网储能尚处起步阶段，缺乏GWh级项目的商业化验证",
+        "method": "宁德时代（电池供应）与哥本哈根基础设施基金（CIP，负责投资开发）组成产业与资本合作模式",
+        "takeaway": "摘要未给量化指标，仅提及“GWh级应用阶段”，无项目容量、投运时间或技术路线"
+      },
+      "conditions_and_metrics": "⚠️ 摘要仅有标题，未披露具体容量（MWh）、项目数量、并网时间、电芯型号（如EnerC/EnerD系列）、循环寿命、系统效率、并网或合规依据等关键事实；仅知合作双方为宁德时代与CIP，地点为墨西哥。",
+      "deep_dive": "【核心实现】这是一则新闻通稿，核心信息只有两点：一是合作方为CIP（欧洲能源基础设施投资机构），二是项目定位为墨西哥市场GWh级储能应用；但没有说明采用何种电芯或系统产品、是否配置构网型（grid-forming）功能或长期服务协议（LTSA）。\n【证据强度】证据强度接近于零：没有容量数字、没有项目公司名称、没有投运节点，也没有说明当地电价机制或容量补偿的商业模式，无法判断这是已签约或在建项目，还是框架备忘录（MoU）。\n【原文核验】若需跟进，先核实三件事：该项目是否具备PPA或容量招标支撑；官宣内容属于框架协议还是已签设备订单；CIP在墨西哥是否还有其他储能、光伏配储项目，以便判断这一项目的规模是否符合实际。",
+      "inspiration": "对你的科研选题没有直接方法层面的价值。但可留一条产业观察线索：中国电芯出海正通过与海外基础设施资本绑定，切入新兴市场；若后续披露GWh级项目，可留意它是否引来“高倍率调频、构网支撑、极端高温工况衰减”等本地化需求；这些需求正是国内预警模型尚未覆盖的非典型工况，可作为跨工况泛化的真实测试场景。"
+    },
+    {
+      "id": "28812004cce5",
+      "title_zh": "LEAG与海博思创合作在德国建设第二个1.6GWh储能项目",
+      "title_orig": "LEAG and HyperStrong partner for second 1.6GWh BESS in Germany",
+      "source": "Energy-Storage.News",
+      "category": "industry",
+      "url": "https://www.energy-storage.news/leag-and-hyperstrong-partner-for-second-1-6gwh-bess-in-germany/",
+      "doi": "",
+      "authors": [
+        "Cameron Murray"
+      ],
+      "published_at": "2026-12-21",
+      "score": 2.3,
+      "tags": [
+        "德国储能",
+        "BESS",
+        "系统集成"
+      ],
+      "tldr": {
+        "problem": "大型电池储能项目落地简讯，但未披露并网、安全与经济性细节",
+        "method": "LEAG与系统集成商HyperStrong合作，在德国Mehrum电厂建设400MW/1.6GWh BESS",
+        "takeaway": "仅确认项目规模、地点及双方第二个同规模项目，未给技术路线或量化指标"
+      },
+      "conditions_and_metrics": "项目：400MW/1.6GWh BESS；地点：德国Mehrum电厂；合作方：LEAG（电力公司）与HyperStrong（系统集成商）；双方第二个同规模项目；发布日期2026-12-21。⚠️未披露电池体系、技术路线、并网时间、投资额、安全设计与收益模式。",
+      "deep_dive": "【核心实现】文本仅说明电力公司LEAG与系统集成商HyperStrong再次合作，在德国Mehrum电厂建设400MW/1.6GWh电池储能系统，这是双方第二个同规模项目。未披露技术路线、系统架构或设备配置。\n【证据强度】属于项目合作简讯，唯一硬信息是规模、地点和合作方；缺少并网时间、电网服务类型、热失控防护、循环寿命/衰减担保、投资与收益模式等工程关键证据。\n【原文核验】若查原文，优先核查项目是否已获并网许可与最终投资决定（FID），以及电池系统供应、消防/热管理和长期服务协议的具体范围。",
+      "inspiration": "对高校科研选题的反向约束有限，只能说明德国大型储能进入多项目复制阶段；后续值得跟踪其并网约束、安全设计和容量衰减担保条款。"
+    },
+    {
+      "id": "ebeb20cb97a8",
+      "title_zh": "中国石油大学（华东）启动青年教师教学改革项目专项支持计划",
+      "title_orig": "青年教师教学改革项目专项支持计划启动 - 中国石油大学（华东）",
+      "source": "Google News · 高等教育 教学改革",
+      "category": "education",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE42ZHhlRXB3eGJKRFJJanI0aG1BamFPRGZ3ZHdUOFF3YmozbV9yTlhKWHJPM2M5YUtwTlUwdWpPZkczcmxmWkprRTdxQ2FaV3VnNmlJcVFBTDJsX1hBQkE?oc=5",
+      "doi": "",
+      "authors": [],
+      "published_at": "2026-12-15",
+      "score": 2.2,
+      "tags": [
+        "教学改革",
+        "青年教师",
+        "高校教改项目",
+        "教育新闻"
+      ],
+      "tldr": {
+        "problem": "高校青年教师开展教学改革缺乏启动资源与专项支持",
+        "method": "中国石油大学（华东）设立青年教师教学改革项目专项支持计划，具体机制未披露",
+        "takeaway": "摘要未给任何量化指标，没有资助额度、立项数量和结项要求"
+      },
+      "conditions_and_metrics": "⚠️ 文本仅为一行新闻标题：发布主体为中国石油大学（华东），时间节点为 2026-12-15；未给出资助额度、申报条件、立项数量、评审标准、项目周期，也未提及是否与 AI 教学、人机协同评价或课程改革挂钩的具体方向。",
+      "deep_dive": "【核心实现】文本只说明中国石油大学（华东）启动了面向青年教师的教改项目专项支持计划，除能看出校内教改项目设有专项并面向青年教师外，看不出文件形式（通知、办法还是项目指南）、覆盖范围，也看不出是否与课堂教学、评价机制等具体环节挂钩。\n【证据强度】标题新闻，没有可核验内容：既无项目数、资助经费、申报门槛，也无配套的激励与考核安排；因此无法判断它是实体性资源投入，还是例行宣传。\n【原文核验】若下载原文，应先核查：①计划文件是否列出资助额度与立项数量，以及申报是否限定在编青年教师；②是否要求产出可迁移的课程设计、评价方案或教学数据，而不是只要求结题报告。",
+      "inspiration": "对教研选题基本无用，可作为申报校内或省级教改项目时的风向参考。如果你关注人机协同评价或 AI 助教进课堂，更需要的是同类计划对课程改革方向与结项指标的明确规定；该计划恰好可作窗口，但它本身没有提供可迁移的教学法内容。"
+    }
+  ]
+}
